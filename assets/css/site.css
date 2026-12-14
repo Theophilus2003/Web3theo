@@ -83,6 +83,7 @@ body.home main { flex: 1; display: flex; flex-direction: column; }
 .s-lp { width: calc(var(--h) * 1.05); left: calc(var(--o) + var(--F) * .58); top: calc(var(--p) + var(--h) * 2.12); transform: rotate(10deg); }
 .s-turbin { width: calc(var(--h) * 1.05); left: calc(var(--o) + var(--F) * .59); top: calc(var(--p) + var(--h) * 4.14); transform: rotate(-7deg); }
 .s-fall { width: calc(var(--h) * 1.15); left: calc(var(--o) + var(--F) * .8); top: calc(var(--p) + var(--h) * 4.16); transform: rotate(6deg); }
+.s-pro { width: calc(var(--h) * 1.05); left: calc(var(--o) + var(--F) * .8); top: calc(var(--p) + var(--h) * 2.14); transform: rotate(-9deg); }
 .note-hand { position: absolute; z-index: 9; right: calc(var(--o) + var(--F) * .05); top: calc(var(--p) + var(--h) * .08); margin: 0; font: 500 clamp(20px, 1.9vw, 48px)/1.05 var(--hand); color: #555; transform: rotate(-4deg); }
 .index-foot { position: absolute; z-index: 9; left: calc(var(--o) + var(--F) * .08); bottom: 22px; margin: 0; font: 400 clamp(13px, .9vw, 18px) var(--disp); letter-spacing: .14em; }
 
@@ -261,7 +262,7 @@ mark { background: var(--yellow); padding: 0 4px; color: inherit; }
   .seam-film { width: 34%; }
   .taped { width: 46%; }
   .s-star, .s-globe { display: none; }
-  .s-wins, .s-lp, .s-turbin, .s-fall { width: 21%; }
+  .s-wins, .s-lp, .s-turbin, .s-fall, .s-pro { width: 19%; }
   .index-foot { flex-basis: 100%; text-align: center; font-size: 11px; }
   .stat { grid-template-columns: 1fr; min-height: 0; padding: 40px 0; gap: 6px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -321,6 +322,7 @@ mark { background: var(--yellow); padding: 0 4px; color: inherit; }
 .me-hand { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 26px/1 var(--hand); color: #3b3ea8; }
 .s-me1 { width: 92px; left: -36px; bottom: -26px; transform: rotate(-10deg); }
 .s-me2 { width: 80px; right: -30px; top: -26px; transform: rotate(12deg); }
+.s-me3 { width: 78px; right: -34px; bottom: 90px; transform: rotate(-8deg); }
 .me-txt p { font: 400 clamp(14px, 1.05vw, 17px)/1.8 var(--disp); max-width: 620px; margin: 0 0 18px; }
 .me-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .me-links a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--ink); }
@@ -359,7 +361,7 @@ mark { background: var(--yellow); padding: 0 4px; color: inherit; }
   .acap { font-size: 9px; padding: 4px 8px; left: 6px; right: 6px; bottom: 6px; }
   .aplay { font-size: 9px; padding: 4px 8px; }
   .cap { flex-direction: column; gap: 2px; }
-  .s-me1 { width: 70px; left: -16px; } .s-me2 { width: 60px; right: -14px; }
+  .s-me1 { width: 70px; left: -16px; } .s-me2 { width: 60px; right: -14px; } .s-me3 { width: 58px; right: -16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

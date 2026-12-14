@@ -102,6 +102,7 @@ def _badge(fill, lines, sizes, ys):
 
 STK["lp"] = _badge("#a3a2f7", ["LP ARMY", "METEORA"], [17, 12], [58, 76])
 STK["turbin"] = _badge("#f6d3ea", ["TURBIN3", "GRAD"], [18, 14], [58, 78])
+STK["pro"] = _badge("#1b1b1f", ["EARN PRO", "SUPERTEAM"], [15, 11], [60, 77]).replace('fill="#111">', 'fill="#fff">')
 STK["fall"] = _badge("#c7e0ee", ["SOLANA", "FALL", "CLASS"], [16, 13, 13], [50, 67, 82])
 
 
@@ -277,7 +278,7 @@ def home():
       <img src="/assets/img/theophilus.jpg" alt="" fetchpriority="high">
       <figcaption class="taped-hand">hi, I’m Theophilus</figcaption>
     </figure>
-    {sticker("star", "s-star")}{sticker("globe", "s-globe")}{sticker("wins", "s-wins")}{sticker("lp", "s-lp")}{sticker("turbin", "s-turbin")}{sticker("fall", "s-fall")}
+    {sticker("star", "s-star")}{sticker("globe", "s-globe")}{sticker("wins", "s-wins")}{sticker("lp", "s-lp")}{sticker("turbin", "s-turbin")}{sticker("fall", "s-fall")}{sticker("pro", "s-pro")}
     <p class="index-foot">SOLANA · WEB3 · 25+ WINS</p>
   </div>
 </section>
@@ -468,12 +469,12 @@ def about_page():
       <img src="/assets/img/theophilus.jpg" alt="">
       <svg class="pclip me-clip" viewBox="0 0 40 110"><path d="M28 30 V86 a9 9 0 0 1 -18 0 V22 a14 14 0 0 1 28 0 V80" fill="none" stroke="#8a8a8a" stroke-width="3.4" stroke-linecap="round"/></svg>
       <figcaption class="me-hand">it’s me, Theophilus</figcaption>
-      {sticker("wins", "s-me1")}{sticker("lp", "s-me2")}
+      {sticker("wins", "s-me1")}{sticker("lp", "s-me2")}{sticker("pro", "s-me3")}
     </figure>
     <div class="me-txt">
       <h1 class="u-h">ABOUT ME</h1>
       <p>I’m Theophilus, also known as Web3theo: a <mark>writer</mark>, <mark>developer</mark> and <mark>AI motion video creator</mark> in the Solana ecosystem. I came into Web3 from graphic design and content writing. Now I write long-form pieces, build on Solana and make films for Web3 teams, with <mark>25+ competition wins</mark> along the way.</p>
-      <p>Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG contributor. LP Army member for Meteora. Solana Fall Class and Turbin3 graduate.</p>
+      <p>Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG contributor. LP Army member for Meteora. Superteam Earn Pro member. Solana Fall Class and Turbin3 graduate.</p>
       <p class="me-links"><a href="/contact">Get in touch →</a><a href="/writing">View work →</a><a href="{S['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></p>
       {DOODLE}
     </div>
