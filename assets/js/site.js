@@ -112,6 +112,41 @@
     document.querySelectorAll("video").forEach(function (v) { if (v !== e.target && !v.paused && !v.muted) { v.pause(); } });
   }, true);
 
+
+  /* Film archive: open a tile in the player with sound */
+  var dlg = document.getElementById("player"), pv = document.getElementById("player-video"), pt = document.getElementById("player-title");
+  var shut = function () { if (pv) { pv.pause(); pv.removeAttribute("src"); pv.load(); } if (dlg && dlg.open) { dlg.close(); } };
+  document.querySelectorAll(".atile[data-src]").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var src = t.getAttribute("data-src");
+      if (!dlg || !dlg.showModal) { window.location.href = src; return; }
+      pt.textContent = t.getAttribute("data-title");
+      pv.src = src; dlg.showModal();
+      var p = pv.play(); if (p && p.catch) { p.catch(function () {}); }
+    });
+  });
+  if (dlg) {
+    document.getElementById("player-close").addEventListener("click", shut);
+    dlg.addEventListener("close", function () { if (pv) { pv.pause(); } });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) { shut(); } });
+  }
+
+  /* Heading that settles from random characters */
+  document.querySelectorAll("[data-scramble]").forEach(function (h) {
+    var final = h.textContent, pool = "#%&*+=?@$!/<>", n = 0, steps = 18;
+    if (reduce) { return; }
+    var t = setInterval(function () {
+      n++;
+      var out = "";
+      for (var k = 0; k < final.length; k++) {
+        var ch = final.charAt(k);
+        out += (ch === " " || k < (n / steps) * final.length) ? ch : pool.charAt(Math.floor(Math.random() * pool.length));
+      }
+      h.textContent = out;
+      if (n >= steps) { clearInterval(t); h.textContent = final; }
+    }, 55);
+  });
+
   /* Contact form: Formspree when an ID is set, email otherwise */
   var form = document.getElementById("contact-form");
   if (form) {
