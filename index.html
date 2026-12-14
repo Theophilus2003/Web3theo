@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>web3theo — Crypto Writer</title>
+<title>web3theo — Crypto Writer &amp; Solana Developer</title>
+<meta name="claude:search" content="Portfolio site for Web3theo, a Solana writer and developer. Visitors browse competition wins, Solana builds, published articles, 14 AI motion films, testimonials and services, then send a message through the contact form. Dark ink design with teal accents and a blended profile picture in the hero."/>
+<meta name="color-scheme" content="dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -25,7 +27,9 @@ html{scroll-behavior:smooth;}
   --sans:'DM Sans',system-ui,sans-serif;
   --ease:0.4s cubic-bezier(0.16,1,0.3,1);
 }
-body{background:var(--ink);color:var(--white);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;cursor:none;}
+body{background:var(--ink);color:var(--white);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;}
+@media(hover:hover) and (pointer:fine){body{cursor:none;}}
+@media(hover:none),(pointer:coarse){#cd,#cr{display:none;}a,button,input,select,textarea,.side,.wcard,.witem,.tc,.srow,.bcard,.btn-teal,.btn-line,.wtb,.fsub,.fi,.fta,.fsel,.blink{cursor:auto !important;}}
 
 /* CURSOR */
 #cd{width:7px;height:7px;background:var(--teal-bright);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
@@ -55,7 +59,7 @@ nav.sc{background:rgba(11,11,13,0.94);backdrop-filter:blur(20px);border-bottom:1
 #hero{min-height:100vh;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;}
 .hero-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");}
 .hero-pfp{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;object-position:center top;opacity:.6;filter:saturate(.8);-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.2) 60%,transparent 85%);mask-image:linear-gradient(to left,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.2) 60%,transparent 85%);z-index:0;}
-.hero-pfp-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--ink) 0%,var(--ink) 28%,rgba(11,11,13,.82) 45%,rgba(11,11,13,.35) 65%,transparent 80%),linear-gradient(to top,var(--ink) 0%,rgba(11,11,13,.5) 10%,transparent 30%),radial-gradient(ellipse 50% 70% at 25% 50%,rgba(26,138,122,.07) 0%,transparent 70%);}
+.hero-pfp-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--ink) 0%,var(--ink) 28%,rgba(11,11,13,.82) 45%,rgba(11,11,13,.35) 65%,transparent 80%),linear-gradient(to top,var(--ink) 0%,rgba(11,11,13,.5) 10%,transparent 30%),linear-gradient(to bottom,rgba(11,11,13,.55) 0%,transparent 16%),radial-gradient(ellipse 50% 70% at 25% 50%,rgba(26,138,122,.07) 0%,transparent 70%);}
 .hero-wm{position:absolute;bottom:-2rem;left:4rem;font-family:var(--serif);font-size:20vw;font-weight:900;color:rgba(255,255,255,.025);white-space:nowrap;pointer-events:none;letter-spacing:-.05em;line-height:1;z-index:2;user-select:none;}
 .hero-inner{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;padding:6rem 4rem 3rem;max-width:1240px;width:100%;}
 .hero-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:3.5rem;}
@@ -63,7 +67,8 @@ nav.sc{background:rgba(11,11,13,0.94);backdrop-filter:blur(20px);border-bottom:1
 .hero-badge::before{content:"";width:5px;height:5px;background:var(--teal-bright);border-radius:50%;animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
 .hero-tags{display:flex;align-items:center;gap:.75rem;}
-.htag{font-size:.7rem;font-weight:500;letter-spacing:.07em;color:rgba(255,255,255,.3);text-transform:uppercase;}
+.htag{font-size:.7rem;font-weight:500;letter-spacing:.07em;color:rgba(255,255,255,.45);text-transform:uppercase;text-decoration:none;transition:color .3s;}
+.htag:hover{color:var(--teal-bright);}
 .htag-sep{color:rgba(255,255,255,.12);}
 .hero-body{flex:1;display:flex;align-items:center;gap:4rem;}
 .hero-left{flex:0 0 auto;max-width:520px;}
@@ -129,7 +134,8 @@ nav.sc{background:rgba(11,11,13,0.94);backdrop-filter:blur(20px);border-bottom:1
 @keyframes brandroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* WINS */
-#wins{padding:7rem 0;background:var(--ink);}
+#wins{padding:7rem 0;background:var(--ink2);}
+#wins .wcard{background:var(--ink);}
 .wins-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;gap:2rem;flex-wrap:wrap;}
 .wins-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.05;color:#fff;}
 .wins-h em{font-style:italic;color:var(--teal-bright);}
@@ -163,7 +169,7 @@ nav.sc{background:rgba(11,11,13,0.94);backdrop-filter:blur(20px);border-bottom:1
 .wthumb-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;font-weight:700;color:#fff;text-align:center;padding:1.5rem;background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);position:relative;}
 .wthumb-inner::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal-glow) 0%,transparent 60%);}
 .wtag{position:absolute;top:.75rem;left:.75rem;background:var(--teal);color:#fff;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:4px;z-index:2;}
-.wwin{position:absolute;top:.75rem;right:.75rem;background:rgba(232,184,75,.95);color:#0b0b0d;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:4px;z-index:2;}
+.wwin{position:absolute;top:.75rem;right:.75rem;background:var(--teal-bright);color:#0b0b0d;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:4px;z-index:2;}
 .wbody2{padding:1.5rem;display:flex;flex-direction:column;flex:1;}
 .wcat{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem;}
 .wtitle2{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:#0b0b0d;line-height:1.3;margin-bottom:.6rem;}
@@ -234,13 +240,146 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
 .flogo{font-family:var(--serif);font-size:1.25rem;font-weight:900;color:#fff;}
 .flogo span{color:var(--teal-bright);}
 .fcopy{font-size:.75rem;color:rgba(255,255,255,.2);}
-.flinks{display:flex;gap:2rem;}
+.flinks{display:flex;flex-wrap:wrap;gap:1rem 2rem;}
 .flinks a{font-size:.7rem;color:rgba(255,255,255,.25);text-decoration:none;letter-spacing:.07em;text-transform:uppercase;transition:color .3s;}
 .flinks a:hover{color:var(--teal-bright);}
+
+/* BUILDS */
+#builds{padding:7rem 0;background:var(--ink2);}
+.builds-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.05;color:#fff;margin-bottom:.75rem;}
+.builds-h em{font-style:italic;color:var(--teal-bright);}
+.builds-sub{font-size:1rem;color:rgba(255,255,255,.42);margin-bottom:4rem;line-height:1.75;max-width:520px;}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:6rem;}
+.bcard{background:var(--ink);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:2rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:opacity .75s ease,transform .4s cubic-bezier(.16,1,.3,1),border-color .3s;}
+.bcard::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.bcard:hover{border-color:var(--teal-mid);transform:translateY(-5px);}
+.bcard:hover::after{transform:scaleX(1);}
+.btag{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:1rem;}
+.btitle{font-family:var(--serif);font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:.75rem;line-height:1.15;}
+.bdesc{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.75;margin-bottom:1.25rem;flex:1;}
+.bchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem;}
+.blinks{display:flex;gap:1.25rem;flex-wrap:wrap;}
+.blink{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-bright);text-decoration:none;cursor:none;}
+.blink:hover{text-decoration:underline;text-underline-offset:3px;}
+.rlist{border-top:1px solid rgba(255,255,255,.08);}
+.rrow{display:grid;grid-template-columns:150px 1fr 1.3fr;gap:2rem;padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:start;}
+.rtag{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);padding-top:.5rem;}
+.rname{font-family:var(--serif);font-size:1.5rem;font-weight:900;color:#fff;line-height:1.15;}
+.rname em{font-style:italic;color:var(--teal-bright);}
+.rdesc{font-size:.875rem;color:rgba(255,255,255,.45);line-height:1.75;}
+
+/* MOBILE MENU */
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03);align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.burger span{display:block;width:18px;height:1.5px;background:#fff;transition:transform .3s,opacity .3s;}
+nav.open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+nav.open .burger span:nth-child(2){opacity:0;}
+nav.open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* SCROLL CUE, REEL, AVAILABILITY */
+.scue{display:inline-flex;align-items:center;gap:.8rem;margin-top:2.5rem;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;align-self:flex-start;}
+.scue:hover{color:var(--teal-bright);}
+.scue-line{position:relative;width:1px;height:38px;background:rgba(255,255,255,.12);overflow:hidden;}
+.scue-line::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--teal-bright);animation:drip 1.8s ease-in-out infinite;}
+@keyframes drip{0%{top:-40%}100%{top:100%}}
+.reel{background:var(--ink);padding:0 0 1.5rem;}
+.reel-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;max-width:1240px;margin:0 auto;padding:0 4rem;}
+.reel-clip{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink2);border:1px solid rgba(255,255,255,.07);transition:border-color var(--ease),transform var(--ease);}
+.reel-clip:hover{border-color:var(--teal-mid);transform:translateY(-3px);}
+.reel-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.avail{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;color:rgba(255,255,255,.6);margin:-.5rem 0 1.25rem;}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 4px rgba(34,181,160,.15);animation:pulse 2s infinite;}
+.vtags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.vcard.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);}
+.vcard.feat .vframe{aspect-ratio:16/9;}
+.vcard.feat .vinfo{display:flex;flex-direction:column;justify-content:center;padding:2rem 2.25rem;}
+.vcard.feat .vtitle{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;}
+.vfeat-k{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.9rem;}
+
+/* SIDES */
+#sides{padding:7rem 0;background:var(--ink);}
+.sides-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.05;color:#fff;margin-bottom:3.5rem;}
+.sides-h em{font-style:italic;color:var(--teal-bright);}
+.sides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
+.side{display:flex;flex-direction:column;gap:.9rem;background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:2.25rem 2rem;text-decoration:none;color:#fff;position:relative;overflow:hidden;transition:border-color var(--ease),transform var(--ease),opacity .75s ease;}
+.side::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));transform:scaleX(0);transform-origin:left;transition:transform var(--ease);}
+.side:hover{border-color:var(--teal-mid);transform:translateY(-5px);}
+.side:hover::after{transform:scaleX(1);}
+.side-k{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);}
+.side-t{font-family:var(--serif);font-size:1.9rem;font-weight:900;line-height:1.1;}
+.side-t em{font-style:italic;color:var(--teal-bright);}
+.side-b{font-size:.88rem;color:rgba(255,255,255,.45);line-height:1.75;flex:1;}
+.side-f{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.side-go{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-bright);}
+
+/* MOTION */
+#motion{padding:7rem 0;background:var(--ink);}
+#motion .vcard{background:var(--ink2);}
+.motion-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1.05;color:#fff;margin-bottom:.75rem;}
+.motion-h em{font-style:italic;color:var(--teal-bright);}
+.motion-sub{font-size:1rem;color:rgba(255,255,255,.42);margin-bottom:3.5rem;line-height:1.75;max-width:520px;}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
+@media(max-width:1100px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.vcard{background:var(--ink);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;transition:border-color var(--ease);}
+.vcard:hover{border-color:var(--teal-mid);}
+.vframe{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0f1f1c 0%,var(--ink) 70%);overflow:hidden;}
+.vframe video,.vframe iframe,.vframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;}
+.vtap{position:absolute;inset:0;z-index:2;background:transparent;border:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:.9rem;}
+.vsnd{display:inline-flex;align-items:center;gap:.45rem;background:rgba(11,11,13,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;border-radius:100px;}
+.vsnd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);}
+.vcard.live .vsnd i{background:var(--teal-bright);}
+.vsoon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.5rem;}
+.vsoon::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 30% 30%,var(--teal-glow) 0%,transparent 70%);}
+.vplay{position:relative;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--teal-mid);display:flex;align-items:center;justify-content:center;}
+.vplay::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--teal-bright);}
+.vsoon span{position:relative;font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.vxlink{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+.vinfo{padding:1.25rem 1.5rem 1.5rem;}
+.vbrand{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:.4rem;}
+.vtitle{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff;line-height:1.25;}
+
+/* FORM STATES */
+.fsub:disabled{opacity:.6;transform:none;box-shadow:none;}
+.fnote.ok{color:var(--teal-bright);}
+.fnote.err{color:#ff8f7a;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .fade{opacity:1;transform:none;transition:none;}
+  .ticker-inner,.brand-scroll-track,.hero-badge::before,.scue-line::after,.avail-dot{animation:none;}
+}
 
 /* RESPONSIVE */
 @media(max-width:960px){
   nav{padding:1rem 1.5rem;}.navl{display:none;}
+  .burger{display:flex;}
+  nav.open{background:rgba(11,11,13,.97);backdrop-filter:blur(20px);}
+  nav.open .navl{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;background:rgba(11,11,13,.97);border-bottom:1px solid rgba(255,255,255,.08);padding:.5rem 1.5rem 1.5rem;}
+  nav.open .navl a{display:block;padding:.95rem 0;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.06);}
+  nav.open .navl .ncta{margin-top:1rem;text-align:center;border-bottom:0;padding:.95rem 1rem;}
+  .vgrid{grid-template-columns:1fr;}
+  .vcard.feat{grid-template-columns:1fr;}
+  .vcard.feat .vinfo{padding:1.25rem 1.5rem 1.5rem;}
+  .reel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.5rem;scrollbar-width:none;}
+  .reel-track::-webkit-scrollbar{display:none;}
+  .reel-clip{flex:0 0 62%;scroll-snap-align:start;}
+  .scue{display:none;}
+  .brand-wrap{padding:0 1.5rem 2rem;}
+  .brand-scroll-area::before,.brand-scroll-area::after{width:40px;}
+  .brand-scroll-track{padding:0 1.5rem;}
+  .proof-card{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);padding:2rem 1.5rem;}
+  .proof-card:last-child{border-bottom:none;}
+  .hero-pfp{width:100%;height:62vh;opacity:.8;object-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%);}
+  .hero-pfp-overlay{background:linear-gradient(to bottom,rgba(11,11,13,.55) 0%,rgba(11,11,13,.15) 18%,rgba(11,11,13,.35) 34%,var(--ink) 58%),radial-gradient(ellipse 60% 40% at 30% 70%,rgba(26,138,122,.08) 0%,transparent 70%);}
+  .hero-inner{padding-top:5.5rem;}
+  .hero-topbar{align-items:flex-start;margin-bottom:0;min-height:calc(42vh - 5.5rem);}
+  .hero-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
+  .hw-badge,.hstat{min-width:0;}
+  .hstat{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.9rem 1rem;}
+  .hw-badge{display:flex;flex-direction:column;justify-content:center;padding:1rem;}
+  .hw-num{font-size:3rem;}
   .wrap,.hero-inner{padding-left:1.5rem;padding-right:1.5rem;}
   .hero-pfp{width:100%;opacity:.2;}
   .hero-body{flex-direction:column;gap:2rem;}
@@ -249,14 +388,22 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
   .hstat{flex:1;min-width:140px;}
   .hero-topbar{flex-direction:column;gap:1rem;}
   .hero-tags{flex-wrap:wrap;justify-content:center;}
-  .proof-grid,.wins-cards,.wgrid,.tgrid,.cgrid{grid-template-columns:1fr;}
+  .proof-grid,.wins-cards,.wgrid,.tgrid,.cgrid,.bgrid,.sides-grid{grid-template-columns:1fr;}
   .tc.big{grid-column:span 1;}
   .fr2{grid-template-columns:1fr;}
-  .srow{grid-template-columns:1fr;gap:.5rem;}
+  .srow,.rrow{grid-template-columns:1fr;gap:.5rem;}
   .snn{display:none;}
   footer{padding:2rem 1.5rem;flex-direction:column;align-items:flex-start;}
   body{cursor:auto;}
   #cd,#cr{display:none;}
+}
+@media(max-width:600px){
+  .hero-tags{display:none;}
+  .hero-name .n1,.hero-name .n2{font-size:clamp(4.2rem,22vw,5.5rem);}
+  .wins-bignum{font-size:6rem;}
+  #wins,#work,#testi,#svc,#contact,#builds,#motion,#sides{padding:5rem 0;}
+  .wcard,.bcard{padding:1.75rem;}
+  .tc.big .tc-q{font-size:1.25rem;}
 }
 ::-webkit-scrollbar{width:5px;}
 ::-webkit-scrollbar-track{background:var(--ink);}
@@ -270,12 +417,15 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
 <nav id="nav">
   <a href="#hero" class="logo">web3<span>.</span>theo</a>
   <ul class="navl">
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">Writing</a></li>
+    <li><a href="#builds">Builds</a></li>
+    <li><a href="#motion">Videos</a></li>
     <li><a href="#wins">Wins</a></li>
     <li><a href="#svc">Services</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#" id="nav-email" class="ncta">HIRE ME ↗</a></li>
   </ul>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO -->
@@ -288,9 +438,9 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
     <div class="hero-topbar fade d1">
       <div class="hero-badge">Available for new projects</div>
       <div class="hero-tags">
-        <span class="htag">Solana Specialist</span><span class="htag-sep">·</span>
-        <span class="htag">12+ Competition Wins</span><span class="htag-sep">·</span>
-        <span class="htag">Africa Market Depth</span>
+        <a class="htag" href="#work">Writer</a><span class="htag-sep">·</span>
+        <a class="htag" href="#builds">Developer</a><span class="htag-sep">·</span>
+        <a class="htag" href="#motion">AI Motion Creator</a>
       </div>
     </div>
     <div class="hero-body">
@@ -299,9 +449,9 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
           <span class="n1">WEB3</span>
           <span class="n2">Theo.</span>
         </div>
-        <p class="hero-desc fade d3">The crypto writer Solana protocols and Web3 communities hire when the <strong>words need to actually work.</strong></p>
+        <p class="hero-desc fade d3">The crypto writer Solana protocols and Web3 communities hire when the <strong>words need to actually work.</strong> I also build on Solana and make AI motion films.</p>
         <div class="hero-btns fade d4">
-          <a href="#work" class="btn-teal">Read My Work →</a>
+          <a href="#sides" class="btn-teal">See My Work →</a>
           <a href="#contact" class="btn-line">Work With Me</a>
         </div>
       </div>
@@ -315,9 +465,21 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
         <div class="hstat"><span class="hstat-n">150<sup>%</sup></span><span class="hstat-l">Engagement Growth</span></div>
       </div>
     </div>
+    <a class="scue fade d4" href="#sides"><span class="scue-line"></span>Scroll to see the work</a>
 
   </div>
 </section>
+
+<!-- REEL -->
+<div class="reel" aria-label="Clips from my films">
+  <div class="reel-track">
+    <a class="reel-clip" href="#motion"><video muted loop playsinline preload="none" data-src="videos/oren-wrapped-teaser.mp4" poster="videos/oren-wrapped-teaser.jpg"></video></a>
+    <a class="reel-clip" href="#motion"><video muted loop playsinline preload="none" data-src="videos/solflare-card-cashback.mp4" poster="videos/solflare-card-cashback.jpg"></video></a>
+    <a class="reel-clip" href="#motion"><video muted loop playsinline preload="none" data-src="videos/mysauce-your-cravings-one-platform.mp4" poster="videos/mysauce-your-cravings-one-platform.jpg"></video></a>
+    <a class="reel-clip" href="#motion"><video muted loop playsinline preload="none" data-src="videos/solana-breakpoint-short.mp4" poster="videos/solana-breakpoint-short.jpg"></video></a>
+    <a class="reel-clip" href="#motion"><video muted loop playsinline preload="none" data-src="videos/monica-explainer.mp4" poster="videos/monica-explainer.jpg"></video></a>
+  </div>
+</div>
 
 <!-- TICKER -->
 <div class="ticker">
@@ -330,6 +492,9 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
     <span class="tick-item">THREAD CAMPAIGNS<span class="tick-dot"></span></span>
     <span class="tick-item">COMMUNITY CONTENT<span class="tick-dot"></span></span>
     <span class="tick-item">WEB3 STORYTELLING<span class="tick-dot"></span></span>
+    <span class="tick-item">SOLANA DEVELOPER<span class="tick-dot"></span></span>
+    <span class="tick-item">COMMUNITY COACH<span class="tick-dot"></span></span>
+    <span class="tick-item">AI MOTION FILMS<span class="tick-dot"></span></span>
     <span class="tick-item">SOLANA WRITER<span class="tick-dot"></span></span>
     <span class="tick-item">MEV &amp; VALIDATORS<span class="tick-dot"></span></span>
     <span class="tick-item">SUPERTEAMNG<span class="tick-dot"></span></span>
@@ -338,6 +503,9 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
     <span class="tick-item">THREAD CAMPAIGNS<span class="tick-dot"></span></span>
     <span class="tick-item">COMMUNITY CONTENT<span class="tick-dot"></span></span>
     <span class="tick-item">WEB3 STORYTELLING<span class="tick-dot"></span></span>
+    <span class="tick-item">SOLANA DEVELOPER<span class="tick-dot"></span></span>
+    <span class="tick-item">COMMUNITY COACH<span class="tick-dot"></span></span>
+    <span class="tick-item">AI MOTION FILMS<span class="tick-dot"></span></span>
   </div>
 </div>
 
@@ -404,35 +572,30 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
   </div>
 </div>
 
-<!-- WINS -->
-<section id="wins">
+<!-- SIDES -->
+<section id="sides">
   <div class="wrap">
-    <div class="wins-top">
-      <div>
-        <div class="lbl fade">Track Record</div>
-        <div class="wins-h fade d1">Wins across <em>all platforms.</em></div>
-      </div>
-      <div class="wins-bignum fade d2">12</div>
-    </div>
-    <div class="wins-cards">
-      <div class="wcard fade d1">
-        <div class="wnum">12<span style="font-size:2.5rem">+</span></div>
-        <div class="wtitle">Superteam Earn</div>
-        <div class="wbody">Top finishes in the Solana ecosystem's most competitive writing bounty platform. Threads, essays, explainers — consistently top-tier.</div>
-        <a href="https://x.com/web3_theo" target="_blank" class="wlink">View Profile →</a>
-      </div>
-      <div class="wcard fade d2">
-        <div class="wnum">5+</div>
-        <div class="wtitle">Published Articles</div>
-        <div class="wbody">Long-form pieces on Solana decentralization, SuperteamNG, MEV, and Web3 infrastructure — published on Medium and shared across the ecosystem.</div>
-        <a href="https://medium.com/@sodiipoabayomi2003" target="_blank" class="wlink">Read on Medium →</a>
-      </div>
-      <div class="wcard fade d3">
-        <div class="wnum">10k+</div>
-        <div class="wtitle">Community Growth</div>
-        <div class="wbody">Grown social channels through strategic content, Web3 threads, and SuperteamNG community campaigns — 150%+ engagement growth.</div>
-        <a href="https://x.com/web3_theo" target="_blank" class="wlink">View on X →</a>
-      </div>
+    <div class="lbl fade">Three sides</div>
+    <div class="sides-h fade d1">Pick a <em>door.</em></div>
+    <div class="sides-grid">
+      <a class="side fade d1" href="#work">
+        <div class="side-k">The writer</div>
+        <div class="side-t">Words that <em>work.</em></div>
+        <div class="side-b">Long-form essays, protocol deep-dives and threads. Judged and won in open competition.</div>
+        <div class="side-f"><span class="chip">12+ wins</span><span class="side-go">Read the writing →</span></div>
+      </a>
+      <a class="side fade d2" href="#builds">
+        <div class="side-k">The developer</div>
+        <div class="side-t">Code that <em>ships.</em></div>
+        <div class="side-b">A grant-backed game, an Anchor vault, an AI trading agent and open-source fixes on Solana.</div>
+        <div class="side-f"><span class="chip">6 builds</span><span class="side-go">See the builds →</span></div>
+      </a>
+      <a class="side fade d3" href="#motion">
+        <div class="side-k">The AI motion creator</div>
+        <div class="side-t">Films that <em>move.</em></div>
+        <div class="side-b">Brand films, launch films and explainers for Solana and fintech teams.</div>
+        <div class="side-f"><span class="chip">14 films</span><span class="side-go">Watch the films →</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -481,6 +644,77 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
       <div class="witem on" data-cat="community">
         <div class="wthumb"><div class="wthumb-inner"><span class="wtag">Community</span><span class="wwin">★ Winner</span><span style="position:relative;z-index:1;">SuperteamNG Campaigns</span></div></div>
         <div class="wbody2"><div class="wcat">SuperteamNG · Community</div><div class="wtitle2">SuperteamNG Community Content &amp; Campaigns</div><div class="wdesc">Strategic content and social campaigns — driving member engagement and 150%+ growth in reach across the SuperteamNG ecosystem.</div><a href="https://x.com/web3_theo" target="_blank" class="wlink2">View on X →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDS -->
+<section id="builds">
+  <div class="wrap">
+    <div class="lbl fade">Builds &amp; Open Source</div>
+    <div class="builds-h fade d1">Things I have <em>built.</em></div>
+    <div class="builds-sub fade d2">Writer first, but I ship on Solana too: grant-backed projects, hackathon builds and open source.</div>
+    <div class="bgrid">
+      <div class="bcard fade"><div class="btag">Game · Solana</div><div class="btitle">KingdomSol</div><div class="bdesc">A live multiplayer card game built on African WHOT mechanics. Co-founded with Daniel Ogunjobi, backed by the Superteam Nigeria Agentic Engineering Grant and submitted to the Colosseum Frontier Hackathon.</div><div class="bchips"><span class="chip">Grant-backed</span><span class="chip">Colosseum Frontier</span><span class="chip">Multiplayer</span></div><div class="blinks"></div></div>
+      <div class="bcard fade"><div class="btag">Solana Fall Class · Demo Day</div><div class="btitle">StableSave</div><div class="bdesc">Stablecoin yield comparison with A–D risk grades, plus an unaudited Anchor vault prototype on devnet with a deposit Blink, Codama client and CI. Shown at demo day.</div><div class="bchips"><span class="chip">Anchor</span><span class="chip">Devnet prototype</span><span class="chip">Unaudited</span></div><div class="blinks"><a href="https://stablesaver-web.vercel.app" target="_blank" class="blink">Live app →</a><a href="https://github.com/Theophilus2003/Stablesaver" target="_blank" class="blink">GitHub →</a></div></div>
+      <div class="bcard fade"><div class="btag">Jupiter Hackathon</div><div class="btitle">Market Whisperer</div><div class="bdesc">An AI-powered adaptive DCA agent that combines prediction markets, Claude AI and Jupiter's API suite. Won Best DX Reports.</div><div class="bchips"><span class="chip">Jupiter</span><span class="chip">AI agent</span><span class="chip">DCA</span></div><div class="blinks"></div></div>
+      <div class="bcard fade"><div class="btag">Hackathon · Solana</div><div class="btitle">Kickoff Pool</div><div class="bdesc">A World Cup sweepstake app on Solana, built as a hackathon entry.</div><div class="bchips"><span class="chip">Hackathon</span><span class="chip">Solana</span></div><div class="blinks"></div></div>
+      <div class="bcard fade"><div class="btag">Open Source</div><div class="btitle">Cap</div><div class="bdesc">Contributor to Cap, the open-source video editor: faster video import, video bug fixes and caption support for Chinese, Japanese, Arabic and Hindi.</div><div class="bchips"><span class="chip">Open source</span><span class="chip">Video</span><span class="chip">Captions</span></div><div class="blinks"></div></div>
+      <div class="bcard fade"><div class="btag">Bounties</div><div class="btitle">Bug hunting &amp; builds</div><div class="bdesc">Found two submission-ready bugs in the MultiHopper TypeScript SDK, shipped a ZeroClaw Rust/wasm plugin (solana-pay-request track), documented SDK bugs in the Terminal3 ADK testnet bounty and completed a UX bounty for Zodial.</div><div class="bchips"><span class="chip">Rust</span><span class="chip">TypeScript</span><span class="chip">Bug hunting</span></div><div class="blinks"><a href="https://github.com/Theophilus2003/t3n-adk-bounty" target="_blank" class="blink">Terminal3 repo →</a></div></div>
+    </div>
+    <div class="lbl fade">Roles &amp; Programs</div>
+    <div class="builds-h fade d1">Where I <em>show up.</em></div>
+    <div class="builds-sub fade d2">Coaching, community and content work across the Solana ecosystem.</div>
+    <div class="rlist">
+      <div class="rrow fade"><div class="rtag">Coach</div><div class="rname">Bifrost <em>Coaching Group</em></div><div class="rdesc">Coach in the Bifrost Coaching Group, part of the Solflare working groups. Produced call summaries, weekly reports and recap PDFs across multiple monthly cycles, and ran the launch X account (@SolflareBifrost).</div></div>
+      <div class="rrow fade"><div class="rtag">Community</div><div class="rname">Solflare <em>Guardian</em></div><div class="rdesc">Solflare Guardian, with campaign content and Empire Quest content produced for the Solflare community.</div></div>
+      <div class="rrow fade"><div class="rtag">Contributor</div><div class="rname">Superteam <em>Nigeria</em></div><div class="rdesc">Active SuperteamNG contributor: long-form writing, community content and campaigns across the ecosystem.</div></div>
+      <div class="rrow fade"><div class="rtag">Content</div><div class="rname">Pollinet</div><div class="rdesc">Social media and content for Pollinet (@sol_pollinet), Solana's offline-first BLE mesh project: a 30-day content calendar, reply frameworks and VC-focused messaging.</div></div>
+      <div class="rrow fade"><div class="rtag">Content</div><div class="rname">NectarFi</div><div class="rdesc">Social content for NectarFi, a self-custodial crypto app with deposits and swaps across 30+ networks.</div></div>
+      <div class="rrow fade"><div class="rtag">Video</div><div class="rname">Motion &amp; <em>scripts</em></div><div class="rdesc">Motion graphics and video scripts for the Lavarage V2, PAJcash and RampHub bounties.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTION -->
+<section id="motion">
+  <div class="wrap">
+    <div class="lbl fade">AI Motion Videos</div>
+    <div class="motion-h fade d1">Watch the <em>films.</em></div>
+    <div class="motion-sub fade d2">14 brand films, launch films and explainers for Solana and fintech teams. They play as you scroll. Tap one for sound.</div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<!-- WINS -->
+<section id="wins">
+  <div class="wrap">
+    <div class="wins-top">
+      <div>
+        <div class="lbl fade">Track Record</div>
+        <div class="wins-h fade d1">Wins across <em>all platforms.</em></div>
+      </div>
+      <div class="wins-bignum fade d2">12</div>
+    </div>
+    <div class="wins-cards">
+      <div class="wcard fade d1">
+        <div class="wnum">12<span style="font-size:2.5rem">+</span></div>
+        <div class="wtitle">Superteam Earn</div>
+        <div class="wbody">Top finishes in the Solana ecosystem's most competitive writing bounty platform. Threads, essays, explainers — consistently top-tier.</div>
+        <a href="https://x.com/web3_theo" target="_blank" class="wlink">View Profile →</a>
+      </div>
+      <div class="wcard fade d2">
+        <div class="wnum">5+</div>
+        <div class="wtitle">Published Articles</div>
+        <div class="wbody">Long-form pieces on Solana decentralization, SuperteamNG, MEV, and Web3 infrastructure — published on Medium and shared across the ecosystem.</div>
+        <a href="https://medium.com/@sodiipoabayomi2003" target="_blank" class="wlink">Read on Medium →</a>
+      </div>
+      <div class="wcard fade d3">
+        <div class="wnum">10k+</div>
+        <div class="wtitle">Community Growth</div>
+        <div class="wbody">Grown social channels through strategic content, Web3 threads, and SuperteamNG community campaigns — 150%+ engagement growth.</div>
+        <a href="https://x.com/web3_theo" target="_blank" class="wlink">View on X →</a>
       </div>
     </div>
   </div>
@@ -553,6 +787,16 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
         <div class="sn2">Bounty <em>Writing</em></div>
         <div><div class="sd">High-stakes competition writing across Superteam Earn and other platforms. 12+ wins — proven in open, judged competition.</div><div class="stags"><span class="stg">Superteam Earn</span><span class="stg">Competition</span><span class="stg">12+ Winner</span></div></div>
       </div>
+      <div class="srow fade">
+        <div class="snn">06</div>
+        <div class="sn2">Solana <em>Development</em></div>
+        <div><div class="sd">Hackathon builds, Anchor and Rust prototypes, and SDK bug hunting. Working demos, not slide decks.</div><div class="stags"><span class="stg">Anchor</span><span class="stg">Rust</span><span class="stg">TypeScript</span></div></div>
+      </div>
+      <div class="srow fade">
+        <div class="snn">07</div>
+        <div class="sn2">Community <em>Coaching</em></div>
+        <div><div class="sd">Structured Web3 content coaching: call summaries, weekly reports and recap docs that keep a cohort moving.</div><div class="stags"><span class="stg">Coaching</span><span class="stg">Reports</span><span class="stg">Cohorts</span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -563,36 +807,42 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
     <div class="cgrid">
       <div class="fade">
         <div class="lbl" style="color:var(--teal-bright);">Contact</div>
+        <div class="avail"><span class="avail-dot"></span>Taking on new projects now</div>
         <div class="contact-h">Let's build something <em>worth reading.</em></div>
         <div class="contact-sub">Whether you need a single high-impact piece or an ongoing content partner, I would love to hear about your project.</div>
         <ul class="clinks">
           <li><a href="#" id="email-link"><div class="cico">✉</div><span id="email-display">Sodiipoabayomi2003&#64;gmail&#46;com</span></a></li>
           <li><a href="https://x.com/web3_theo" target="_blank"><div class="cico">𝕏</div>@web3_theo</a></li>
           <li><a href="https://medium.com/@sodiipoabayomi2003" target="_blank"><div class="cico">M</div>medium.com/@sodiipoabayomi2003</a></li>
+          <li><a href="https://www.linkedin.com/in/web-iii-theo-693066312/" target="_blank"><div class="cico">in</div>LinkedIn</a></li>
+          <li><a href="https://github.com/Theophilus2003" target="_blank"><div class="cico">&lt;/&gt;</div>github.com/Theophilus2003</a></li>
         </ul>
       </div>
       <div class="fade d2">
-        <div class="fform">
+        <form class="fform" id="cform" novalidate>
+          <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
           <div class="fr2">
-            <div class="fg"><label class="fl">Your Name</label><input type="text" class="fi" placeholder="Jane Smith"/></div>
-            <div class="fg"><label class="fl">Email</label><input type="email" class="fi" placeholder="jane@company.com"/></div>
+            <div class="fg"><label class="fl" for="f-name">Your Name</label><input type="text" class="fi" id="f-name" name="name" placeholder="Jane Smith" required autocomplete="name"/></div>
+            <div class="fg"><label class="fl" for="f-email">Email</label><input type="email" class="fi" id="f-email" name="email" placeholder="jane@company.com" required autocomplete="email"/></div>
           </div>
-          <div class="fg"><label class="fl">Company / Brand</label><input type="text" class="fi" placeholder="Optional"/></div>
-          <div class="fg"><label class="fl">What do you need?</label>
-            <select class="fsel fi">
+          <div class="fg"><label class="fl" for="f-company">Company / Brand</label><input type="text" class="fi" id="f-company" name="company" placeholder="Optional" autocomplete="organization"/></div>
+          <div class="fg"><label class="fl" for="f-service">What do you need?</label>
+            <select class="fsel fi" id="f-service" name="service">
               <option value="">Select a service...</option>
               <option>Crypto Copywriting</option>
               <option>Technical Writing</option>
               <option>Thread Campaign</option>
               <option>Community Content</option>
               <option>Bounty Writing</option>
+              <option>Solana Development</option>
+              <option>Community Coaching</option>
               <option>Other</option>
             </select>
           </div>
-          <div class="fg"><label class="fl">Tell me about your project</label><textarea class="fta" placeholder="What are you working on? What results are you hoping to achieve?"></textarea></div>
-          <button class="fsub" id="fsub" type="button"><span id="ftxt">Send Message →</span></button>
-          <p class="fnote" id="fnote">Typically responds within 24 hours. No spam, ever.</p>
-        </div>
+          <div class="fg"><label class="fl" for="f-msg">Tell me about your project</label><textarea class="fta" id="f-msg" name="message" required placeholder="What are you working on? What results are you hoping to achieve?"></textarea></div>
+          <button class="fsub" id="fsub" type="submit"><span id="ftxt">Send Message →</span></button>
+          <p class="fnote" id="fnote" aria-live="polite">Typically responds within 24 hours. No spam, ever.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -603,9 +853,11 @@ footer{background:var(--ink2);padding:2.5rem 4rem;display:flex;align-items:cente
   <div class="flinks">
     <a href="https://x.com/web3_theo" target="_blank">Twitter/X</a>
     <a href="https://medium.com/@sodiipoabayomi2003" target="_blank">Medium</a>
+    <a href="https://www.linkedin.com/in/web-iii-theo-693066312/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/Theophilus2003" target="_blank">GitHub</a>
     <a href="#" id="foot-email">Email</a>
   </div>
-  <div class="fcopy">© 2025 web3theo. All rights reserved.</div>
+  <div class="fcopy">© 2026 web3theo. All rights reserved.</div>
 </footer>
 
 <script>
@@ -613,7 +865,7 @@ const cd=document.getElementById('cd'),cr=document.getElementById('cr');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
 (function loop(){rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;cd.style.cssText='left:'+mx+'px;top:'+my+'px;';cr.style.cssText='left:'+rx+'px;top:'+ry+'px;';requestAnimationFrame(loop);})();
-document.querySelectorAll('a,button,.wcard,.witem,.tc,.srow,.brand-pill').forEach(el=>{
+document.querySelectorAll('a,button,.wcard,.witem,.tc,.srow,.brand-pill,.bcard,.rrow,.vcard,.side,.reel-clip').forEach(el=>{
   el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
   el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
 });
@@ -635,13 +887,6 @@ document.querySelectorAll('.wtb').forEach(t=>{
     });
   });
 });
-document.getElementById('fsub').addEventListener('click',()=>{
-  const b=document.getElementById('fsub');
-  b.style.background='#16a34a';
-  document.getElementById('ftxt').textContent='Sent! I will be in touch.';
-  document.getElementById('fnote').textContent='Thank you for reaching out.';
-  setTimeout(()=>{b.style.background='';document.getElementById('ftxt').textContent='Send Message';document.getElementById('fnote').textContent='Typically responds within 24 hours. No spam, ever.';},4000);
-});
 (function(){
   var u='Sodiipoabayomi2003',d='gmail.com',m='mailto:'+u+'@'+d;
   var el=document.getElementById('email-link');
@@ -650,6 +895,116 @@ document.getElementById('fsub').addEventListener('click',()=>{
   if(el){el.href=m;}
   if(ne){ne.href=m;}
   if(fe){fe.href=m;}
+
+  /* CONTACT FORM: paste your Formspree form ID between the quotes, e.g. "xyzabcd" */
+  var FORMSPREE_ID="";
+  var form=document.getElementById("cform"),btn=document.getElementById("fsub"),txt=document.getElementById("ftxt"),note=document.getElementById("fnote");
+  var idle="Typically responds within 24 hours. No spam, ever.";
+  function say(msg,cls){note.textContent=msg;note.className="fnote"+(cls?" "+cls:"");}
+  if(form){form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var fd=new FormData(form);
+    var name=(fd.get("name")||"").trim(),email=(fd.get("email")||"").trim(),msg=(fd.get("message")||"").trim();
+    if(!name||!msg||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say("Please add your name, a valid email and a short message.","err");return;}
+    if(fd.get("_gotcha")){return;}
+    if(!FORMSPREE_ID){
+      var body="From: "+name+" ("+email+")%0D%0ACompany: "+encodeURIComponent(fd.get("company")||"-")+"%0D%0AService: "+encodeURIComponent(fd.get("service")||"-")+"%0D%0A%0D%0A"+encodeURIComponent(msg);
+      window.location.href=m+"?subject="+encodeURIComponent("Project enquiry from "+name)+"&body="+body;
+      say("Opening your email app. If nothing opens, email me directly.","");
+      return;
+    }
+    btn.disabled=true;txt.textContent="Sending...";
+    fd.append("_subject","Portfolio enquiry from "+name);
+    fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",body:fd,headers:{"Accept":"application/json"}})
+      .then(function(r){if(!r.ok){throw new Error("bad status");}
+        form.reset();txt.textContent="Sent →";say("Thanks, your message is in. I will reply within 24 hours.","ok");
+        setTimeout(function(){txt.textContent="Send Message →";say(idle,"");},6000);})
+      .catch(function(){txt.textContent="Send Message →";say("That did not go through. Please email me directly instead.","err");})
+      .then(function(){btn.disabled=false;});
+  });}
+})();
+
+/* MOBILE MENU */
+(function(){
+  var b=document.getElementById("burger"),n=document.getElementById("nav");
+  if(!b){return;}
+  b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
+  n.querySelectorAll(".navl a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");b.setAttribute("aria-expanded","false");});});
+})();
+
+/* REEL STRIP */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll(".reel-clip video"));
+  if(!vids.length||!("IntersectionObserver" in window)){return;}
+  var rio=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;
+    if(en.isIntersecting){if(!v.src){v.src=v.dataset.src;}var p=v.play();if(p&&p.catch){p.catch(function(){});}}else{v.pause();}
+  });},{threshold:0.4});
+  vids.forEach(function(v){rio.observe(v);});
+})();
+
+/* MOTION VIDEOS
+   Fill one of: src (mp4 file in the repo, e.g. "videos/oren.mp4"), yt (YouTube video ID), x (full X post link).
+   Optional poster: an image path shown before the video loads. Never use apostrophes in these strings. */
+(function(){
+  var VIDEOS=[
+    {brand:"Gloam",title:"Brand film",src:"videos/gloam-brand-film.mp4",type:"Brand film",yt:"",x:"",poster:"videos/gloam-brand-film.jpg"},
+    {brand:"Sendra",title:"Money moves like a message",src:"videos/sendra-money-moves-like-a-message.mp4",type:"Product film",yt:"",x:"",poster:"videos/sendra-money-moves-like-a-message.jpg"},
+    {brand:"Nuvion",title:"Money has no borders",src:"videos/nuvion-money-has-no-borders.mp4",type:"Brand film",yt:"",x:"",poster:"videos/nuvion-money-has-no-borders.jpg"},
+    {brand:"Meteora",title:"DLX: The Two Worlds",src:"videos/meteora-dlx-the-two-worlds.mp4",type:"3D explainer",yt:"",x:"",poster:"videos/meteora-dlx-the-two-worlds.jpg"},
+    {brand:"ROOT Wallet",title:"Launch film",src:"videos/root-wallet-launch-film.mp4",type:"Launch film",yt:"",x:"",poster:"videos/root-wallet-launch-film.jpg"},
+    {brand:"Oren MCP",title:"Launch film",src:"videos/oren-mcp-launch-film.mp4",type:"Launch film",yt:"",x:"",poster:"videos/oren-mcp-launch-film.jpg"},
+    {brand:"Solflare",title:"Card Cashback",src:"videos/solflare-card-cashback.mp4",type:"Motion graphics",yt:"",x:"",poster:"videos/solflare-card-cashback.jpg"},
+    {brand:"Monica",title:"Crypto to naira explainer",src:"videos/monica-explainer.mp4",type:"Explainer",yt:"",x:"",poster:"videos/monica-explainer.jpg"},
+    {brand:"Solana",title:"Hacker House London",src:"videos/solana-hacker-house-london.mp4",type:"Anime short",yt:"",x:"",poster:"videos/solana-hacker-house-london.jpg"},
+    {brand:"Oren",title:"Brand film",src:"videos/oren-final.mp4",type:"Brand film",yt:"",x:"",poster:"videos/oren-final.jpg"},
+    {brand:"Oren",title:"Brand film 2",src:"videos/oren-film-2.mp4",type:"Brand film",yt:"",x:"",poster:"videos/oren-film-2.jpg"},
+    {brand:"Oren",title:"Oren Wrapped teaser",src:"videos/oren-wrapped-teaser.mp4",type:"Teaser",yt:"",x:"",poster:"videos/oren-wrapped-teaser.jpg"},
+    {brand:"mySauce",title:"Your cravings. One platform.",src:"videos/mysauce-your-cravings-one-platform.mp4",type:"10s promo",yt:"",x:"",poster:"videos/mysauce-your-cravings-one-platform.jpg"},
+    {brand:"Solana Breakpoint",title:"Breakpoint short",src:"videos/solana-breakpoint-short.mp4",type:"Short",yt:"",x:"",poster:"videos/solana-breakpoint-short.jpg"}
+  ];
+  var grid=document.getElementById("vgrid");
+  if(!grid){return;}
+  function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  grid.innerHTML=VIDEOS.map(function(v,i){
+    var media;
+    if(v.src){media='<video muted loop playsinline preload="none" data-src="'+esc(v.src)+'"'+(v.poster?' poster="'+esc(v.poster)+'"':"")+'></video><button class="vtap" type="button" aria-label="Toggle sound"><span class="vsnd"><i></i><b>Tap for sound</b></span></button>';}
+    else if(v.yt){media=(v.poster?'<img src="'+esc(v.poster)+'" alt=""/>':'<div class="vsoon"><div class="vplay"></div></div>')+'<button class="vtap" type="button" aria-label="Toggle sound"><span class="vsnd"><i></i><b>Tap for sound</b></span></button>';}
+    else if(v.x){media=(v.poster?'<img src="'+esc(v.poster)+'" alt=""/>':'<div class="vsoon"><div class="vplay"></div></div>')+'<a class="vxlink" href="'+esc(v.x)+'" target="_blank" rel="noopener"><span class="vsnd"><i></i><b>Watch on X ↗</b></span></a>';}
+    else{media='<div class="vsoon"><div class="vplay"></div><span>Film coming soon</span></div>';}
+    var feat=i===0;
+    return '<div class="vcard fade'+(feat?' feat':'')+'" data-i="'+i+'"><div class="vframe">'+media+'</div><div class="vinfo">'+(feat?'<div class="vfeat-k">Featured film</div>':'')+'<div class="vbrand">'+esc(v.brand)+'</div><div class="vtitle">'+esc(v.title)+'</div>'+(v.type?'<div class="vtags"><span class="chip">'+esc(v.type)+'</span><span class="chip">AI motion</span></div>':'')+'</div></div>';
+  }).join("");
+  var cards=[].slice.call(grid.querySelectorAll(".vcard"));
+  function ytCmd(f,fn){if(f&&f.contentWindow){f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*");}}
+  function muteAll(except){cards.forEach(function(c){if(c===except){return;}var vid=c.querySelector("video"),f=c.querySelector("iframe");
+    if(vid){vid.muted=true;}if(f){ytCmd(f,"mute");}c.classList.remove("live");var l=c.querySelector(".vsnd b");if(l&&(vid||f)){l.textContent="Tap for sound";}});}
+  cards.forEach(function(c){
+    var v=VIDEOS[+c.dataset.i],tap=c.querySelector(".vtap");
+    if(!tap){return;}
+    tap.addEventListener("click",function(){
+      var vid=c.querySelector("video"),f=c.querySelector("iframe"),on=!c.classList.contains("live");
+      if(on){muteAll(c);}
+      if(vid){if(!vid.src){vid.src=vid.dataset.src;}vid.muted=!on;if(on){var p=vid.play();if(p&&p.catch){p.catch(function(){});}}}
+      if(f){ytCmd(f,on?"unMute":"mute");if(on){ytCmd(f,"playVideo");}}
+      c.classList.toggle("live",on);
+      tap.querySelector("b").textContent=on?"Sound on":"Tap for sound";
+    });
+  });
+  if(!("IntersectionObserver" in window)){return;}
+  var vio=new IntersectionObserver(function(entries){entries.forEach(function(en){
+    var c=en.target,v=VIDEOS[+c.dataset.i],vid=c.querySelector("video");
+    if(vid){if(en.isIntersecting){if(!vid.src){vid.src=vid.dataset.src;}var p=vid.play();if(p&&p.catch){p.catch(function(){});}}else{vid.pause();}return;}
+    if(v.yt){var f=c.querySelector("iframe");
+      if(en.isIntersecting){
+        if(!f){f=document.createElement("iframe");
+          f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.yt)+"?autoplay=1&mute=1&loop=1&playlist="+encodeURIComponent(v.yt)+"&playsinline=1&controls=0&rel=0&modestbranding=1&enablejsapi=1";
+          f.allow="autoplay; encrypted-media; picture-in-picture";f.title=v.title;
+          c.querySelector(".vframe").insertBefore(f,c.querySelector(".vtap"));}
+        else{ytCmd(f,"playVideo");}
+      }else if(f){ytCmd(f,"pauseVideo");}
+    }
+  });},{threshold:0.5});
+  cards.forEach(function(c){vio.observe(c);});
 })();
 </script>
 </body>
