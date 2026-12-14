@@ -146,7 +146,7 @@ def sticker(name, cls):
 # ---------------------------------------------------------------- page frame
 def head(title, desc, path, body_class, jsonld=None):
     url = BASE + path
-    img = BASE + "/assets/img/og-default.jpg?v=" + _ver("assets/img/og-default.jpg")
+    img = BASE + "/assets/img/og-share.jpg?v=" + _ver("assets/img/og-share.jpg")
     full = title if title.startswith("Theophilus") else "%s | Theophilus (Web3theo)" % title
     ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld) if jsonld else ""
     return f"""<!DOCTYPE html>
