@@ -22,7 +22,7 @@ BANDS = [
     ("writing", "Writing", "/writing", "c-orange", "Long-form pieces on Solana, decentralization and payments.", "/assets/img/writing/from-1-to-100.jpg"),
     ("builds", "Builds", "/builds", "c-yellow", "A card game, an AI agent, a DeFi prototype and open source.", "/assets/img/theophilus-portrait.jpg"),
     ("films", "Films", "/films", "c-blue", "Brand films, launch films and explainers for Web3 teams.", "/videos/gloam-brand-film.jpg"),
-    ("about", "About", "/#about", "c-pink", "Who he is, what he has won, and how to reach him.", ""),
+    ("about", "About", "/about", "c-pink", "Who he is, what he has won, and how to reach him.", ""),
 ]
 ROLE_OF = {"writing": "Writer", "builds": "Developer", "films": "AI motion video creator"}
 
@@ -71,7 +71,7 @@ STK = {
             + "".join(f'<line x1="60" y1="60" x2="{60 + 44 * math.cos(math.pi * i / 6):.1f}" y2="{60 + 44 * math.sin(math.pi * i / 6):.1f}" stroke="#111" stroke-width="5" stroke-linecap="round"/>' for i in range(12))
             + '<circle cx="60" cy="60" r="7" fill="#111"/></svg>',
     "wins": f'<svg viewBox="0 0 120 120"><polygon points="{_burst(16, 58, 48)}" fill="#d8f57b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>'
-            '<text x="60" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="30" fill="#111">12+</text>'
+            '<text x="60" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="30" fill="#111">25+</text>'
             '<text x="60" y="80" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="14" fill="#111">WINS</text></svg>',
     "nib": f'<svg viewBox="0 0 120 120"><path d="{_scallop(14, 50, 9)}" fill="#ef7e4e" stroke="#111" stroke-width="2.5"/>'
            '<path d="M60 26 L80 58 L66 92 L54 92 L40 58 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>'
@@ -93,6 +93,16 @@ STK = {
              '<circle cx="50" cy="40" r="22" fill="none" stroke="#111" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="10" ry="22" fill="none" stroke="#111" stroke-width="2"/>'
              '<line x1="28" y1="40" x2="72" y2="40" stroke="#111" stroke-width="2"/><line x1="31" y1="30" x2="69" y2="30" stroke="#111" stroke-width="1.5"/><line x1="31" y1="50" x2="69" y2="50" stroke="#111" stroke-width="1.5"/></svg>',
 }
+
+
+def _badge(fill, lines, sizes, ys):
+    t = "".join(f'<text x="60" y="{y}" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="{z}" fill="#111">{l}</text>' for l, z, y in zip(lines, sizes, ys))
+    return f'<svg viewBox="0 0 120 120"><polygon points="{_burst(16, 58, 48)}" fill="{fill}" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>{t}</svg>'
+
+
+STK["lp"] = _badge("#a3a2f7", ["LP ARMY", "METEORA"], [17, 12], [58, 76])
+STK["turbin"] = _badge("#f6d3ea", ["TURBIN3", "GRAD"], [18, 14], [58, 78])
+STK["fall"] = _badge("#c7e0ee", ["SOLANA", "FALL", "CLASS"], [16, 13, 13], [50, 67, 82])
 
 
 def sticker(name, cls):
@@ -243,8 +253,44 @@ def cover(w):
     return f'<div class="cover tcover" aria-hidden="true"><span>{E(w["category"])}</span><strong>{E(w["title"])}</strong></div>'
 
 
-# ---------------------------------------------------------------- home
+# ---------------------------------------------------------------- landing (one screen)
 def home():
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Theophilus", "alternateName": "Web3theo",
+          "url": BASE + "/", "image": BASE + "/assets/img/theophilus.jpg",
+          "jobTitle": "Writer, developer and AI motion video creator",
+          "sameAs": [S["x"], S["medium"], S["github"], S["linkedin"]]}
+    page = head("Theophilus (Web3theo): writer, developer and AI motion video creator",
+                "Theophilus (Web3theo) writes about Solana, builds on it and makes AI motion films for Web3 teams. 25+ competition wins.",
+                "/", "home", ld) + topbar(True)
+    page += f"""<section class="index" id="top">
+  <h1 class="sr">Theophilus (Web3theo): writer, developer and AI motion video creator</h1>
+  <p class="note-hand" aria-hidden="true">write it.<br>build it.<br>film it.</p>
+  {bands()}
+  <div class="collage">
+    <figure class="seam-film" aria-hidden="true">
+      <svg class="pclip" viewBox="0 0 40 110"><path d="M28 30 V86 a9 9 0 0 1 -18 0 V22 a14 14 0 0 1 28 0 V80" fill="none" stroke="#8a8a8a" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <img src="/videos/gloam-brand-film.jpg" alt="">
+      <figcaption>now showing: gloam</figcaption>
+    </figure>
+    <figure class="taped" aria-hidden="true">
+      <span class="tape tp1"></span><span class="tape tp2"></span>
+      <img src="/assets/img/theophilus.jpg" alt="" fetchpriority="high">
+      <figcaption class="taped-hand">hi, I’m Theophilus</figcaption>
+    </figure>
+    {sticker("star", "s-star")}{sticker("globe", "s-globe")}{sticker("wins", "s-wins")}{sticker("lp", "s-lp")}{sticker("turbin", "s-turbin")}{sticker("fall", "s-fall")}
+    <p class="index-foot">SOLANA · WEB3 · 25+ WINS</p>
+  </div>
+</section>
+</main>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
+"""
+    write("index.html", page)
+
+
+# ---------------------------------------------------------------- about + contact
+def about_page():
     st = {s["l"]: s["n"] for s in C["stats"]}
     proof = [
         (st["competition wins"], "Competition wins", "Writing bounties and competitions across the Solana ecosystem.", "c-orange"),
@@ -263,30 +309,12 @@ def home():
     socials = "".join(
         f'<li><a href="{u}" target="_blank" rel="noopener">{n} <span aria-hidden="true">↗</span></a></li>'
         for n, u in [("X", S["x"]), ("Medium", S["medium"]), ("GitHub", S["github"]), ("LinkedIn", S["linkedin"])])
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Theophilus", "alternateName": "Web3theo",
-          "url": BASE + "/", "image": BASE + "/assets/img/theophilus.jpg",
-          "jobTitle": "Writer, developer and AI motion video creator",
-          "sameAs": [S["x"], S["medium"], S["github"], S["linkedin"]]}
     form_id = S.get("formspree_id", "")
-    page = head("Theophilus (Web3theo): writer, developer and AI motion video creator",
-                "Theophilus (Web3theo) writes about Solana, builds on it and makes AI motion films for Web3 teams. 12+ competition wins.",
-                "/", "home", ld) + topbar(True)
-    page += f"""<section class="index" id="top">
-  <h1 class="sr">Theophilus (Web3theo): writer, developer and AI motion video creator</h1>
-  <p class="note-hand n-top" aria-hidden="true">write it.<br>build it.<br>film it.</p>
-  {bands()}
-  <figure class="taped" aria-hidden="true">
-    <span class="tape tp1"></span><span class="tape tp2"></span>
-    <img src="/assets/img/theophilus.jpg" alt="" fetchpriority="high">
-    <span class="taped-hand">hi, I’m Theophilus</span>
-  </figure>
-  {sticker("star", "s-star")}{sticker("globe", "s-globe")}{sticker("wins", "s-wins")}{sticker("nib", "s-nib")}{sticker("play", "s-play")}{sticker("stamp", "s-stamp")}
-  <p class="index-foot">SOLANA · WEB3 · 12+ WINS</p>
-</section>
-
-<section class="story c-pink" id="about">
+    page = inner_head("About", "About Theophilus (Web3theo): writer, developer and AI motion video creator in the Solana ecosystem, with 25+ competition wins.",
+                      "/about", "about")
+    page += ptitle("ABOUT WEB3THEO", "Writer, developer and AI motion video creator,", "with 25+ competition wins.")
+    page += f"""<section class="story">
   <div class="wrap story-in">
-    <p class="eyebrow">04 · About</p>
     <p class="big fade">I came into Web3 from graphic design and content writing. Now I write about Solana, build on it, and make AI motion films for the teams inside it.</p>
     <p class="big dim fade">Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG contributor. LP Army member for Meteora.</p>
   </div>
@@ -307,7 +335,7 @@ def home():
   </div>
 </section>
 
-<section class="sides-sec" id="sides">
+<section class="sides-sec">
   <div class="wrap">
     <p class="eyebrow">Three sides of Web3theo</p>
     <h2 class="sec-h">One person. Three sides.</h2>
@@ -330,17 +358,9 @@ def home():
       <p class="eyebrow">Recognition</p>
       <h2 class="award-h">Won Best DX Reports</h2>
       <p class="award-sub">Jupiter hackathon, with Market Whisperer, an AI trading agent built solo.</p>
+      <ul class="socials">{socials}</ul>
     </div>
   </div>
-</section>
-
-<section class="explore" id="doors">
-  <div class="wrap">
-    <p class="eyebrow">Explore his work</p>
-    <h2 class="sec-h">Choose a door.</h2>
-  </div>
-  {bands(only=["writing", "builds", "films"], mini=True)}
-  <div class="wrap"><ul class="socials">{socials}</ul></div>
 </section>
 
 {contact()}
@@ -357,8 +377,8 @@ def home():
   </div>
 </section>
 """
-    page += footer()
-    write("index.html", page)
+    page += more_doors("about") + footer()
+    write("about.html", page)
 
 
 # ---------------------------------------------------------------- inner pages
@@ -533,7 +553,7 @@ def notfound():
 
 
 def seo():
-    urls = ["/", "/writing", "/builds", "/films"]
+    urls = ["/", "/writing", "/builds", "/films", "/about"]
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
@@ -543,5 +563,5 @@ def seo():
 
 
 if __name__ == "__main__":
-    home(); writing_page(); builds_page(); films_page(); notfound(); seo()
+    home(); about_page(); writing_page(); builds_page(); films_page(); notfound(); seo()
     print("built")

@@ -12,7 +12,7 @@
     "formspree_id": ""
   },
   "stats": [
-    {"n": "12+", "l": "competition wins"},
+    {"n": "25+", "l": "competition wins"},
     {"n": "10", "l": "published articles"},
     {"n": "14", "l": "films"},
     {"n": "7", "l": "builds and products"}
@@ -280,7 +280,7 @@
     ["Technical writing", "Deep-dives on validators, MEV, DeFi and on-chain mechanics."],
     ["Thread campaigns", "Hooks, visual-first threads and structured distribution."],
     ["Community content", "Social media management and campaigns for Web3 communities."],
-    ["Bounty writing", "Competition writing on Superteam Earn and beyond. 12+ wins."],
+    ["Bounty writing", "Competition writing on Superteam Earn and beyond. 25+ wins."],
     ["Solana development", "Hackathon builds, Anchor and Rust prototypes, SDK bug hunting."],
     ["Community coaching", "Call summaries, weekly reports and recaps that keep a cohort moving."]
   ],

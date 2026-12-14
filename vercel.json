@@ -2,13 +2,40 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {"source": "/writings", "destination": "/writing", "permanent": false},
-    {"source": "/videos", "destination": "/films", "permanent": false},
-    {"source": "/projects", "destination": "/builds", "permanent": false},
-    {"source": "/about", "destination": "/#about", "permanent": false}
+    {
+      "source": "/writings",
+      "destination": "/writing",
+      "permanent": false
+    },
+    {
+      "source": "/videos",
+      "destination": "/films",
+      "permanent": false
+    },
+    {
+      "source": "/projects",
+      "destination": "/builds",
+      "permanent": false
+    }
   ],
   "headers": [
-    {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
-    {"source": "/videos/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/videos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }
