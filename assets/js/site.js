@@ -214,3 +214,28 @@
   if ("ResizeObserver" in window) { new ResizeObserver(rebuild).observe(document.body); }
   build();
 })();
+
+/* count up the proof numbers when they scroll into view */
+(function () {
+  var nums = document.querySelectorAll(".pc-n[data-count]");
+  if (!nums.length) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return;
+  function run(el) {
+    var end = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var suf = el.getAttribute("data-suffix") || "";
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min((ts - t0) / 1100, 1);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e) + (k === 1 ? suf : "");
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } });
+  }, { threshold: .5 });
+  nums.forEach(function (el) { io.observe(el); });
+})();

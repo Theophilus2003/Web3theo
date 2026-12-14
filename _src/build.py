@@ -506,9 +506,23 @@ def about_page():
         (st["films"], "AI motion videos", "Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren and more.", "c-blue"),
         (st["builds and products"], "Builds and products", "An AI trading terminal, a Solana card game, an AI agent, a DeFi prototype and open source.", "c-pink"),
     ]
+    ws = sorted([w for w in C["writings"] if w.get("cover")], key=lambda w: w["date"], reverse=True)[:4]
+    thumbs_w = "".join(f'<img src="/assets/img/writing/{w["cover"]}" alt="" loading="lazy">' for w in ws)
+    vids = ["gloam-brand-film.jpg", "sendra-money-moves-like-a-message.jpg", "nuvion-money-has-no-borders.jpg", "oren-mcp-launch-film.jpg"]
+    thumbs_v = "".join(f'<img src="/media/{v}" alt="" loading="lazy">' for v in vids)
+    wins = [f'{b["category"]} · {b["prize"]}' for b in C.get("bounty_wins", [])] + ["Jupiter · Best DX Reports"]
+    chips_w = "".join(f'<span class="chip">{E(x)}</span>' for x in wins) + '<span class="chip ghost">and more</span>'
+    chips_b = "".join(f'<span class="chip">{E(x)}</span>' for x in ["Oren", "KingdomSol", "StableSave", "Cap"]) + '<span class="chip ghost">and more</span>'
+    extras = [(f'<div class="pchips">{chips_w}</div>', "wins", "/writing"),
+              (f'<div class="pthumbs">{thumbs_w}</div>', "nib", "/writing"),
+              (f'<div class="pthumbs wide">{thumbs_v}</div>', "play", "/videos"),
+              (f'<div class="pchips">{chips_b}</div>', "code", "/builds")]
+    def cnt(n):
+        d = "".join(ch for ch in n if ch.isdigit())
+        return f'<span class="pc-n" data-count="{d}" data-suffix="{E(n[len(d):])}">{E(n)}</span>'
     proof_html = "".join(
-        f'<div class="stat fade"><div class="stat-n">{E(n)}</div><div class="stat-t"><h3><span class="pip {c}"></span>{E(h)}</h3><p>{E(p)}</p></div></div>'
-        for n, h, p, c in proof)
+        f'<a class="pcard fade {c}" href="{href}">{sticker(stk, "s-pc")}{cnt(n)}<h3>{E(h)}</h3><p>{E(t)}</p>{ex}<span class="pc-go">See them →</span></a>'
+        for (n, h, t, c), (ex, stk, href) in zip(proof, extras))
     logos = "".join(
         f'<li class="tile fade"><img src="/assets/img/logos/{f}" alt="{E(n)}" loading="lazy"><span>{E(n)}</span></li>'
         for n, f in C["logos"])
@@ -538,7 +552,7 @@ def about_page():
 <section class="proof">
   <div class="wrap">
     <p class="eyebrow">Proof of work</p>
-    <div class="stats">{proof_html}</div>
+    <div class="pgrid">{proof_html}</div>
   </div>
 </section>
 

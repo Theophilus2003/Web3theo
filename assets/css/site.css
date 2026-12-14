@@ -403,3 +403,25 @@ mark { background: var(--yellow); padding: 0 4px; color: inherit; }
 
 /* keep the whole tab bar visible on laptops and tablets */
 @media (max-width: 1100px) { .pill-name { font-size: 14px; padding: 8px 14px; margin-right: 14px; } }
+
+/* proof of work: colour cards with real proof under each number */
+.proof { padding: 9vh 0 6vh; }
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); margin-top: 26px; }
+.pcard { position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 3vw, 40px); background: var(--c); border: 1.5px solid var(--ink); border-radius: 36px; color: var(--ink); text-decoration: none; box-shadow: 6px 8px 0 rgba(17, 17, 17, .12); transition: transform .3s ease, box-shadow .3s ease; }
+.pcard:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 8px 14px 0 rgba(17, 17, 17, .16); }
+.pc-n { font: 400 clamp(64px, 8vw, 120px)/.9 var(--disp); letter-spacing: -.05em; }
+.pcard h3 { font: 700 clamp(16px, 1.5vw, 20px)/1.25 var(--disp); text-transform: uppercase; letter-spacing: .05em; margin: 6px 0 0; }
+.pcard p { margin: 0; color: var(--ink); opacity: .78; max-width: 440px; }
+.s-pc { position: absolute; top: 18px; right: 18px; width: clamp(64px, 6.4vw, 96px); transform: rotate(9deg); transition: transform .4s ease; }
+.pcard:hover .s-pc { transform: rotate(-6deg) scale(1.06); }
+.pchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font: 700 11px/1 var(--disp); letter-spacing: .08em; text-transform: uppercase; background: var(--cream); border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 12px; }
+.chip.ghost { background: transparent; border-style: dashed; }
+.pthumbs { display: flex; margin-top: 10px; padding-left: 6px; }
+.pthumbs img { width: 30%; max-width: 132px; aspect-ratio: 16 / 10.5; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 12px; margin-left: -6%; background: #111; box-shadow: 3px 4px 0 rgba(17, 17, 17, .14); }
+.pthumbs img:first-child { margin-left: 0; }
+.pthumbs img:nth-child(odd) { transform: rotate(-3deg); } .pthumbs img:nth-child(even) { transform: rotate(3deg) translateY(4px); }
+.pthumbs.wide img { aspect-ratio: 16 / 9; }
+.pc-go { margin-top: auto; padding-top: 10px; font: 700 12px var(--disp); letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 720px) { .pgrid { grid-template-columns: 1fr; } .pcard { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) { .pcard, .s-pc { transition: none; } }
