@@ -8,13 +8,13 @@
       "permanent": false
     },
     {
-      "source": "/videos",
-      "destination": "/films",
+      "source": "/projects",
+      "destination": "/builds",
       "permanent": false
     },
     {
-      "source": "/projects",
-      "destination": "/builds",
+      "source": "/films",
+      "destination": "/videos",
       "permanent": false
     }
   ],
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/videos/(.*)",
+      "source": "/media/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

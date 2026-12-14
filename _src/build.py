@@ -3,7 +3,7 @@
 
 Run from the repo root:  python3 _src/build.py
 Writes index.html (the portfolio index and home story), writing.html,
-builds.html, films.html, 404.html, sitemap.xml and robots.txt.
+builds.html, videos.html, 404.html, sitemap.xml and robots.txt.
 Edit _src/content.json for words. Stickers are drawn in this file.
 """
 import json, os, html, datetime, math
@@ -21,10 +21,10 @@ EMAIL_HTML = "Sodiipoabayomi2003&#64;gmail&#46;com"  # turned into a mailto by a
 BANDS = [
     ("writing", "Writing", "/writing", "c-orange", "Long-form pieces on Solana, decentralization and payments.", "/assets/img/writing/from-1-to-100.jpg"),
     ("builds", "Builds", "/builds", "c-yellow", "A card game, an AI agent, a DeFi prototype and open source.", "/assets/img/theophilus-portrait.jpg"),
-    ("films", "Films", "/films", "c-blue", "Brand films, launch films and explainers for Web3 teams.", "/videos/gloam-brand-film.jpg"),
+    ("videos", "Videos", "/videos", "c-blue", "Brand films, launch films and explainers for Web3 teams.", "/media/gloam-brand-film.jpg"),
     ("about", "About", "/about", "c-pink", "Who he is, what he has won, and how to reach him.", ""),
 ]
-ROLE_OF = {"writing": "Writer", "builds": "Developer", "films": "AI motion video creator"}
+ROLE_OF = {"writing": "Writer", "builds": "Developer", "videos": "AI motion video creator"}
 
 
 def fmt_date(d, f="%b %-d, %Y"):
@@ -270,7 +270,7 @@ def home():
   <div class="collage">
     <figure class="seam-film" aria-hidden="true">
       <svg class="pclip" viewBox="0 0 40 110"><path d="M28 30 V86 a9 9 0 0 1 -18 0 V22 a14 14 0 0 1 28 0 V80" fill="none" stroke="#8a8a8a" stroke-width="3.4" stroke-linecap="round"/></svg>
-      <img src="/videos/gloam-brand-film.jpg" alt="">
+      <img src="/media/gloam-brand-film.jpg" alt="">
       <figcaption>now showing: gloam</figcaption>
     </figure>
     <figure class="taped" aria-hidden="true">
@@ -413,26 +413,26 @@ def builds_page():
 
 
 # ---------------------------------------------------------------- films: archive tiles
-def films_page():
+def videos_page():
     V = C["videos"]
     feat = next(v for v in V if v.get("featured"))
     cols = ["c-orange", "c-yellow", "c-blue", "c-pink", "c-lilac", "c-lime"]
-    tiles = f"""<button class="atile big" type="button" data-src="/videos/{feat['slug']}.mp4" data-title="{E(feat['brand'])}: {E(feat['title'])}" aria-label="Play {E(feat['brand'])} {E(feat['title'])} with sound">
-  <video autoplay muted loop playsinline preload="metadata" poster="/videos/{feat['slug']}.jpg" src="/videos/{feat['slug']}.mp4"></video>
+    tiles = f"""<button class="atile big" type="button" data-src="/media/{feat['slug']}.mp4" data-title="{E(feat['brand'])}: {E(feat['title'])}" aria-label="Play {E(feat['brand'])} {E(feat['title'])} with sound">
+  <video autoplay muted loop playsinline preload="metadata" poster="/media/{feat['slug']}.jpg" src="/media/{feat['slug']}.mp4"></video>
   <span class="acap c-lime">{E(feat['brand'].upper())} · {E(feat['type'].upper())} · {mmss(DUR.get(feat['slug'], 0))}</span>
   <span class="aplay">Tap for sound</span>
 </button>"""
     wide = {3, 8}
     for i, v in enumerate([x for x in V if x is not feat]):
         cls = "atile wide" if i in wide else "atile"
-        tiles += f"""<button class="{cls}" type="button" data-src="/videos/{v['slug']}.mp4" data-title="{E(v['brand'])}: {E(v['title'])}" aria-label="Play {E(v['brand'])} {E(v['title'])}">
-  <img src="/videos/{v['slug']}.jpg" alt="" loading="lazy">
+        tiles += f"""<button class="{cls}" type="button" data-src="/media/{v['slug']}.mp4" data-title="{E(v['brand'])}: {E(v['title'])}" aria-label="Play {E(v['brand'])} {E(v['title'])}">
+  <img src="/media/{v['slug']}.jpg" alt="" loading="lazy">
   <span class="acap {cols[i % 6]}">{E(v['brand'].upper())} · {E(v['type'].upper())} · {mmss(DUR.get(v['slug'], 0))}</span>
   <span class="aplay" aria-hidden="true">▶</span>
 </button>"""
-    page = inner_head("Films", "AI motion films by Theophilus (Web3theo) for Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren, Solflare and more.",
-                      "/films", "films")
-    page += sr_title("Films by Theophilus (Web3theo)", "14 AI motion films for teams across Web3. <mark>Tap any tile to watch.</mark>")
+    page = inner_head("Videos", "AI motion videos by Theophilus (Web3theo) for Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren, Solflare and more.",
+                      "/videos", "videos")
+    page += sr_title("Videos by Theophilus (Web3theo)", "14 AI motion videos for teams across Web3. <mark>Tap any tile to watch.</mark>")
     page += f'<section class="arch"><div class="wrap"><div class="atiles">{tiles}</div></div></section>'
     page += """<dialog class="player" id="player" aria-label="Film player">
   <div class="player-in"><p class="player-t" id="player-title"></p><button class="player-x" type="button" id="player-close">Close</button>
@@ -440,7 +440,7 @@ def films_page():
 </dialog>
 """
     page += footer()
-    write("films.html", page)
+    write("videos.html", page)
 
 
 # ---------------------------------------------------------------- about
@@ -449,7 +449,7 @@ def about_page():
     proof = [
         (st["competition wins"], "Competition wins", "Writing bounties and competitions across the Solana ecosystem.", "c-orange"),
         (st["published articles"], "Long-form articles", "Decentralization, payments, treasuries and the SuperteamNG story.", "c-yellow"),
-        (st["films"], "AI motion films", "Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren and more.", "c-blue"),
+        (st["films"], "AI motion videos", "Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren and more.", "c-blue"),
         (st["builds and products"], "Builds and products", "An AI trading terminal, a Solana card game, an AI agent, a DeFi prototype and open source.", "c-pink"),
     ]
     proof_html = "".join(
@@ -531,7 +531,7 @@ def about_page():
 def contact_page():
     form_id = S.get("formspree_id", "")
     st = {s["l"]: s["n"] for s in C["stats"]}
-    rows = [("LONG-FORM WRITING", st["published articles"]), ("BUILDS AND PRODUCTS", st["builds and products"]), ("AI MOTION FILMS", st["films"]), ("COMPETITION WINS", st["competition wins"])]
+    rows = [("LONG-FORM WRITING", st["published articles"]), ("BUILDS AND PRODUCTS", st["builds and products"]), ("AI MOTION VIDEOS", st["films"]), ("COMPETITION WINS", st["competition wins"])]
     items = "".join(f'<li><span>{a}</span><span class="dots"></span><span>{b}</span></li>' for a, b in rows)
     bars = "".join(f'<span style="width:{w}px"></span>' for w in [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 2, 2, 1, 3, 1])
     links = [("Email", "#", EMAIL_HTML, True), ("X", S["x"], "@web3_theo", False), ("LinkedIn", S["linkedin"], "LinkedIn", False),
@@ -585,7 +585,7 @@ def notfound():
 
 
 def seo():
-    urls = ["/", "/writing", "/builds", "/films", "/about", "/contact"]
+    urls = ["/", "/writing", "/builds", "/videos", "/about", "/contact"]
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
@@ -595,5 +595,5 @@ def seo():
 
 
 if __name__ == "__main__":
-    home(); about_page(); contact_page(); writing_page(); builds_page(); films_page(); notfound(); seo()
+    home(); about_page(); contact_page(); writing_page(); builds_page(); videos_page(); notfound(); seo()
     print("built")
