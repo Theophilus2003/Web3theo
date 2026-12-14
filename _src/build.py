@@ -340,6 +340,18 @@ def sr_title(text, intro):
     return f'<section class="slim"><div class="wrap"><h1 class="sr">{E(text)}</h1><p class="slim-intro">{intro}</p></div></section>'
 
 
+def dcover(kind, label, title):
+    if kind == "breakpoint":
+        return ('<span class="dcover dc-bp" aria-hidden="true"><span class="dc-top">SUPERTEAM EARN / BREAKPOINT 2026</span>'
+                '<strong>Breakpoint London <em>Starter Pack</em></strong>'
+                '<span class="dc-bot">THE STARTER PACK / WEB3THEO</span><span class="dc-seal">5TH<br>PRIZE</span></span>')
+    if kind == "oren":
+        return ('<span class="dcover dc-oren" aria-hidden="true"><span class="dc-top">~/oren.finance/blog <i class="dc-cur"></i></span>'
+                '<strong>Writing for the <em>Oren</em> blog</strong>'
+                '<span class="dc-chips"><b>TOKENIZED STOCKS</b><b>AI TRADING AGENTS</b><b>GUIDES</b></span></span>')
+    return f'<span class="tcover c-lilac"><span>{E(label)}</span><strong>{E(title)}</strong></span>'
+
+
 # ---------------------------------------------------------------- writing: work grid
 def writing_page():
     ws = sorted(C["writings"], key=lambda w: w["date"], reverse=True)
@@ -357,7 +369,7 @@ def writing_page():
 </article>"""
     wins_cards = ""
     for j, b in enumerate(C.get("bounty_wins", [])):
-        cov = f'<img src="/assets/img/writing/{b["cover"]}" alt="" loading="lazy">' if b.get("cover") else f'<span class="tcover {["c-lime", "c-lilac"][j % 2]}"><span>{E(b["category"])} · {E(b["prize"])}</span><strong>{E(b["title"])}</strong></span>'
+        cov = f'<img src="/assets/img/writing/{b["cover"]}" alt="" loading="lazy">' if b.get("cover") else dcover(b.get("design", ""), f'{b["category"]} · {b["prize"]}', b["title"])
         media = f'<a class="wmedia" href="{b["url"]}" target="_blank" rel="noopener" tabindex="-1">{cov}</a>' if b.get("url") else f'<div class="wmedia">{cov}</div>'
         h2 = f'<a href="{b["url"]}" target="_blank" rel="noopener">{E(b["title"])}</a>' if b.get("url") else E(b["title"])
         wins_cards += f"""<article class="wcard fade">
@@ -368,7 +380,7 @@ def writing_page():
     cards = wins_cards + cards
     for x in C.get("extra_writing", []):
         cards += f"""<article class="wcard fade">
-  <a class="wmedia" href="{x['url']}" target="_blank" rel="noopener" tabindex="-1"><span class="tcover c-lilac"><span>{E(x['category'])}</span><strong>{E(x['title'])}</strong></span></a>
+  <a class="wmedia" href="{x['url']}" target="_blank" rel="noopener" tabindex="-1">{dcover(x.get('design', ''), x['category'], x['title'])}</a>
   <div class="cap"><h2><a href="{x['url']}" target="_blank" rel="noopener">{E(x['title'])}</a></h2><span class="cap-c">{E(x['category'])}</span></div>
   <p class="meta">{E(x['dek'])}</p>
 </article>"""
@@ -382,6 +394,46 @@ def writing_page():
 
 
 # ---------------------------------------------------------------- builds: work grid
+def build_art(kind):
+    I = "#111"
+    if kind == "whot":
+        def card(x, y, r, sym, n):
+            return (f'<g transform="translate({x} {y}) rotate({r})"><rect x="-58" y="-82" width="116" height="164" rx="12" fill="#fffdf6" stroke="{I}" stroke-width="3"/>'
+                    f'<text x="-44" y="-56" font-family="Space Mono, monospace" font-weight="700" font-size="20" fill="#9b1c2c">{n}</text>{sym}'
+                    f'<text x="44" y="70" font-family="Space Mono, monospace" font-weight="700" font-size="20" fill="#9b1c2c" text-anchor="end">{n}</text></g>')
+        circ = '<circle cx="0" cy="4" r="30" fill="#9b1c2c"/>'
+        tri = '<path d="M0 -30 L32 30 L-32 30 Z" fill="#9b1c2c"/>'
+        star = '<path d="M0 -34 L10 -10 L35 -10 L15 6 L22 32 L0 16 L-22 32 L-15 6 L-35 -10 L-10 -10 Z" fill="#9b1c2c"/>'
+        return (f'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#14532d"/>'
+                f'<g opacity=".18" stroke="#fff" stroke-width="1">' + "".join(f'<line x1="0" y1="{y}" x2="400" y2="{y}"/>' for y in range(10, 250, 20)) + '</g>'
+                + card(130, 130, -16, circ, 5) + card(200, 118, 0, tri, 7) + card(270, 130, 16, star, 14)
+                + '<text x="20" y="34" font-family="Space Mono, monospace" font-weight="700" font-size="14" letter-spacing="3" fill="#fffdf6">WHOT · ON SOLANA</text></svg>')
+    if kind == "dca":
+        pts = [(30, 170), (70, 150), (110, 176), (150, 132), (190, 146), (230, 108), (270, 124), (310, 86), (370, 70)]
+        line = " ".join(f"{x},{y}" for x, y in pts)
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="#d8f57b" stroke="{I}" stroke-width="2"/>' for x, y in pts[1:-1:2])
+        return (f'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#16161a"/>'
+                '<g stroke="#2b2b33" stroke-width="1">' + "".join(f'<line x1="0" y1="{y}" x2="400" y2="{y}"/>' for y in range(40, 250, 30)) + '</g>'
+                f'<polyline points="{line}" fill="none" stroke="#a3a2f7" stroke-width="4" stroke-linejoin="round"/>{dots}'
+                '<text x="20" y="30" font-family="Space Mono, monospace" font-weight="700" font-size="13" letter-spacing="3" fill="#fffdf6">ADAPTIVE DCA AGENT</text>'
+                '<rect x="20" y="200" width="150" height="30" rx="15" fill="#d8f57b"/><text x="95" y="220" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="12" fill="#111">BUY THE DIP</text>'
+                '<rect x="182" y="200" width="198" height="30" rx="15" fill="none" stroke="#a3a2f7" stroke-width="2"/><text x="281" y="220" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#a3a2f7">JUPITER · PREDICTION DATA</text></svg>')
+    if kind == "pitch":
+        return (f'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#1f7a3a"/>'
+                + "".join(f'<rect x="{x}" y="0" width="40" height="250" fill="#22843f"/>' for x in range(0, 400, 80)) +
+                '<g fill="none" stroke="#fffdf6" stroke-width="3"><rect x="20" y="20" width="360" height="210"/><line x1="200" y1="20" x2="200" y2="230"/><circle cx="200" cy="125" r="38"/><rect x="20" y="80" width="46" height="90"/><rect x="334" y="80" width="46" height="90"/></g>'
+                '<circle cx="200" cy="125" r="5" fill="#fffdf6"/>'
+                '<g transform="translate(232 54) rotate(6)"><rect width="132" height="34" rx="8" fill="#fff3b0" stroke="#111" stroke-width="2"/><text x="66" y="22" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="12" fill="#111">LIVE TABLE</text></g>'
+                '<text x="36" y="212" font-family="Space Mono, monospace" font-weight="700" font-size="13" letter-spacing="2" fill="#fffdf6">WORLD CUP SWEEPSTAKE</text></svg>')
+    if kind == "term":
+        rows = ["$ t3n signup", "$ t3n quickstart", "$ build tee-contract", "$ register contract", "$ invoke contract"]
+        t = "".join(f'<text x="28" y="{78 + i * 30}" font-family="Space Mono, monospace" font-size="15" fill="#fffdf6">{r}</text><text x="370" y="{78 + i * 30}" text-anchor="end" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="#d8f57b">OK</text>' for i, r in enumerate(rows))
+        return (f'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#16161a"/>'
+                '<rect width="400" height="34" fill="#26262c"/><circle cx="22" cy="17" r="6" fill="#ef7e4e"/><circle cx="42" cy="17" r="6" fill="#fff3b0"/><circle cx="62" cy="17" r="6" fill="#d8f57b"/>'
+                '<text x="388" y="22" text-anchor="end" font-family="Space Mono, monospace" font-size="11" letter-spacing="2" fill="#8a8a92">TERMINAL3 ADK</text>' + t + '</svg>')
+    return ""
+
+
 def builds_page():
     P = {p["slug"]: p for p in C["projects"]}
     order = ["oren", "kingdomsol", "market-whisperer", "stablesave", "pollinet", "kickoff-pool", "cap", "bounty-builds"]
@@ -395,8 +447,10 @@ def builds_page():
         links = "".join(f'<a class="go" href="{l["url"]}" target="_blank" rel="noopener">{E(l["label"])} <span aria-hidden="true">↗</span></a>' for l in p.get("links", []))
         note = f'<p class="note">{E(p["note"])}</p>' if p.get("note") else ""
         clip = CLIP if i % 3 == 1 else ""
+        shot = (f'<img class="bshot" src="/assets/img/builds/{p["image"]}" alt="{E(p["name"])} screenshot" loading="lazy">' if p.get("image")
+                else f'<span class="bshot bart" aria-hidden="true">{build_art(p.get("design", ""))}</span>')
         cards += f"""<article class="wcard bcard fade" id="{s}">
-  <div class="wmedia bface {cols[i % 4]}"><span class="bname">{E(p['name'])}</span><span class="bkind">{E(p['role'])}</span>{sticker(stk[i], "s-card")}</div>{clip}
+  <div class="wmedia bface has-shot {cols[i % 4]}">{shot}<span class="bname">{E(p['name'])}</span><span class="bkind">{E(p['role'])}</span>{sticker(stk[i], "s-card")}</div>{clip}
   <div class="cap"><h2>{E(p['name'])}</h2><span class="cap-c">{E(p['kind'])}</span></div>
   <p class="dek">{E(p['overview'])}</p>
   {('<p class="dek"><strong>My part.</strong> ' + E(p["contribution"]) + "</p>") if p["slug"] == "oren" else ""}

@@ -1,634 +1,653 @@
 {
-  "site": {
-    "url": "https://web3theo-green.vercel.app",
-    "name": "Theophilus (Web3Theo)",
-    "short": "Web3Theo",
-    "role": "Web3 content creator, writer & builder",
-    "x": "https://x.com/web3_theo",
-    "x_handle": "@web3_theo",
-    "medium": "https://medium.com/@sodiipoabayomi2003",
-    "github": "https://github.com/Theophilus2003",
-    "linkedin": "https://www.linkedin.com/in/web-iii-theo-693066312/",
-    "formspree_id": ""
+ "site": {
+  "url": "https://web3theo-green.vercel.app",
+  "name": "Theophilus (Web3Theo)",
+  "short": "Web3Theo",
+  "role": "Web3 content creator, writer & builder",
+  "x": "https://x.com/web3_theo",
+  "x_handle": "@web3_theo",
+  "medium": "https://medium.com/@sodiipoabayomi2003",
+  "github": "https://github.com/Theophilus2003",
+  "linkedin": "https://www.linkedin.com/in/web-iii-theo-693066312/",
+  "formspree_id": ""
+ },
+ "stats": [
+  {
+   "n": "25+",
+   "l": "competition wins"
   },
-  "stats": [
+  {
+   "n": "10",
+   "l": "published articles"
+  },
+  {
+   "n": "14",
+   "l": "films"
+  },
+  {
+   "n": "8",
+   "l": "builds and products"
+  }
+ ],
+ "writings": [
+  {
+   "slug": "paypal-vs-stripe-vs-payram",
+   "title": "PayPal vs Stripe vs PayRam: Why Modern Businesses Need Ownership, Not Gatekeepers",
+   "dek": "Custodial processors can hold a merchant's earned money behind a risk review. This piece looks at how a self-hosted stablecoin gateway like PayRam hands that control back.",
+   "category": "Payments",
+   "date": "2025-12-21",
+   "read": 8,
+   "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-817b68542a41",
+   "cover": "paypal-vs-stripe-vs-payram.jpg",
+   "winner": false,
+   "featured": false
+  },
+  {
+   "slug": "your-account-is-under-review",
+   "title": "\"Your Account Is Under Review\": The Standard Email From PayPal & Stripe. PayRam Never Sends One.",
+   "dek": "On the review emails that freeze merchant revenue, and the case for non-custodial payment rails.",
+   "category": "Payments",
+   "date": "2025-12-20",
+   "read": 8,
+   "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-09d9db841768",
+   "cover": "your-account-is-under-review.jpg",
+   "winner": false,
+   "featured": false
+  },
+  {
+   "slug": "from-1-to-100",
+   "title": "From 1 to 100: The 2025 SuperteamNG Ecosystem Chronicle",
+   "dek": "A chronicle of SuperteamNG's year: the milestones, the community wins and the builders behind them.",
+   "category": "Long-form",
+   "date": "2025-12-09",
+   "read": 11,
+   "url": "https://medium.com/@sodiipoabayomi2003/from-1-to-100-the-2025-superteamng-ecosystem-chronicle-1d76a5eee096",
+   "cover": "from-1-to-100.jpg",
+   "winner": true,
+   "featured": true
+  },
+  {
+   "slug": "stablecoins-future-of-payments",
+   "title": "Stablecoins: The Future of Payments And Why Privacy & Ownership Will Define It",
+   "dek": "Stablecoins are turning into real payment rails. Who benefits comes down to who controls the funds and the data.",
+   "category": "Payments",
+   "date": "2025-11-29",
+   "read": 5,
+   "url": "https://medium.com/@sodiipoabayomi2003/stablecoins-the-future-of-payments-and-why-privacy-ownership-will-define-it-ea00c8e8acf1",
+   "cover": "stablecoins-future-of-payments.jpg",
+   "winner": false,
+   "featured": false
+  },
+  {
+   "slug": "digital-asset-treasuries-solana",
+   "title": "Digital Asset Treasuries: The New Power Players of Solana",
+   "dek": "How public companies holding SOL on their balance sheets work, who the biggest ones are, and why they matter for the ecosystem.",
+   "category": "Research",
+   "date": "2025-10-21",
+   "read": 10,
+   "url": "https://medium.com/@sodiipoabayomi2003/digital-asset-treasuries-the-new-power-players-of-solana-a96b3e75201f",
+   "cover": "digital-asset-treasuries-solana.jpg",
+   "winner": false,
+   "featured": true
+  },
+  {
+   "slug": "from-promise-to-practice",
+   "title": "From Promise to Practice: Realizing the Decentralized Future on Solana",
+   "dek": "How Solana moves from decentralization as a promise to outcomes you can measure on-chain.",
+   "category": "Long-form",
+   "date": "2025-05-19",
+   "read": 4,
+   "url": "https://medium.com/@sodiipoabayomi2003/from-promise-to-practice-realizing-the-decentralized-future-on-solana-a793d549d789",
+   "cover": "from-promise-to-practice.jpg",
+   "winner": true,
+   "featured": true
+  },
+  {
+   "slug": "solanas-unique-approach",
+   "title": "Solana's Unique Approach to Decentralization: How Solana Builds a Free and Fast Blockchain",
+   "dek": "Proof of History, parallel processing and the design choices that give Solana speed without giving up decentralization.",
+   "category": "Technical",
+   "date": "2025-05-17",
+   "read": 4,
+   "url": "https://medium.com/@sodiipoabayomi2003/solanas-unique-approach-to-decentralization-how-solana-builds-a-free-and-fast-blockchain-0fcd1fcb85e2",
+   "cover": "solanas-unique-approach.jpg",
+   "winner": true,
+   "featured": false
+  },
+  {
+   "slug": "decentralized-community-power",
+   "title": "Decentralized Community Power",
+   "dek": "How communities like SuperteamNG are changing the way Web3 ecosystems grow, coordinate and create value.",
+   "category": "Community",
+   "date": "2025-05-14",
+   "read": 3,
+   "url": "https://medium.com/@sodiipoabayomi2003/decentralized-community-power-db40ad48d3c7",
+   "cover": "decentralized-community-power.jpg",
+   "winner": true,
+   "featured": false
+  },
+  {
+   "slug": "solanas-journey-toward-greater-decentralization",
+   "title": "Solana's Journey Toward Greater Decentralization",
+   "dek": "Solana's validator landscape, how stake is spread, and the network's push toward real decentralization.",
+   "category": "Technical",
+   "date": "2025-05-12",
+   "read": 5,
+   "url": "https://medium.com/@sodiipoabayomi2003/solanas-journey-toward-greater-decentralization-e5c2f214f4e8",
+   "cover": "solanas-journey-toward-greater-decentralization.jpg",
+   "winner": true,
+   "featured": false
+  },
+  {
+   "slug": "the-path-to-true-decentralization",
+   "title": "The Path to True Decentralization",
+   "dek": "What real decentralization means for a blockchain, and whether Solana's current path gets there.",
+   "category": "Technical",
+   "date": "2025-04-26",
+   "read": 5,
+   "url": "https://medium.com/@sodiipoabayomi2003/the-path-to-true-decentralization-06b860804806",
+   "cover": "the-path-to-true-decentralization.jpg",
+   "winner": true,
+   "featured": false
+  },
+  {
+   "title": "Nigeria has assets. Ownership is the hard part.",
+   "category": "X Article",
+   "url": "https://x.com/web3_theo/status/2105551329166807481",
+   "date": "2026-10-01",
+   "read": 9,
+   "cover": "second-sale-ownership.jpg",
+   "dek": "Why property is easy to own and hard to move, and where tokenization fits."
+  }
+ ],
+ "on_x": [
+  {
+   "title": "Web3 threads on X",
+   "dek": "Threads that break down MEV, validators and ecosystem news for a wide Web3 audience.",
+   "url": "https://x.com/web3_theo"
+  },
+  {
+   "title": "SuperteamNG community campaigns",
+   "dek": "Content and social campaigns for the SuperteamNG community.",
+   "url": "https://x.com/web3_theo"
+  }
+ ],
+ "videos": [
+  {
+   "slug": "gloam-brand-film",
+   "brand": "Gloam",
+   "title": "Brand film",
+   "type": "Brand film",
+   "dek": "Brand film for Gloam, a privacy-preserving payment protocol.",
+   "site": "https://gloam.trade",
+   "featured": true
+  },
+  {
+   "slug": "sendra-money-moves-like-a-message",
+   "brand": "Sendra",
+   "title": "Money moves like a message",
+   "type": "Product film",
+   "dek": "Product film for Sendra: stablecoins sent over WhatsApp.",
+   "site": "https://usesendra.com"
+  },
+  {
+   "slug": "nuvion-money-has-no-borders",
+   "brand": "Nuvion",
+   "title": "Money has no borders",
+   "type": "Brand film",
+   "dek": "Brand film for Nuvion.",
+   "site": "https://nuvion.co"
+  },
+  {
+   "slug": "meteora-dlx-the-two-worlds",
+   "brand": "Meteora",
+   "title": "DLX: The Two Worlds",
+   "type": "3D explainer",
+   "dek": "A 3D comic explainer for Meteora's Dynamic Liquidity Exchange."
+  },
+  {
+   "slug": "root-wallet-launch-film",
+   "brand": "ROOT Wallet",
+   "title": "Launch film",
+   "type": "Launch film",
+   "dek": "Launch film for ROOT Wallet.",
+   "site": "https://rootwallet.org"
+  },
+  {
+   "slug": "oren-mcp-launch-film",
+   "brand": "Oren MCP",
+   "title": "Launch film",
+   "type": "Launch film",
+   "dek": "Launch film for Oren MCP.",
+   "site": "https://oren.finance"
+  },
+  {
+   "slug": "solflare-card-cashback",
+   "brand": "Solflare",
+   "title": "Card Cashback",
+   "type": "Motion graphics",
+   "dek": "Motion graphics announcing Solflare Card Cashback."
+  },
+  {
+   "slug": "monica-explainer",
+   "brand": "Monica",
+   "title": "Crypto to naira explainer",
+   "type": "Explainer",
+   "dek": "Explainer for Monica's crypto-to-naira feature."
+  },
+  {
+   "slug": "solana-hacker-house-london",
+   "brand": "Solana",
+   "title": "Hacker House London",
+   "type": "Anime short",
+   "dek": "An anime short explaining what a Hacker House is."
+  },
+  {
+   "slug": "oren-final",
+   "brand": "Oren",
+   "title": "Brand film",
+   "type": "Brand film",
+   "dek": "Brand film for Oren.",
+   "site": "https://oren.finance"
+  },
+  {
+   "slug": "oren-film-2",
+   "brand": "Oren",
+   "title": "Brand film 2",
+   "type": "Brand film",
+   "dek": "A second brand film for Oren.",
+   "site": "https://oren.finance"
+  },
+  {
+   "slug": "oren-wrapped-teaser",
+   "brand": "Oren",
+   "title": "Oren Wrapped teaser",
+   "type": "Teaser",
+   "dek": "Teaser for Oren Wrapped.",
+   "site": "https://oren.finance"
+  },
+  {
+   "slug": "mysauce-your-cravings-one-platform",
+   "brand": "mySauce",
+   "title": "Your cravings. One platform.",
+   "type": "Promo",
+   "dek": "A 10-second promo for mySauce.",
+   "site": "https://mysauceapp.com"
+  },
+  {
+   "slug": "solana-breakpoint-short",
+   "brand": "Solana Breakpoint",
+   "title": "Breakpoint short",
+   "type": "Short",
+   "dek": "A short made for Solana Breakpoint."
+  }
+ ],
+ "projects": [
+  {
+   "slug": "oren",
+   "name": "Oren",
+   "kind": "AI trading terminal",
+   "role": "Developer",
+   "line": "An AI terminal for tokenized stocks on Solana.",
+   "overview": "Oren is an AI terminal for tokenized stocks on Solana: research stocks with AI, follow your portfolio and review trades in your wallet. Oren MCP lets an agent trade inside limits you set.",
+   "problem": "",
+   "solution": "",
+   "contribution": "Developer on Oren. I also write for the Oren blog and made its launch and brand films.",
+   "recognition": [],
+   "tech": [
+    "Solana",
+    "MCP",
+    "Tokenized stocks"
+   ],
+   "links": [
     {
-      "n": "25+",
-      "l": "competition wins"
+     "label": "oren.finance",
+     "url": "https://oren.finance"
     },
     {
-      "n": "10",
-      "l": "published articles"
-    },
-    {
-      "n": "14",
-      "l": "films"
-    },
-    {
-      "n": "8",
-      "l": "builds and products"
+     "label": "Oren blog",
+     "url": "https://oren.finance/blog"
     }
-  ],
-  "writings": [
+   ],
+   "featured": true,
+   "image": "oren.jpg"
+  },
+  {
+   "slug": "kingdomsol",
+   "name": "KingdomSol",
+   "kind": "Game on Solana",
+   "role": "Co-founder",
+   "line": "A live multiplayer card game built on African WHOT mechanics.",
+   "overview": "KingdomSol is a live multiplayer card game on Solana, built on the rules of WHOT, a card game played across Africa. It is co-founded with Daniel Ogunjobi.",
+   "problem": "",
+   "solution": "A real-time, multiplayer take on WHOT that runs on Solana.",
+   "contribution": "Co-founded the game with Daniel Ogunjobi and worked on it through the Superteam Nigeria Agentic Engineering Grant and the Colosseum Frontier Hackathon.",
+   "recognition": [
+    "Superteam Nigeria Agentic Engineering Grant",
+    "Submitted to the Colosseum Frontier Hackathon"
+   ],
+   "tech": [
+    "Solana",
+    "Multiplayer"
+   ],
+   "links": [],
+   "featured": true,
+   "design": "whot"
+  },
+  {
+   "slug": "market-whisperer",
+   "name": "Market Whisperer",
+   "kind": "AI trading agent",
+   "role": "Solo developer",
+   "line": "An adaptive DCA agent that reads prediction markets before it buys.",
+   "overview": "Market Whisperer is an AI-powered adaptive DCA (dollar-cost averaging) agent. It combines prediction market data, Claude AI and Jupiter's API suite to shape its buying.",
+   "problem": "",
+   "solution": "An agent that pulls Jupiter's prediction market data, reads it with Claude, and adjusts a DCA plan instead of buying blindly on a fixed schedule.",
+   "contribution": "Built it end to end as a solo developer: the prediction markets panel, the agent logic, deployment on Railway, and a developer-experience report on Jupiter's APIs for the hackathon.",
+   "recognition": [
+    "Jupiter hackathon: Won Best DX Reports"
+   ],
+   "tech": [
+    "Jupiter API",
+    "Claude AI",
+    "JavaScript",
+    "Railway"
+   ],
+   "links": [
     {
-      "slug": "paypal-vs-stripe-vs-payram",
-      "title": "PayPal vs Stripe vs PayRam: Why Modern Businesses Need Ownership, Not Gatekeepers",
-      "dek": "Custodial processors can hold a merchant's earned money behind a risk review. This piece looks at how a self-hosted stablecoin gateway like PayRam hands that control back.",
-      "category": "Payments",
-      "date": "2025-12-21",
-      "read": 8,
-      "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-817b68542a41",
-      "cover": "paypal-vs-stripe-vs-payram.jpg",
-      "winner": false,
-      "featured": false
-    },
-    {
-      "slug": "your-account-is-under-review",
-      "title": "\"Your Account Is Under Review\": The Standard Email From PayPal & Stripe. PayRam Never Sends One.",
-      "dek": "On the review emails that freeze merchant revenue, and the case for non-custodial payment rails.",
-      "category": "Payments",
-      "date": "2025-12-20",
-      "read": 8,
-      "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-09d9db841768",
-      "cover": "your-account-is-under-review.jpg",
-      "winner": false,
-      "featured": false
-    },
-    {
-      "slug": "from-1-to-100",
-      "title": "From 1 to 100: The 2025 SuperteamNG Ecosystem Chronicle",
-      "dek": "A chronicle of SuperteamNG's year: the milestones, the community wins and the builders behind them.",
-      "category": "Long-form",
-      "date": "2025-12-09",
-      "read": 11,
-      "url": "https://medium.com/@sodiipoabayomi2003/from-1-to-100-the-2025-superteamng-ecosystem-chronicle-1d76a5eee096",
-      "cover": "from-1-to-100.jpg",
-      "winner": true,
-      "featured": true
-    },
-    {
-      "slug": "stablecoins-future-of-payments",
-      "title": "Stablecoins: The Future of Payments And Why Privacy & Ownership Will Define It",
-      "dek": "Stablecoins are turning into real payment rails. Who benefits comes down to who controls the funds and the data.",
-      "category": "Payments",
-      "date": "2025-11-29",
-      "read": 5,
-      "url": "https://medium.com/@sodiipoabayomi2003/stablecoins-the-future-of-payments-and-why-privacy-ownership-will-define-it-ea00c8e8acf1",
-      "cover": "stablecoins-future-of-payments.jpg",
-      "winner": false,
-      "featured": false
-    },
-    {
-      "slug": "digital-asset-treasuries-solana",
-      "title": "Digital Asset Treasuries: The New Power Players of Solana",
-      "dek": "How public companies holding SOL on their balance sheets work, who the biggest ones are, and why they matter for the ecosystem.",
-      "category": "Research",
-      "date": "2025-10-21",
-      "read": 10,
-      "url": "https://medium.com/@sodiipoabayomi2003/digital-asset-treasuries-the-new-power-players-of-solana-a96b3e75201f",
-      "cover": "digital-asset-treasuries-solana.jpg",
-      "winner": false,
-      "featured": true
-    },
-    {
-      "slug": "from-promise-to-practice",
-      "title": "From Promise to Practice: Realizing the Decentralized Future on Solana",
-      "dek": "How Solana moves from decentralization as a promise to outcomes you can measure on-chain.",
-      "category": "Long-form",
-      "date": "2025-05-19",
-      "read": 4,
-      "url": "https://medium.com/@sodiipoabayomi2003/from-promise-to-practice-realizing-the-decentralized-future-on-solana-a793d549d789",
-      "cover": "from-promise-to-practice.jpg",
-      "winner": true,
-      "featured": true
-    },
-    {
-      "slug": "solanas-unique-approach",
-      "title": "Solana's Unique Approach to Decentralization: How Solana Builds a Free and Fast Blockchain",
-      "dek": "Proof of History, parallel processing and the design choices that give Solana speed without giving up decentralization.",
-      "category": "Technical",
-      "date": "2025-05-17",
-      "read": 4,
-      "url": "https://medium.com/@sodiipoabayomi2003/solanas-unique-approach-to-decentralization-how-solana-builds-a-free-and-fast-blockchain-0fcd1fcb85e2",
-      "cover": "solanas-unique-approach.jpg",
-      "winner": true,
-      "featured": false
-    },
-    {
-      "slug": "decentralized-community-power",
-      "title": "Decentralized Community Power",
-      "dek": "How communities like SuperteamNG are changing the way Web3 ecosystems grow, coordinate and create value.",
-      "category": "Community",
-      "date": "2025-05-14",
-      "read": 3,
-      "url": "https://medium.com/@sodiipoabayomi2003/decentralized-community-power-db40ad48d3c7",
-      "cover": "decentralized-community-power.jpg",
-      "winner": true,
-      "featured": false
-    },
-    {
-      "slug": "solanas-journey-toward-greater-decentralization",
-      "title": "Solana's Journey Toward Greater Decentralization",
-      "dek": "Solana's validator landscape, how stake is spread, and the network's push toward real decentralization.",
-      "category": "Technical",
-      "date": "2025-05-12",
-      "read": 5,
-      "url": "https://medium.com/@sodiipoabayomi2003/solanas-journey-toward-greater-decentralization-e5c2f214f4e8",
-      "cover": "solanas-journey-toward-greater-decentralization.jpg",
-      "winner": true,
-      "featured": false
-    },
-    {
-      "slug": "the-path-to-true-decentralization",
-      "title": "The Path to True Decentralization",
-      "dek": "What real decentralization means for a blockchain, and whether Solana's current path gets there.",
-      "category": "Technical",
-      "date": "2025-04-26",
-      "read": 5,
-      "url": "https://medium.com/@sodiipoabayomi2003/the-path-to-true-decentralization-06b860804806",
-      "cover": "the-path-to-true-decentralization.jpg",
-      "winner": true,
-      "featured": false
+     "label": "Live app",
+     "url": "https://market-whisperer-production-693b.up.railway.app/"
     }
-  ],
-  "on_x": [
+   ],
+   "featured": true,
+   "design": "dca"
+  },
+  {
+   "slug": "stablesave",
+   "name": "StableSave",
+   "kind": "DeFi prototype",
+   "role": "Builder",
+   "line": "Stablecoin yields compared and graded, with an Anchor vault prototype.",
+   "overview": "StableSave compares stablecoin yields and grades their risk from A to D. It also ships an unaudited Anchor vault prototype on devnet. Built in the Solana Fall Class and shown at demo day.",
+   "problem": "Stablecoin yields are spread across many protocols, and their risks are hard to compare side by side.",
+   "solution": "One view of stablecoin yields with A to D risk grades, plus a devnet vault you can deposit into through a Blink.",
+   "contribution": "Built the yield guide, the Anchor vault prototype, the deposit Blink, a Codama client and CI, and presented it at the Solana Fall Class demo day.",
+   "recognition": [
+    "Solana Fall Class demo day"
+   ],
+   "tech": [
+    "Anchor",
+    "Rust",
+    "Solana Blinks",
+    "Codama",
+    "CI"
+   ],
+   "links": [
     {
-      "title": "Web3 threads on X",
-      "dek": "Threads that break down MEV, validators and ecosystem news for a wide Web3 audience.",
-      "url": "https://x.com/web3_theo"
+     "label": "Live app",
+     "url": "https://stablesaver-web.vercel.app"
     },
     {
-      "title": "SuperteamNG community campaigns",
-      "dek": "Content and social campaigns for the SuperteamNG community.",
-      "url": "https://x.com/web3_theo"
+     "label": "GitHub",
+     "url": "https://github.com/Theophilus2003/Stablesaver"
     }
-  ],
-  "videos": [
+   ],
+   "note": "Unaudited devnet prototype.",
+   "featured": true,
+   "image": "stablesave.jpg"
+  },
+  {
+   "slug": "pollinet",
+   "name": "Pollinet",
+   "kind": "Content and social",
+   "role": "Social media and content",
+   "line": "Content and social for Solana's offline-first BLE mesh project.",
+   "overview": "Pollinet is Solana's offline-first BLE mesh infrastructure project, backed by the Solana Foundation. I run its social media and content.",
+   "problem": "",
+   "solution": "",
+   "contribution": "Built the content system: a 30-day content calendar, reply frameworks, VC-focused messaging and SVG graphics.",
+   "recognition": [],
+   "tech": [
+    "Content strategy",
+    "Social media",
+    "SVG graphics"
+   ],
+   "links": [
     {
-      "slug": "gloam-brand-film",
-      "brand": "Gloam",
-      "title": "Brand film",
-      "type": "Brand film",
-      "dek": "Brand film for Gloam, a privacy-preserving payment protocol.",
-      "site": "https://gloam.trade",
-      "featured": true
-    },
-    {
-      "slug": "sendra-money-moves-like-a-message",
-      "brand": "Sendra",
-      "title": "Money moves like a message",
-      "type": "Product film",
-      "dek": "Product film for Sendra: stablecoins sent over WhatsApp.",
-      "site": "https://usesendra.com"
-    },
-    {
-      "slug": "nuvion-money-has-no-borders",
-      "brand": "Nuvion",
-      "title": "Money has no borders",
-      "type": "Brand film",
-      "dek": "Brand film for Nuvion.",
-      "site": "https://nuvion.co"
-    },
-    {
-      "slug": "meteora-dlx-the-two-worlds",
-      "brand": "Meteora",
-      "title": "DLX: The Two Worlds",
-      "type": "3D explainer",
-      "dek": "A 3D comic explainer for Meteora's Dynamic Liquidity Exchange."
-    },
-    {
-      "slug": "root-wallet-launch-film",
-      "brand": "ROOT Wallet",
-      "title": "Launch film",
-      "type": "Launch film",
-      "dek": "Launch film for ROOT Wallet.",
-      "site": "https://rootwallet.org"
-    },
-    {
-      "slug": "oren-mcp-launch-film",
-      "brand": "Oren MCP",
-      "title": "Launch film",
-      "type": "Launch film",
-      "dek": "Launch film for Oren MCP.",
-      "site": "https://oren.finance"
-    },
-    {
-      "slug": "solflare-card-cashback",
-      "brand": "Solflare",
-      "title": "Card Cashback",
-      "type": "Motion graphics",
-      "dek": "Motion graphics announcing Solflare Card Cashback."
-    },
-    {
-      "slug": "monica-explainer",
-      "brand": "Monica",
-      "title": "Crypto to naira explainer",
-      "type": "Explainer",
-      "dek": "Explainer for Monica's crypto-to-naira feature."
-    },
-    {
-      "slug": "solana-hacker-house-london",
-      "brand": "Solana",
-      "title": "Hacker House London",
-      "type": "Anime short",
-      "dek": "An anime short explaining what a Hacker House is."
-    },
-    {
-      "slug": "oren-final",
-      "brand": "Oren",
-      "title": "Brand film",
-      "type": "Brand film",
-      "dek": "Brand film for Oren.",
-      "site": "https://oren.finance"
-    },
-    {
-      "slug": "oren-film-2",
-      "brand": "Oren",
-      "title": "Brand film 2",
-      "type": "Brand film",
-      "dek": "A second brand film for Oren.",
-      "site": "https://oren.finance"
-    },
-    {
-      "slug": "oren-wrapped-teaser",
-      "brand": "Oren",
-      "title": "Oren Wrapped teaser",
-      "type": "Teaser",
-      "dek": "Teaser for Oren Wrapped.",
-      "site": "https://oren.finance"
-    },
-    {
-      "slug": "mysauce-your-cravings-one-platform",
-      "brand": "mySauce",
-      "title": "Your cravings. One platform.",
-      "type": "Promo",
-      "dek": "A 10-second promo for mySauce.",
-      "site": "https://mysauceapp.com"
-    },
-    {
-      "slug": "solana-breakpoint-short",
-      "brand": "Solana Breakpoint",
-      "title": "Breakpoint short",
-      "type": "Short",
-      "dek": "A short made for Solana Breakpoint."
+     "label": "Pollinet on X",
+     "url": "https://x.com/sol_pollinet"
     }
-  ],
-  "projects": [
+   ],
+   "featured": true,
+   "image": "pollinet.jpg"
+  },
+  {
+   "slug": "kickoff-pool",
+   "name": "Kickoff Pool",
+   "kind": "Hackathon build",
+   "role": "Builder",
+   "line": "A World Cup sweepstake app on Solana.",
+   "overview": "Kickoff Pool is a World Cup sweepstake app on Solana, built as a hackathon entry.",
+   "problem": "",
+   "solution": "",
+   "contribution": "Built it as a hackathon entry.",
+   "recognition": [],
+   "tech": [
+    "Solana"
+   ],
+   "links": [
     {
-      "slug": "oren",
-      "name": "Oren",
-      "kind": "AI trading terminal",
-      "role": "Developer",
-      "line": "An AI terminal for tokenized stocks on Solana.",
-      "overview": "Oren is an AI terminal for tokenized stocks on Solana: research stocks with AI, follow your portfolio and review trades in your wallet. Oren MCP lets an agent trade inside limits you set.",
-      "problem": "",
-      "solution": "",
-      "contribution": "Developer on Oren. I also write for the Oren blog and made its launch and brand films.",
-      "recognition": [],
-      "tech": [
-        "Solana",
-        "MCP",
-        "Tokenized stocks"
-      ],
-      "links": [
-        {
-          "label": "oren.finance",
-          "url": "https://oren.finance"
-        },
-        {
-          "label": "Oren blog",
-          "url": "https://oren.finance/blog"
-        }
-      ],
-      "featured": true
-    },
-    {
-      "slug": "kingdomsol",
-      "name": "KingdomSol",
-      "kind": "Game on Solana",
-      "role": "Co-founder",
-      "line": "A live multiplayer card game built on African WHOT mechanics.",
-      "overview": "KingdomSol is a live multiplayer card game on Solana, built on the rules of WHOT, a card game played across Africa. It is co-founded with Daniel Ogunjobi.",
-      "problem": "",
-      "solution": "A real-time, multiplayer take on WHOT that runs on Solana.",
-      "contribution": "Co-founded the game with Daniel Ogunjobi and worked on it through the Superteam Nigeria Agentic Engineering Grant and the Colosseum Frontier Hackathon.",
-      "recognition": [
-        "Superteam Nigeria Agentic Engineering Grant",
-        "Submitted to the Colosseum Frontier Hackathon"
-      ],
-      "tech": [
-        "Solana",
-        "Multiplayer"
-      ],
-      "links": [],
-      "featured": true
-    },
-    {
-      "slug": "market-whisperer",
-      "name": "Market Whisperer",
-      "kind": "AI trading agent",
-      "role": "Solo developer",
-      "line": "An adaptive DCA agent that reads prediction markets before it buys.",
-      "overview": "Market Whisperer is an AI-powered adaptive DCA (dollar-cost averaging) agent. It combines prediction market data, Claude AI and Jupiter's API suite to shape its buying.",
-      "problem": "",
-      "solution": "An agent that pulls Jupiter's prediction market data, reads it with Claude, and adjusts a DCA plan instead of buying blindly on a fixed schedule.",
-      "contribution": "Built it end to end as a solo developer: the prediction markets panel, the agent logic, deployment on Railway, and a developer-experience report on Jupiter's APIs for the hackathon.",
-      "recognition": [
-        "Jupiter hackathon: Won Best DX Reports"
-      ],
-      "tech": [
-        "Jupiter API",
-        "Claude AI",
-        "JavaScript",
-        "Railway"
-      ],
-      "links": [
-        {
-          "label": "Live app",
-          "url": "https://market-whisperer-production-693b.up.railway.app/"
-        }
-      ],
-      "featured": true
-    },
-    {
-      "slug": "stablesave",
-      "name": "StableSave",
-      "kind": "DeFi prototype",
-      "role": "Builder",
-      "line": "Stablecoin yields compared and graded, with an Anchor vault prototype.",
-      "overview": "StableSave compares stablecoin yields and grades their risk from A to D. It also ships an unaudited Anchor vault prototype on devnet. Built in the Solana Fall Class and shown at demo day.",
-      "problem": "Stablecoin yields are spread across many protocols, and their risks are hard to compare side by side.",
-      "solution": "One view of stablecoin yields with A to D risk grades, plus a devnet vault you can deposit into through a Blink.",
-      "contribution": "Built the yield guide, the Anchor vault prototype, the deposit Blink, a Codama client and CI, and presented it at the Solana Fall Class demo day.",
-      "recognition": [
-        "Solana Fall Class demo day"
-      ],
-      "tech": [
-        "Anchor",
-        "Rust",
-        "Solana Blinks",
-        "Codama",
-        "CI"
-      ],
-      "links": [
-        {
-          "label": "Live app",
-          "url": "https://stablesaver-web.vercel.app"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/Theophilus2003/Stablesaver"
-        }
-      ],
-      "note": "Unaudited devnet prototype.",
-      "featured": true
-    },
-    {
-      "slug": "pollinet",
-      "name": "Pollinet",
-      "kind": "Content and social",
-      "role": "Social media and content",
-      "line": "Content and social for Solana's offline-first BLE mesh project.",
-      "overview": "Pollinet is Solana's offline-first BLE mesh infrastructure project, backed by the Solana Foundation. I run its social media and content.",
-      "problem": "",
-      "solution": "",
-      "contribution": "Built the content system: a 30-day content calendar, reply frameworks, VC-focused messaging and SVG graphics.",
-      "recognition": [],
-      "tech": [
-        "Content strategy",
-        "Social media",
-        "SVG graphics"
-      ],
-      "links": [
-        {
-          "label": "Pollinet on X",
-          "url": "https://x.com/sol_pollinet"
-        }
-      ],
-      "featured": true
-    },
-    {
-      "slug": "kickoff-pool",
-      "name": "Kickoff Pool",
-      "kind": "Hackathon build",
-      "role": "Builder",
-      "line": "A World Cup sweepstake app on Solana.",
-      "overview": "Kickoff Pool is a World Cup sweepstake app on Solana, built as a hackathon entry.",
-      "problem": "",
-      "solution": "",
-      "contribution": "Built it as a hackathon entry.",
-      "recognition": [],
-      "tech": [
-        "Solana"
-      ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/Theophilus2003/kickoff-pool"
-        }
-      ],
-      "featured": false
-    },
-    {
-      "slug": "cap",
-      "name": "Cap",
-      "kind": "Open source",
-      "role": "Contributor",
-      "line": "Contributions to Cap, the open-source video editor.",
-      "overview": "Cap is an open-source video editor. I contribute to its video pipeline and captions.",
-      "problem": "",
-      "solution": "",
-      "contribution": "Faster video import, fixes for video bugs, and caption support for Chinese, Japanese, Arabic and Hindi.",
-      "recognition": [],
-      "tech": [
-        "Open source",
-        "Video",
-        "Captions"
-      ],
-      "links": [
-        {
-          "label": "My fork on GitHub",
-          "url": "https://github.com/Theophilus2003/Cap"
-        }
-      ],
-      "featured": false
-    },
-    {
-      "slug": "bounty-builds",
-      "name": "Bounty builds",
-      "kind": "Bug hunting and builds",
-      "role": "Builder",
-      "line": "SDK bug hunts, a Rust/wasm plugin and testnet bounties.",
-      "overview": "Smaller builds and bug hunts from developer bounties across the ecosystem.",
-      "problem": "",
-      "solution": "",
-      "contribution": "Found two submission-ready bugs in the MultiHopper TypeScript SDK, shipped a ZeroClaw Rust/wasm plugin for the solana-pay-request track, documented SDK bugs in the Terminal3 ADK testnet bounty, and completed a UX bounty for Zodial.",
-      "recognition": [],
-      "tech": [
-        "Rust",
-        "WebAssembly",
-        "TypeScript"
-      ],
-      "links": [
-        {
-          "label": "Terminal3 bounty repo",
-          "url": "https://github.com/Theophilus2003/t3n-adk-bounty"
-        }
-      ],
-      "featured": false
+     "label": "GitHub",
+     "url": "https://github.com/Theophilus2003/kickoff-pool"
     }
-  ],
-  "roles": [
+   ],
+   "featured": false,
+   "design": "pitch"
+  },
+  {
+   "slug": "cap",
+   "name": "Cap",
+   "kind": "Open source",
+   "role": "Contributor",
+   "line": "Contributions to Cap, the open-source video editor.",
+   "overview": "Cap is an open-source video editor. I contribute to its video pipeline and captions.",
+   "problem": "",
+   "solution": "",
+   "contribution": "Faster video import, fixes for video bugs, and caption support for Chinese, Japanese, Arabic and Hindi.",
+   "recognition": [],
+   "tech": [
+    "Open source",
+    "Video",
+    "Captions"
+   ],
+   "links": [
     {
-      "tag": "Coach",
-      "name": "Bifrost Coaching Group",
-      "line": "Coach in the Bifrost Coaching Group, part of the Solflare working groups. Call summaries, weekly reports, recap PDFs and the launch X account."
-    },
-    {
-      "tag": "Community",
-      "name": "Solflare Guardian",
-      "line": "Campaign content and Empire Quest content for the Solflare community."
-    },
-    {
-      "tag": "Contributor",
-      "name": "Superteam Nigeria",
-      "line": "Long-form writing, community content and campaigns."
-    },
-    {
-      "tag": "LP Army",
-      "name": "Meteora",
-      "line": "Member of Meteora's LP Army."
-    },
-    {
-      "tag": "Content",
-      "name": "Pollinet",
-      "line": "Social media and content for Solana's offline-first BLE mesh project."
-    },
-    {
-      "tag": "Content",
-      "name": "NectarFi",
-      "line": "Social content for a self-custodial crypto app with deposits and swaps across 30+ networks."
+     "label": "My fork on GitHub",
+     "url": "https://github.com/Theophilus2003/Cap"
     }
-  ],
-  "services": [
-    [
-      "Crypto copywriting",
-      "Threads, blog posts, newsletters and campaign copy for protocols and DAOs."
-    ],
-    [
-      "Technical writing",
-      "Deep-dives on validators, MEV, DeFi and on-chain mechanics."
-    ],
-    [
-      "Thread campaigns",
-      "Hooks, visual-first threads and structured distribution."
-    ],
-    [
-      "Community content",
-      "Social media management and campaigns for Web3 communities."
-    ],
-    [
-      "Bounty writing",
-      "Competition writing on Superteam Earn and beyond. 25+ wins."
-    ],
-    [
-      "Solana development",
-      "Hackathon builds, Anchor and Rust prototypes, SDK bug hunting."
-    ],
-    [
-      "Community coaching",
-      "Call summaries, weekly reports and recaps that keep a cohort moving."
-    ]
-  ],
-  "quotes": [
+   ],
+   "featured": false,
+   "image": "cap.jpg"
+  },
+  {
+   "slug": "bounty-builds",
+   "name": "Bounty builds",
+   "kind": "Bug hunting and builds",
+   "role": "Builder",
+   "line": "SDK bug hunts, a Rust/wasm plugin and testnet bounties.",
+   "overview": "Smaller builds and bug hunts from developer bounties across the ecosystem.",
+   "problem": "",
+   "solution": "",
+   "contribution": "Found two submission-ready bugs in the MultiHopper TypeScript SDK, shipped a ZeroClaw Rust/wasm plugin for the solana-pay-request track, documented SDK bugs in the Terminal3 ADK testnet bounty, and completed a UX bounty for Zodial.",
+   "recognition": [],
+   "tech": [
+    "Rust",
+    "WebAssembly",
+    "TypeScript"
+   ],
+   "links": [
     {
-      "q": "Proof of work >>>>",
-      "by": "Superteam, community reply"
-    },
-    {
-      "q": "It's only FAIR the best one wins!",
-      "by": "@FairScaleXYZ, bounty sponsor"
-    },
-    {
-      "q": "The writing that makes you finally understand something you always wanted to.",
-      "by": "Solana community reader"
+     "label": "Terminal3 bounty repo",
+     "url": "https://github.com/Theophilus2003/t3n-adk-bounty"
     }
+   ],
+   "featured": false,
+   "design": "term"
+  }
+ ],
+ "roles": [
+  {
+   "tag": "Coach",
+   "name": "Bifrost Coaching Group",
+   "line": "Coach in the Bifrost Coaching Group, part of the Solflare working groups. Call summaries, weekly reports, recap PDFs and the launch X account."
+  },
+  {
+   "tag": "Community",
+   "name": "Solflare Guardian",
+   "line": "Campaign content and Empire Quest content for the Solflare community."
+  },
+  {
+   "tag": "Contributor",
+   "name": "Superteam Nigeria",
+   "line": "Long-form writing, community content and campaigns."
+  },
+  {
+   "tag": "LP Army",
+   "name": "Meteora",
+   "line": "Member of Meteora's LP Army."
+  },
+  {
+   "tag": "Content",
+   "name": "Pollinet",
+   "line": "Social media and content for Solana's offline-first BLE mesh project."
+  },
+  {
+   "tag": "Content",
+   "name": "NectarFi",
+   "line": "Social content for a self-custodial crypto app with deposits and swaps across 30+ networks."
+  }
+ ],
+ "services": [
+  [
+   "Crypto copywriting",
+   "Threads, blog posts, newsletters and campaign copy for protocols and DAOs."
   ],
-  "logos": [
-    [
-      "Superteam Nigeria",
-      "superteam-nigeria.png"
-    ],
-    [
-      "Superteam Earn",
-      "superteam-earn.png"
-    ],
-    [
-      "Solflare",
-      "solflare.png"
-    ],
-    [
-      "Meteora",
-      "meteora.png"
-    ],
-    [
-      "Marinade Finance",
-      "marinade-finance.png"
-    ],
-    [
-      "Scribble DAO",
-      "scribble-dao.png"
-    ],
-    [
-      "Solana Collective",
-      "solana-collective.png"
-    ],
-    [
-      "Mighty Academy",
-      "mighty-academy.png"
-    ],
-    [
-      "Finna HQ",
-      "finna-hq.png"
-    ],
-    [
-      "Global Dollar",
-      "global-dollar.png"
-    ],
-    [
-      "PAJ Cash",
-      "paj-cash.png"
-    ],
-    [
-      "AirBills Pay",
-      "airbills-pay.png"
-    ]
+  [
+   "Technical writing",
+   "Deep-dives on validators, MEV, DeFi and on-chain mechanics."
   ],
-  "extra_writing": [
-    {
-      "title": "Writing for the Oren blog",
-      "category": "Blog",
-      "url": "https://oren.finance/blog",
-      "dek": "Guides and explainers on tokenized stocks and AI trading agents for Oren."
-    }
+  [
+   "Thread campaigns",
+   "Hooks, visual-first threads and structured distribution."
   ],
-  "bounty_wins": [
-    {
-      "title": "Stocks Went Digital Decades Ago. Ownership Never Did.",
-      "category": "Superteam Earn",
-      "prize": "7th prize",
-      "when": "Sep 2026",
-      "url": "https://x.com/web3_theo/status/2105217772263248202",
-      "note": "entry for the Explain Tokenization Supercycle bounty; 9 min read on X",
-      "cover": "stocks-went-digital.jpg"
-    },
-    {
-      "title": "Breakpoint London Starter Pack",
-      "category": "Superteam Earn",
-      "prize": "5th prize",
-      "when": "Nov 2026",
-      "url": "",
-      "note": "link to confirm"
-    }
+  [
+   "Community content",
+   "Social media management and campaigns for Web3 communities."
+  ],
+  [
+   "Bounty writing",
+   "Competition writing on Superteam Earn and beyond. 25+ wins."
+  ],
+  [
+   "Solana development",
+   "Hackathon builds, Anchor and Rust prototypes, SDK bug hunting."
+  ],
+  [
+   "Community coaching",
+   "Call summaries, weekly reports and recaps that keep a cohort moving."
   ]
+ ],
+ "quotes": [
+  {
+   "q": "Proof of work >>>>",
+   "by": "Superteam, community reply"
+  },
+  {
+   "q": "It's only FAIR the best one wins!",
+   "by": "@FairScaleXYZ, bounty sponsor"
+  },
+  {
+   "q": "The writing that makes you finally understand something you always wanted to.",
+   "by": "Solana community reader"
+  }
+ ],
+ "logos": [
+  [
+   "Superteam Nigeria",
+   "superteam-nigeria.png"
+  ],
+  [
+   "Superteam Earn",
+   "superteam-earn.png"
+  ],
+  [
+   "Solflare",
+   "solflare.png"
+  ],
+  [
+   "Meteora",
+   "meteora.png"
+  ],
+  [
+   "Marinade Finance",
+   "marinade-finance.png"
+  ],
+  [
+   "Scribble DAO",
+   "scribble-dao.png"
+  ],
+  [
+   "Solana Collective",
+   "solana-collective.png"
+  ],
+  [
+   "Mighty Academy",
+   "mighty-academy.png"
+  ],
+  [
+   "Finna HQ",
+   "finna-hq.png"
+  ],
+  [
+   "Global Dollar",
+   "global-dollar.png"
+  ],
+  [
+   "PAJ Cash",
+   "paj-cash.png"
+  ],
+  [
+   "AirBills Pay",
+   "airbills-pay.png"
+  ]
+ ],
+ "extra_writing": [
+  {
+   "title": "Writing for the Oren blog",
+   "category": "Blog",
+   "url": "https://oren.finance/blog",
+   "dek": "Guides and explainers on tokenized stocks and AI trading agents for Oren.",
+   "design": "oren"
+  }
+ ],
+ "bounty_wins": [
+  {
+   "title": "Stocks Went Digital Decades Ago. Ownership Never Did.",
+   "category": "Superteam Earn",
+   "prize": "7th prize",
+   "when": "Sep 2026",
+   "url": "https://x.com/web3_theo/status/2105217772263248202",
+   "note": "entry for the Explain Tokenization Supercycle bounty; 9 min read on X",
+   "cover": "stocks-went-digital.jpg"
+  },
+  {
+   "title": "Breakpoint London Starter Pack",
+   "category": "Superteam Earn",
+   "prize": "5th prize",
+   "when": "Nov 2026",
+   "url": "",
+   "note": "link to confirm",
+   "design": "breakpoint"
+  }
+ ]
 }
