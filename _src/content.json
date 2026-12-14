@@ -38,7 +38,7 @@
       "date": "2025-12-21",
       "read": 8,
       "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-817b68542a41",
-      "cover": "",
+      "cover": "paypal-vs-stripe-vs-payram.jpg",
       "winner": false,
       "featured": false
     },
@@ -50,7 +50,7 @@
       "date": "2025-12-20",
       "read": 8,
       "url": "https://medium.com/@sodiipoabayomi2003/your-account-is-under-review-the-standard-email-from-paypal-stripe-payram-never-sends-one-09d9db841768",
-      "cover": "",
+      "cover": "your-account-is-under-review.jpg",
       "winner": false,
       "featured": false
     },
@@ -74,7 +74,7 @@
       "date": "2025-11-29",
       "read": 5,
       "url": "https://medium.com/@sodiipoabayomi2003/stablecoins-the-future-of-payments-and-why-privacy-ownership-will-define-it-ea00c8e8acf1",
-      "cover": "",
+      "cover": "stablecoins-future-of-payments.jpg",
       "winner": false,
       "featured": false
     },
@@ -86,7 +86,7 @@
       "date": "2025-10-21",
       "read": 10,
       "url": "https://medium.com/@sodiipoabayomi2003/digital-asset-treasuries-the-new-power-players-of-solana-a96b3e75201f",
-      "cover": "",
+      "cover": "digital-asset-treasuries-solana.jpg",
       "winner": false,
       "featured": true
     },
@@ -619,7 +619,8 @@
       "prize": "7th prize",
       "when": "Sep 2026",
       "url": "https://x.com/web3_theo/status/2105217772263248202",
-      "note": "entry for the Explain Tokenization Supercycle bounty; 9 min read on X"
+      "note": "entry for the Explain Tokenization Supercycle bounty; 9 min read on X",
+      "cover": "stocks-went-digital.jpg"
     },
     {
       "title": "Breakpoint London Starter Pack",

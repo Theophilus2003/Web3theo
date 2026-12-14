@@ -357,7 +357,7 @@ def writing_page():
 </article>"""
     wins_cards = ""
     for j, b in enumerate(C.get("bounty_wins", [])):
-        cov = f'<span class="tcover {["c-lime", "c-lilac"][j % 2]}"><span>{E(b["category"])} · {E(b["prize"])}</span><strong>{E(b["title"])}</strong></span>'
+        cov = f'<img src="/assets/img/writing/{b["cover"]}" alt="" loading="lazy">' if b.get("cover") else f'<span class="tcover {["c-lime", "c-lilac"][j % 2]}"><span>{E(b["category"])} · {E(b["prize"])}</span><strong>{E(b["title"])}</strong></span>'
         media = f'<a class="wmedia" href="{b["url"]}" target="_blank" rel="noopener" tabindex="-1">{cov}</a>' if b.get("url") else f'<div class="wmedia">{cov}</div>'
         h2 = f'<a href="{b["url"]}" target="_blank" rel="noopener">{E(b["title"])}</a>' if b.get("url") else E(b["title"])
         wins_cards += f"""<article class="wcard fade">
