@@ -613,7 +613,7 @@ def contact_page():
       <div class="talk-txt">
         <p>Got a story to tell, a product to ship or a film to make? Send a note and I will get back to you fast.</p>
         <p>Open to freelance work: <mark>long-form writing</mark>, <mark>Solana builds</mark> and <mark>AI motion films</mark> for Web3 teams.</p>
-        <h2 class="connect-h">CONNECT WITH ME</h2>
+        <h2 class="connect-h">Connect with me</h2>
         <p class="connect">{lk}</p>
         <form class="form" id="contact-form" data-formspree="{E(form_id)}" novalidate>
           <div class="form-row"><label>Name<input name="name" autocomplete="name" required></label>
