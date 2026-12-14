@@ -611,5 +611,23 @@
       "url": "https://oren.finance/blog",
       "dek": "Guides and explainers on tokenized stocks and AI trading agents for Oren."
     }
+  ],
+  "bounty_wins": [
+    {
+      "title": "Explain Tokenization Supercycle",
+      "category": "Superteam Earn",
+      "prize": "7th prize",
+      "when": "Nov 2026",
+      "url": "",
+      "note": "full bounty title and link to confirm"
+    },
+    {
+      "title": "Breakpoint London Starter Pack",
+      "category": "Superteam Earn",
+      "prize": "5th prize",
+      "when": "Nov 2026",
+      "url": "",
+      "note": "link to confirm"
+    }
   ]
 }

@@ -354,6 +354,17 @@ def writing_page():
   <div class="cap"><h2><a href="{w['url']}" target="_blank" rel="noopener">{E(w['title'])}</a></h2><span class="cap-c">{E(w['category'])}</span></div>
   <p class="meta">{fmt_date(w['date'])} · {w['read']} MIN READ{win}</p>
 </article>"""
+    wins_cards = ""
+    for j, b in enumerate(C.get("bounty_wins", [])):
+        cov = f'<span class="tcover {["c-lime", "c-lilac"][j % 2]}"><span>{E(b["category"])} · {E(b["prize"])}</span><strong>{E(b["title"])}</strong></span>'
+        media = f'<a class="wmedia" href="{b["url"]}" target="_blank" rel="noopener" tabindex="-1">{cov}</a>' if b.get("url") else f'<div class="wmedia">{cov}</div>'
+        h2 = f'<a href="{b["url"]}" target="_blank" rel="noopener">{E(b["title"])}</a>' if b.get("url") else E(b["title"])
+        wins_cards += f"""<article class="wcard fade">
+  {media}
+  <div class="cap"><h2>{h2}</h2><span class="cap-c">{E(b['category'])}</span></div>
+  <p class="meta">{E(b['when'].upper())} · {E(b['prize'].upper())} · <span class="badge">Winner</span></p>
+</article>"""
+    cards = wins_cards + cards
     for x in C.get("extra_writing", []):
         cards += f"""<article class="wcard fade">
   <a class="wmedia" href="{x['url']}" target="_blank" rel="noopener" tabindex="-1"><span class="tcover c-lilac"><span>{E(x['category'])}</span><strong>{E(x['title'])}</strong></span></a>
