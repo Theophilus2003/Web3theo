@@ -300,7 +300,7 @@ def tabnav(current):
     tabs = ""
     for i, (key, label, href, col) in enumerate(TABS):
         if key == current:
-            tabs += f'<a class="tab-n cur" href="{href}" aria-current="page">{E(label.upper())}</a>'
+            tabs += f'<a class="tab-n cur" href="{href}" aria-current="page"><span class="bn">0{i + 1}</span> {E(label.upper())}</a>'
         else:
             tabs += f'<a class="tab-n {col}" href="{href}"><span class="bn">0{i + 1}</span> {E(label.upper())}</a>'
     return f"""<header class="tnav-wrap">
@@ -528,7 +528,7 @@ def about_page():
     <div class="me-txt">
       <h1 class="u-h">ABOUT ME</h1>
       <p>I’m Theophilus, also known as Web3theo: a <mark>writer</mark>, <mark>developer</mark> and <mark>AI motion video creator</mark> in the Solana ecosystem. I came into Web3 from graphic design and content writing. Now I write long-form pieces, build on Solana and make films for Web3 teams, with <mark>25+ competition wins</mark> along the way.</p>
-      <p>Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG contributor. LP Army member for Meteora. Superteam Earn Pro member. Solana Fall Class and Turbin3 graduate.</p>
+      <p>Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG member. LP Army member for Meteora. Superteam Earn Pro member. Solana Fall Class and Turbin3 graduate.</p>
       <p class="me-links"><a href="/contact">Get in touch →</a><a href="/writing">View work →</a><a href="{S['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></p>
       {DOODLE}
     </div>
