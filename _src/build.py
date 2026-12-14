@@ -146,7 +146,7 @@ def sticker(name, cls):
 # ---------------------------------------------------------------- page frame
 def head(title, desc, path, body_class, jsonld=None):
     url = BASE + path
-    img = BASE + "/assets/img/og-default.jpg"
+    img = BASE + "/assets/img/og-default.jpg?v=" + _ver("assets/img/og-default.jpg")
     full = title if title.startswith("Theophilus") else "%s | Theophilus (Web3theo)" % title
     ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld) if jsonld else ""
     return f"""<!DOCTYPE html>
@@ -163,11 +163,16 @@ def head(title, desc, path, body_class, jsonld=None):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}">
 <meta property="og:image" content="{E(img)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Theophilus (Web3theo), writer, developer and AI motion video creator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="{E(S['x_handle'])}">
 <meta name="twitter:title" content="{E(full)}">
 <meta name="twitter:description" content="{E(desc)}">
 <meta name="twitter:image" content="{E(img)}">
+<meta name="twitter:image:alt" content="Theophilus (Web3theo), writer, developer and AI motion video creator">
 <meta name="theme-color" content="#f2f2f2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
