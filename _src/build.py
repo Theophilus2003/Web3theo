@@ -6,7 +6,7 @@ Writes index.html (the portfolio index and home story), writing.html,
 builds.html, videos.html, 404.html, sitemap.xml and robots.txt.
 Edit _src/content.json for words. Stickers are drawn in this file.
 """
-import json, os, html, datetime, math
+import json, os, html, datetime, math, re, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "_src", "content.json"), encoding="utf-8"))
@@ -36,7 +36,40 @@ def mmss(sec):
     return "%d:%02d" % (sec // 60, sec % 60)
 
 
+def _ver(rel):
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:10]
+
+
+def _minify_css():
+    with open(os.path.join(ROOT, "assets/css/site.css"), encoding="utf-8") as f:
+        css = f.read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = css.replace(";}", "}")
+    with open(os.path.join(ROOT, "assets/css/site.min.css"), "w", encoding="utf-8") as f:
+        f.write(css.strip())
+
+
+def _pictures(text):
+    """Serve WebP where a copy exists, with the original as the fallback."""
+    def sub(m):
+        tag, src = m.group(0), m.group(2)
+        webp = re.sub(r"\.(jpg|png)$", ".webp", src)
+        if not os.path.isfile(os.path.join(ROOT, webp.lstrip("/"))):
+            return tag
+        if "decoding=" not in tag:
+            tag = tag.replace("<img ", '<img decoding="async" ', 1)
+        return f'<picture><source srcset="{webp}" type="image/webp">{tag}</picture>'
+    return re.sub(r'<img ([^>]*?)src="(/assets/img/[^"]+\.(?:jpg|png))"[^>]*>', sub, text)
+
+
 def write(rel, text):
+    if rel.endswith(".html"):
+        text = _pictures(text)
+        text = text.replace('href="/assets/css/site.css"', 'href="/assets/css/site.min.css?v=%s"' % _ver("assets/css/site.min.css"))
+        text = text.replace('src="/assets/js/site.js"', 'src="/assets/js/site.js?v=%s"' % _ver("assets/js/site.js"))
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -139,7 +172,7 @@ def head(title, desc, path, body_class, jsonld=None):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.className="js";</script>
 {ld}
@@ -472,7 +505,7 @@ def videos_page():
     feat = next(v for v in V if v.get("featured"))
     cols = ["c-orange", "c-yellow", "c-blue", "c-pink", "c-lilac", "c-lime"]
     tiles = f"""<button class="atile big" type="button" data-src="/media/{feat['slug']}.mp4" data-title="{E(feat['brand'])}: {E(feat['title'])}" aria-label="Play {E(feat['brand'])} {E(feat['title'])} with sound">
-  <video autoplay muted loop playsinline preload="metadata" poster="/media/{feat['slug']}.jpg" src="/media/{feat['slug']}.mp4"></video>
+  <video autoplay muted loop playsinline preload="none" poster="/media/{feat['slug']}.jpg" src="/media/{feat['slug']}-preview.mp4"></video>
   <span class="acap c-lime">{E(feat['brand'].upper())} · {E(feat['type'].upper())} · {mmss(DUR.get(feat['slug'], 0))}</span>
   <span class="aplay">Tap for sound</span>
 </button>"""
@@ -663,5 +696,6 @@ def seo():
 
 
 if __name__ == "__main__":
+    _minify_css()
     home(); about_page(); contact_page(); writing_page(); builds_page(); videos_page(); notfound(); seo()
     print("built")

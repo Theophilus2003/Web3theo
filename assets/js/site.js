@@ -239,3 +239,47 @@
   }, { threshold: .5 });
   nums.forEach(function (el) { io.observe(el); });
 })();
+
+/* Hover glitch: letters shuffle through random characters and settle back */
+(function () {
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  if (still || !hover) return;
+  var pool = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=?@$/<>";
+  function texts(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) { if (w.currentNode.nodeValue.trim()) out.push(w.currentNode); }
+    return out;
+  }
+  function run(el) {
+    if (el.getAttribute("data-busy")) return;
+    var nodes = texts(el);
+    if (!nodes.length) return;
+    var orig = nodes.map(function (n) { return n.nodeValue; });
+    el.setAttribute("data-busy", "1");
+    el.classList.add("is-glitch");
+    var t0 = null, dur = 520;
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min((ts - t0) / dur, 1);
+      nodes.forEach(function (n, j) {
+        var o = orig[j], s = "";
+        for (var i = 0; i < o.length; i++) {
+          var c = o.charAt(i);
+          s += (c === " " || i < k * o.length) ? c : pool.charAt(Math.floor(Math.random() * pool.length));
+        }
+        n.nodeValue = s;
+      });
+      if (k < 1) { requestAnimationFrame(frame); }
+      else {
+        nodes.forEach(function (n, j) { n.nodeValue = orig[j]; });
+        el.classList.remove("is-glitch");
+        el.removeAttribute("data-busy");
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  document.querySelectorAll("h1, .bl, .bname, .sec-h, .pc-n, .tab-n, .pill-name, .wcard h2 a").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { run(el); });
+  });
+})();

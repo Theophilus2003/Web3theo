@@ -425,3 +425,41 @@ mark { background: var(--yellow); padding: 0 4px; color: inherit; }
 .pc-go { margin-top: auto; padding-top: 10px; font: 700 12px var(--disp); letter-spacing: .12em; text-transform: uppercase; }
 @media (max-width: 720px) { .pgrid { grid-template-columns: 1fr; } .pcard { border-radius: 26px; } }
 @media (prefers-reduced-motion: reduce) { .pcard, .s-pc { transition: none; } }
+
+/* ---------- motion ---------- */
+/* glitch flicker while a heading scrambles */
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #ef7e4e, -2px 0 #4fb7d8; transform: translateX(0); }
+  20% { text-shadow: -2px 0 #ef7e4e, 2px 0 #4fb7d8; transform: translateX(-1px) skewX(-2deg); }
+  40% { text-shadow: 2px 1px #ef7e4e, -2px -1px #4fb7d8; transform: translateX(1px); }
+  60% { text-shadow: -1px 0 #ef7e4e, 1px 0 #4fb7d8; transform: translateX(0) skewX(1deg); }
+  100% { text-shadow: none; transform: none; }
+}
+.is-glitch { animation: glitch .45s steps(2, end); }
+/* stickers wobble on hover */
+@keyframes wob { 0%, 100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-10deg) scale(1.08); } 60% { transform: rotate(8deg) scale(1.04); } }
+.stk svg { transition: transform .3s ease; transform-origin: 50% 50%; }
+.stk:hover svg { animation: wob .7s ease; }
+/* landing: bands rise in, collage pieces pop in */
+@keyframes riseIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.6) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; } }
+.js .bands .band { animation: riseIn .7s cubic-bezier(.2, .8, .2, 1) both; }
+.js .bands .band:nth-child(2) { animation-delay: .08s; } .js .bands .band:nth-child(3) { animation-delay: .16s; } .js .bands .band:nth-child(4) { animation-delay: .24s; }
+.js .collage > .stk { animation: popIn .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: .45s; }
+.js .collage > .stk:nth-of-type(2n) { animation-delay: .6s; } .js .collage > .stk:nth-of-type(3n) { animation-delay: .75s; }
+/* inner pages: the tab bar slides down, cards arrive in a gentle stagger */
+@keyframes slideDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.js .tnav .tab-n { animation: slideDown .5s cubic-bezier(.2, .8, .2, 1) both; }
+.js .tnav .tab-n:nth-child(3) { animation-delay: .05s; } .js .tnav .tab-n:nth-child(4) { animation-delay: .1s; } .js .tnav .tab-n:nth-child(5) { animation-delay: .15s; } .js .tnav .tab-n:nth-child(6) { animation-delay: .2s; }
+.tab-n { transition: padding .25s ease; }
+.js .cards .fade:nth-child(3n + 2) { transition-delay: .1s; }
+.js .cards .fade:nth-child(3n + 3) { transition-delay: .2s; }
+.wmedia img { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.wcard:hover .wmedia img:not(.bshot) { transform: scale(1.04); }
+.bcard:hover .bshot { transform: rotate(0deg) translateY(-4px); }
+.bshot { transition: transform .4s ease; }
+picture { display: contents; }
+@media (prefers-reduced-motion: reduce) {
+  .is-glitch, .stk:hover svg, .js .bands .band, .js .collage > .stk, .js .tnav .tab-n { animation: none !important; }
+  .wcard:hover .wmedia img, .bcard:hover .bshot { transform: none; }
+}
