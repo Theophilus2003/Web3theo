@@ -17,7 +17,7 @@
    "l": "competition wins"
   },
   {
-   "n": "10",
+   "n": "19",
    "l": "published articles"
   },
   {
@@ -158,6 +158,70 @@
    "read": 9,
    "cover": "second-sale-ownership.jpg",
    "dek": "Why property is easy to own and hard to move, and where tokenization fits."
+  },
+  {
+   "title": "What's DAMM v2?",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2027118396983095604",
+   "date": "2026-02-26",
+   "read": 2,
+   "cover": "whats-damm-v2.jpg"
+  },
+  {
+   "title": "DLMM Concepts Explained",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2025857560142553524",
+   "date": "2026-02-23",
+   "read": 3,
+   "cover": "dlmm-concepts-explained.jpg"
+  },
+  {
+   "title": "10 Days of LPing on Meteora Playground (Recap)",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2023416156036493366",
+   "date": "2026-02-16",
+   "read": 2,
+   "cover": "10-days-lping-meteora-playground.jpg"
+  },
+  {
+   "title": "DLMM Farming Rewards",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2029149366842282304",
+   "date": "2026-03-04",
+   "read": 3,
+   "cover": "dlmm-farming-rewards.jpg"
+  },
+  {
+   "title": "Heart Attack Strategy: Bear Market Edition",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2022710808786903177",
+   "date": "2026-02-14",
+   "read": 4,
+   "cover": "heart-attack-strategy.jpg"
+  },
+  {
+   "title": "Terms You Should Understand Before LPing",
+   "category": "Meteora",
+   "url": "https://x.com/web3_theo/status/2017137308881797249",
+   "date": "2026-01-30",
+   "read": 3,
+   "cover": "terms-before-lping.jpg"
+  },
+  {
+   "title": "Solflare Launches 'Benefits' Feature",
+   "category": "Solflare",
+   "url": "https://x.com/web3_theo/status/2014428817058611677",
+   "date": "2026-01-22",
+   "read": 2,
+   "cover": "solflare-benefits.jpg"
+  },
+  {
+   "title": "What's your Reputation worth?",
+   "category": "FairScale",
+   "url": "https://x.com/web3_theo/status/2013162355102711918",
+   "date": "2026-01-19",
+   "read": 7,
+   "cover": "fairscale-reputation.jpg"
   }
  ],
  "on_x": [
