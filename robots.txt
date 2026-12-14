@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://web3theo-green.vercel.app/sitemap.xml
+Sitemap: https://web3theo.site/sitemap.xml
