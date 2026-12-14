@@ -1,22 +1,34 @@
 #!/usr/bin/env python3
-"""Builds the static multi-page site from _src/content.json.
+"""Builds the static site from _src/content.json.
 
 Run from the repo root:  python3 _src/build.py
-It writes index.html, writings.html, writings/*.html, videos.html,
-projects.html, projects/*.html, about.html, 404.html, sitemap.xml and robots.txt.
-Edit _src/content.json to change words, then run it again.
+Writes index.html (the portfolio index and home story), writing.html,
+builds.html, films.html, 404.html, sitemap.xml and robots.txt.
+Edit _src/content.json for words. Stickers are drawn in this file.
 """
-import json, os, html, datetime, urllib.parse
+import json, os, html, datetime, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "_src", "content.json"), encoding="utf-8"))
+DUR = json.load(open(os.path.join(ROOT, "_src", "durations.json"), encoding="utf-8"))
 S = C["site"]
 BASE = S["url"].rstrip("/")
 E = html.escape
 
+EMAIL_HTML = "Sodiipoabayomi2003&#64;gmail&#46;com"  # turned into a mailto by assets/js/site.js
 
-def fmt_date(d):
-    return datetime.date.fromisoformat(d).strftime("%b %-d, %Y")
+# key, label, href, colour class, one line, door image
+BANDS = [
+    ("writing", "Writing", "/writing", "c-orange", "Long-form pieces on Solana, decentralization and payments.", "/assets/img/writing/from-1-to-100.jpg"),
+    ("builds", "Builds", "/builds", "c-yellow", "A card game, an AI agent, a DeFi prototype and open source.", "/assets/img/theophilus-portrait.jpg"),
+    ("films", "Films", "/films", "c-blue", "Brand films, launch films and explainers for Web3 teams.", "/videos/gloam-brand-film.jpg"),
+    ("about", "About", "/#about", "c-pink", "Who he is, what he has won, and how to reach him.", ""),
+]
+ROLE_OF = {"writing": "Writer", "builds": "Developer", "films": "AI motion video creator"}
+
+
+def fmt_date(d, f="%b %-d, %Y"):
+    return datetime.date.fromisoformat(d).strftime(f)
 
 
 def mmss(sec):
@@ -31,15 +43,67 @@ def write(rel, text):
         f.write(text)
 
 
-EMAIL_HTML = "Sodiipoabayomi2003&#64;gmail&#46;com"  # built into a mailto by assets/js/site.js
+# ---------------------------------------------------------------- stickers (drawn here)
+def _burst(n, r1, r2, cx=60, cy=60, rot=0):
+    pts = []
+    for i in range(n * 2):
+        r = r1 if i % 2 == 0 else r2
+        a = math.pi * i / n + rot
+        pts.append("%.1f,%.1f" % (cx + r * math.cos(a), cy + r * math.sin(a)))
+    return " ".join(pts)
 
-X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>'
+
+def _scallop(n, r, bump, cx=60, cy=60):
+    d = ""
+    for i in range(n):
+        a1 = 2 * math.pi * i / n
+        a2 = 2 * math.pi * (i + 1) / n
+        am = (a1 + a2) / 2
+        x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+        x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
+        xm, ym = cx + (r + bump) * math.cos(am), cy + (r + bump) * math.sin(am)
+        d += ("M %.1f %.1f " % (x1, y1) if i == 0 else "") + "Q %.1f %.1f %.1f %.1f " % (xm, ym, x2, y2)
+    return d + "Z"
 
 
-def head(title, desc, path, image=None, kind="website", jsonld=None):
+STK = {
+    "star": f'<svg viewBox="0 0 120 120"><polygon points="{_burst(12, 56, 30)}" fill="#a3a2f7" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>'
+            + "".join(f'<line x1="60" y1="60" x2="{60 + 44 * math.cos(math.pi * i / 6):.1f}" y2="{60 + 44 * math.sin(math.pi * i / 6):.1f}" stroke="#111" stroke-width="5" stroke-linecap="round"/>' for i in range(12))
+            + '<circle cx="60" cy="60" r="7" fill="#111"/></svg>',
+    "wins": f'<svg viewBox="0 0 120 120"><polygon points="{_burst(16, 58, 48)}" fill="#d8f57b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>'
+            '<text x="60" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="30" fill="#111">12+</text>'
+            '<text x="60" y="80" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="14" fill="#111">WINS</text></svg>',
+    "nib": f'<svg viewBox="0 0 120 120"><path d="{_scallop(14, 50, 9)}" fill="#ef7e4e" stroke="#111" stroke-width="2.5"/>'
+           '<path d="M60 26 L80 58 L66 92 L54 92 L40 58 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>'
+           '<line x1="60" y1="40" x2="60" y2="70" stroke="#111" stroke-width="3"/><circle cx="60" cy="72" r="4" fill="#111"/></svg>',
+    "code": '<svg viewBox="0 0 140 100"><rect x="4" y="6" width="132" height="88" rx="44" fill="#fff3b0" stroke="#111" stroke-width="2.5"/>'
+            '<path d="M48 32 L28 50 L48 68 M92 32 L112 50 L92 68 M78 26 L62 74" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "play": f'<svg viewBox="0 0 120 120"><path d="{_scallop(18, 50, 7)}" fill="#c7e0ee" stroke="#111" stroke-width="2.5"/>'
+            '<circle cx="60" cy="60" r="30" fill="#fff" stroke="#111" stroke-width="3"/><path d="M52 44 L76 60 L52 76 Z" fill="#111"/></svg>',
+    "stamp": '<svg viewBox="0 0 170 120"><defs><pattern id="perf" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.2" fill="#f2f2f2"/></pattern></defs>'
+             '<rect x="0" y="0" width="170" height="120" fill="#fff"/><rect x="0" y="0" width="170" height="6" fill="url(#perf)"/><rect x="0" y="114" width="170" height="6" fill="url(#perf)"/>'
+             '<rect x="0" y="0" width="6" height="120" fill="url(#perf)"/><rect x="164" y="0" width="6" height="120" fill="url(#perf)"/>'
+             '<circle cx="52" cy="60" r="34" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="3 3"/>'
+             '<text x="52" y="56" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="12" fill="#111">LP ARMY</text>'
+             '<text x="52" y="72" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#111">METEORA</text>'
+             '<text x="98" y="46" font-family="Space Mono, monospace" font-weight="700" font-size="11" fill="#111">SOLANA</text>'
+             '<text x="98" y="62" font-family="Space Mono, monospace" font-weight="700" font-size="11" fill="#111">FALL CLASS</text>'
+             '<text x="98" y="78" font-family="Space Mono, monospace" font-size="10" fill="#111">+ TURBIN3</text></svg>',
+    "globe": '<svg viewBox="0 0 100 80"><ellipse cx="50" cy="40" rx="46" ry="36" fill="#f6d3ea" stroke="#111" stroke-width="2.5"/>'
+             '<circle cx="50" cy="40" r="22" fill="none" stroke="#111" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="10" ry="22" fill="none" stroke="#111" stroke-width="2"/>'
+             '<line x1="28" y1="40" x2="72" y2="40" stroke="#111" stroke-width="2"/><line x1="31" y1="30" x2="69" y2="30" stroke="#111" stroke-width="1.5"/><line x1="31" y1="50" x2="69" y2="50" stroke="#111" stroke-width="1.5"/></svg>',
+}
+
+
+def sticker(name, cls):
+    return f'<span class="stk {cls}" aria-hidden="true">{STK[name]}</span>'
+
+
+# ---------------------------------------------------------------- page frame
+def head(title, desc, path, body_class, jsonld=None):
     url = BASE + path
-    img = BASE + (image or "/assets/img/og-default.jpg")
-    full = title if title.startswith("Theophilus") else "%s | Theophilus (Web3Theo)" % title
+    img = BASE + "/assets/img/og-default.jpg"
+    full = title if title.startswith("Theophilus") else "%s | Theophilus (Web3theo)" % title
     ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld) if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -49,70 +113,93 @@ def head(title, desc, path, image=None, kind="website", jsonld=None):
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(url)}">
-<meta property="og:type" content="{kind}">
-<meta property="og:site_name" content="Theophilus (Web3Theo)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Theophilus (Web3theo)">
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}">
 <meta property="og:image" content="{E(img)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="{E(S['x_handle'])}">
-<meta name="twitter:creator" content="{E(S['x_handle'])}">
 <meta name="twitter:title" content="{E(full)}">
 <meta name="twitter:description" content="{E(desc)}">
 <meta name="twitter:image" content="{E(img)}">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#f2f2f2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.className="js";</script>
 {ld}
 </head>
+<body class="{body_class}">
+<a class="skip" href="#main">Skip to content</a>
 """
 
 
-NAV = [("Home", "/"), ("Writings", "/writings"), ("Videos", "/videos"), ("Projects", "/projects"), ("About", "/about")]
-
-
-def nav(active):
-    links = "".join(
-        f'<li><a href="{h}"{" aria-current=\"page\"" if n == active else ""}>{n}</a></li>' for n, h in NAV)
-    return f"""<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="mark" href="/">Theophilus<span>Web3Theo</span></a>
-    <nav aria-label="Main"><ul class="nav-links" id="navlinks">{links}
-      <li class="nav-x"><a href="{S['x']}" target="_blank" rel="noopener" aria-label="Web3Theo on X">{X_ICON}<span>{E(S['x_handle'])}</span></a></li>
-    </ul></nav>
-    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  </div>
+def topbar(home):
+    left = '<a class="mark" href="/">WEB3THEO</a>'
+    roles = '<span class="hroles">WRITER /<br>DEVELOPER / AI MOTION</span>'
+    if home:
+        right = '<span class="idx">PORTFOLIO INDEX<br>2026 · 4 DOORS</span>'
+    else:
+        right = '<a class="idx" href="/">← BACK TO<br>THE INDEX</a>'
+    return f"""<header class="top">
+  <div class="top-l">{left}{roles}</div>
+  {right}
 </header>
 <main id="main">
 """
 
 
+def bands(only=None, mini=False):
+    """The numbered colour bands. only: list of keys to show."""
+    out = ""
+    for i, (key, label, href, col, line, _img) in enumerate(BANDS):
+        if only and key not in only:
+            continue
+        side = "left" if i % 2 == 0 else "right"
+        out += f"""<a class="band {col} {side}" href="{href}">
+  <span class="tab"><span class="bl"><span class="bn">0{i + 1}</span> {E(label.upper())}</span></span>
+  <span class="band-body"><span class="band-line">{E(line)}</span><span class="band-go" aria-hidden="true">→</span></span>
+</a>"""
+    return f'<nav class="bands{" mini" if mini else ""}" aria-label="Portfolio index">{out}</nav>'
+
+
+def contact():
+    links = [
+        ("Email", "#", EMAIL_HTML, True),
+        ("X", S["x"], E(S["x_handle"]), False),
+        ("Medium", S["medium"], "@sodiipoabayomi2003", False),
+        ("GitHub", S["github"], "Theophilus2003", False),
+        ("LinkedIn", S["linkedin"], "web-iii-theo", False),
+    ]
+    rows = ""
+    for label, href, shown, is_mail in links:
+        cls = ' class="js-email"' if is_mail else ' target="_blank" rel="noopener"'
+        copy = '<button class="copy js-copy-email" type="button">Copy</button>' if is_mail else '<span class="arrow" aria-hidden="true">↗</span>'
+        rows += f'<li><a href="{href}"{cls}><span class="k">{label}</span><span class="v">{shown}</span></a>{copy}</li>'
+    return f"""<section class="contact c-pink" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <p class="eyebrow">04 · Contact</p>
+      <h2 class="contact-h">A story to tell, a product to ship or a film to make? Let’s talk.</h2>
+      <p class="hand">replies fast, promise.</p>
+    </div>
+    <ul class="reach">{rows}</ul>
+  </div>
+</section>
+"""
+
+
 def footer():
-    return f"""</main>
+    return """</main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div>
-      <div class="foot-name">Theophilus <em>(Web3Theo)</em></div>
-      <p class="foot-line">{E(S['role'])}.</p>
-    </div>
-    <ul class="foot-links">
-      {''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in NAV)}
-    </ul>
-    <ul class="foot-links">
-      <li><a href="{S['x']}" target="_blank" rel="noopener">X</a></li>
-      <li><a href="{S['medium']}" target="_blank" rel="noopener">Medium</a></li>
-      <li><a href="{S['github']}" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="{S['linkedin']}" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="#" class="js-email">Email</a></li>
-    </ul>
+    <span>© 2026 THEOPHILUS (WEB3THEO)</span>
+    <span>WRITER / DEVELOPER / AI MOTION VIDEO CREATOR</span>
   </div>
-  <div class="wrap foot-base">© 2026 Theophilus (Web3Theo)</div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
 </body>
@@ -120,354 +207,341 @@ def footer():
 """
 
 
-def cover(w, cls="cover"):
+def polaroids(skip=None):
+    out = ""
+    tilt = ["t1", "t2", "t3"]
+    for i, (key, label, href, col, line, img) in enumerate(BANDS[:3]):
+        if key == skip:
+            continue
+        out += f"""<a class="pola {tilt[i]} fade" href="{href}">
+  <span class="pola-pic {col}"><img src="{img}" alt="" loading="lazy"></span>
+  <span class="pola-cap"><span class="bn">0{i + 1}</span> {E(ROLE_OF[key])}</span>
+  <span class="pola-line">{E(line)}</span>
+</a>"""
+    return out
+
+
+def more_doors(skip):
+    keys = [b[0] for b in BANDS if b[0] != skip]
+    return f"""<section class="more">
+  <div class="wrap"><p class="eyebrow">More doors</p></div>
+  {bands(only=keys, mini=True)}
+</section>
+"""
+
+
+def quotes(qs):
+    out = ""
+    for q, by in qs:
+        out += f"""<figure class="pull fade"><blockquote>“{E(q)}”</blockquote><figcaption>{E(by)}</figcaption></figure>"""
+    return f'<section class="pulls"><div class="wrap pulls-in">{out}</div></section>'
+
+
+def cover(w):
     if w.get("cover"):
-        return f'<img class="{cls}" src="/assets/img/writing/{w["cover"]}" alt="" loading="lazy" width="720" height="405">'
-    return f'<div class="{cls} tcover" aria-hidden="true"><span>{E(w["category"])}</span><strong>{E(w["title"])}</strong></div>'
+        return f'<img class="cover" src="/assets/img/writing/{w["cover"]}" alt="" loading="lazy">'
+    return f'<div class="cover tcover" aria-hidden="true"><span>{E(w["category"])}</span><strong>{E(w["title"])}</strong></div>'
 
 
-def meta_line(w):
-    win = '<span class="win">Winner</span>' if w.get("winner") else ""
-    return f'<span>{fmt_date(w["date"])}</span><span>{E(w["category"])}</span><span>{w["read"]} min read</span>{win}'
-
-
-def writing_row(w):
-    return f"""<li class="wrow" data-cat="{E(w['category'])}">
-  <a href="/writings/{w['slug']}">
-    <div class="wrow-meta">{meta_line(w)}</div>
-    <div class="wrow-main"><h3>{E(w['title'])}</h3><p>{E(w['dek'])}</p></div>
-    <div class="wrow-img">{cover(w, 'cover sm')}</div>
-  </a>
-</li>"""
-
-
-def video_card(v, big=False):
-    dur = mmss(v["dur"])
-    return f"""<figure class="film{' big' if big else ''}" id="{v['slug']}">
-  <button class="film-play" type="button" data-src="/videos/{v['slug']}.mp4" data-title="{E(v['brand'] + ': ' + v['title'])}" aria-label="Play {E(v['brand'] + ' ' + v['title'])}">
-    <img src="/videos/{v['slug']}.jpg" alt="" loading="lazy" width="960" height="540">
-    <span class="film-btn" aria-hidden="true"></span><span class="film-dur">{dur}</span>
-  </button>
-  <figcaption><span class="film-k">{E(v['brand'])} · {E(v['type'])}</span><strong>{E(v['title'])}</strong><span class="film-d">{E(v['dek'])}</span></figcaption>
-</figure>"""
-
-
-def project_row(p):
-    tags = "".join(f"<span>{E(t)}</span>" for t in p["tech"][:3])
-    return f"""<li class="prow">
-  <a href="/projects/{p['slug']}">
-    <span class="prow-kind">{E(p['kind'])}</span>
-    <span class="prow-name">{E(p['name'])}</span>
-    <span class="prow-line">{E(p['line'])}</span>
-    <span class="prow-tags">{tags}</span>
-    <span class="prow-go" aria-hidden="true">→</span>
-  </a>
-</li>"""
-
-
-PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Theophilus", "alternateName": "Web3Theo",
-          "url": BASE, "image": BASE + "/assets/img/theophilus-portrait.jpg",
-          "jobTitle": "Web3 content creator, writer and builder",
+# ---------------------------------------------------------------- home
+def home():
+    st = {s["l"]: s["n"] for s in C["stats"]}
+    proof = [
+        (st["competition wins"], "Competition wins", "Writing bounties and competitions across the Solana ecosystem.", "c-orange"),
+        (st["published articles"], "Long-form articles", "Decentralization, payments, treasuries and the SuperteamNG story.", "c-yellow"),
+        (st["films"], "AI motion films", "Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren and more.", "c-blue"),
+        (st["builds and products"], "Builds and products", "A Solana card game, an AI trading agent, a DeFi prototype and open-source work.", "c-pink"),
+    ]
+    proof_html = "".join(
+        f'<div class="stat fade"><div class="stat-n">{E(n)}</div><div class="stat-t"><h3><span class="pip {c}"></span>{E(h)}</h3><p>{E(p)}</p></div></div>'
+        for n, h, p, c in proof)
+    logos = "".join(
+        f'<li class="tile fade"><img src="/assets/img/logos/{f}" alt="{E(n)}" loading="lazy"><span>{E(n)}</span></li>'
+        for n, f in C["logos"])
+    q = C["quotes"][2]
+    qwords = " ".join(f'<span class="w">{E(w)}</span>' for w in q["q"].split())
+    socials = "".join(
+        f'<li><a href="{u}" target="_blank" rel="noopener">{n} <span aria-hidden="true">↗</span></a></li>'
+        for n, u in [("X", S["x"]), ("Medium", S["medium"]), ("GitHub", S["github"]), ("LinkedIn", S["linkedin"])])
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Theophilus", "alternateName": "Web3theo",
+          "url": BASE + "/", "image": BASE + "/assets/img/theophilus.jpg",
+          "jobTitle": "Writer, developer and AI motion video creator",
           "sameAs": [S["x"], S["medium"], S["github"], S["linkedin"]]}
-
-# film durations
-DUR = json.load(open(os.path.join(ROOT, "_src", "durations.json")))
-for v in C["videos"]:
-    v["dur"] = DUR.get(v["slug"], 0)
-
-writings = sorted(C["writings"], key=lambda w: w["date"], reverse=True)
-videos = C["videos"]
-projects = C["projects"]
-
-# ---------- HOME ----------
-feat_w = [w for w in writings if w.get("featured")]
-lead = feat_w[0]
-others = [w for w in feat_w[1:]] + [w for w in writings if not w.get("featured")]
-others = others[:3]
-stats = "".join(f'<li><strong>{E(s["n"])}</strong><span>{E(s["l"])}</span></li>' for s in C["stats"])
-logos = "".join(f'<li><img src="/assets/img/logos/{f}" alt="" width="28" height="28" loading="lazy"><span>{E(n)}</span></li>' for n, f in C["logos"])
-home = head("Theophilus (Web3Theo) | Web3 content creator, writer & builder",
-            "Theophilus (Web3Theo) writes, films and builds for Web3: long-form Solana research, AI motion films for crypto brands, and products on Solana.",
-            "/", jsonld=PERSON) + nav("Home") + f"""
-<section class="intro wrap">
-  <div class="intro-text fade">
-    <p class="kicker">Theophilus · Web3Theo</p>
-    <h1>I write, film and build <em>for Web3.</em></h1>
-    <p class="lede">I'm a Web3 content creator, writer and builder in the Solana ecosystem. I turn protocols into stories people finish reading, make films for crypto brands, and ship products on Solana.</p>
-    <p class="intro-links"><a href="/writings">Read the writing</a><a href="/videos">Watch the films</a><a href="/projects">See the projects</a></p>
-  </div>
-  <div class="intro-photo"><img src="/assets/img/theophilus.jpg" alt="Theophilus, Web3Theo" width="1100" height="1478"></div>
+    form_id = S.get("formspree_id", "")
+    page = head("Theophilus (Web3theo): writer, developer and AI motion video creator",
+                "Theophilus (Web3theo) writes about Solana, builds on it and makes AI motion films for Web3 teams. 12+ competition wins.",
+                "/", "home", ld) + topbar(True)
+    page += f"""<section class="index" id="top">
+  <h1 class="sr">Theophilus (Web3theo): writer, developer and AI motion video creator</h1>
+  <p class="note-hand n-top" aria-hidden="true">write it.<br>build it.<br>film it.</p>
+  {bands()}
+  <figure class="taped" aria-hidden="true">
+    <span class="tape tp1"></span><span class="tape tp2"></span>
+    <img src="/assets/img/theophilus.jpg" alt="" fetchpriority="high">
+    <span class="taped-hand">hi, I’m Theophilus</span>
+  </figure>
+  {sticker("star", "s-star")}{sticker("globe", "s-globe")}{sticker("wins", "s-wins")}{sticker("nib", "s-nib")}{sticker("play", "s-play")}{sticker("stamp", "s-stamp")}
+  <p class="index-foot">SOLANA · WEB3 · 12+ WINS</p>
 </section>
 
-<section class="wrap stats-band fade" aria-label="At a glance"><ul class="stats">{stats}</ul></section>
-
-<section class="wrap block">
-  <div class="block-head"><h2>Featured writing</h2><a class="more" href="/writings">All writings →</a></div>
-  <div class="lead-story fade">
-    <a href="/writings/{lead['slug']}" class="lead-img">{cover(lead)}</a>
-    <div class="lead-text">
-      <div class="meta">{meta_line(lead)}</div>
-      <h3><a href="/writings/{lead['slug']}">{E(lead['title'])}</a></h3>
-      <p>{E(lead['dek'])}</p>
-    </div>
-  </div>
-  <ul class="wlist">{''.join(writing_row(w) for w in others)}</ul>
-</section>
-
-<section class="band">
-  <div class="wrap block">
-    <div class="block-head"><h2>Selected films</h2><a class="more" href="/videos">All 14 films →</a></div>
-    <div class="films-home">{video_card(videos[0], True)}{''.join(video_card(v) for v in videos[1:3])}</div>
+<section class="story c-pink" id="about">
+  <div class="wrap story-in">
+    <p class="eyebrow">04 · About</p>
+    <p class="big fade">I came into Web3 from graphic design and content writing. Now I write about Solana, build on it, and make AI motion films for the teams inside it.</p>
+    <p class="big dim fade">Coach in the Bifrost Coaching Group. Solflare Guardian. SuperteamNG contributor. LP Army member for Meteora.</p>
   </div>
 </section>
 
-<section class="wrap block">
-  <div class="block-head"><h2>Featured projects</h2><a class="more" href="/projects">All projects →</a></div>
-  <ul class="plist">{''.join(project_row(p) for p in projects if p.get('featured'))}</ul>
-</section>
-
-<section class="wrap block logos-block">
-  <p class="kicker">Written for, written about and worked with</p>
-  <ul class="logos">{logos}</ul>
-</section>
-
-<section class="wrap cta fade">
-  <h2>Have a story worth telling?</h2>
-  <p><a class="btn" href="/about#contact">Work with me</a><a class="btn ghost" href="{S['x']}" target="_blank" rel="noopener">Follow on X</a></p>
-</section>
-""" + footer()
-write("index.html", home)
-
-# ---------- WRITINGS ----------
-cats = []
-for w in writings:
-    if w["category"] not in cats:
-        cats.append(w["category"])
-chips = '<button type="button" class="chip on" data-filter="all">All</button>' + "".join(
-    f'<button type="button" class="chip" data-filter="{E(c)}">{E(c)}</button>' for c in cats)
-onx = "".join(f'<li><a href="{x["url"]}" target="_blank" rel="noopener"><strong>{E(x["title"])} ↗</strong><span>{E(x["dek"])}</span></a></li>' for x in C["on_x"])
-wpage = head("Writings", "Articles, explainers and research on Solana, stablecoins and Web3 by Theophilus (Web3Theo).", "/writings") + nav("Writings") + f"""
-<section class="wrap page-head">
-  <p class="kicker">Writings</p>
-  <h1>Words that <em>work.</em></h1>
-  <p class="lede">Long-form research, explainers and essays on Solana, stablecoins and the communities around them. {len(writings)} published articles, with 12+ competition wins between them and my threads.</p>
-</section>
-<section class="wrap block">
-  <div class="chips" role="group" aria-label="Filter by category">{chips}</div>
-  <ul class="wlist full" id="wlist">{''.join(writing_row(w) for w in writings)}</ul>
-</section>
-<section class="wrap block onx">
-  <div class="block-head"><h2>On X</h2><a class="more" href="{S['x']}" target="_blank" rel="noopener">{E(S['x_handle'])} ↗</a></div>
-  <ul class="xlist">{onx}</ul>
-  <p class="placeholder">Thread archive coming soon. Until then, the threads live on X.</p>
-</section>
-""" + footer()
-write("writings.html", wpage)
-
-for i, w in enumerate(writings):
-    page_url = BASE + "/writings/" + w["slug"]
-    share_x = "https://x.com/intent/tweet?" + urllib.parse.urlencode({"text": w["title"] + " by @web3_theo", "url": page_url})
-    share_li = "https://www.linkedin.com/sharing/share-offsite/?" + urllib.parse.urlencode({"url": page_url})
-    more = [x for x in writings if x["slug"] != w["slug"]][:3]
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": w["title"], "datePublished": w["date"],
-          "author": {"@type": "Person", "name": "Theophilus", "alternateName": "Web3Theo", "url": BASE},
-          "description": w["dek"], "url": page_url, "sameAs": w["url"]}
-    if w.get("cover"):
-        ld["image"] = BASE + "/assets/img/writing/" + w["cover"]
-    img = "/assets/img/writing/" + w["cover"] if w.get("cover") else None
-    page = head(w["title"], w["dek"], "/writings/" + w["slug"], image=img, kind="article", jsonld=ld) + nav("Writings") + f"""
-<article class="article">
-  <header class="wrap-read art-head">
-    <a class="back" href="/writings">← All writings</a>
-    <div class="meta">{meta_line(w)}</div>
-    <h1>{E(w['title'])}</h1>
-    <p class="lede">{E(w['dek'])}</p>
-  </header>
-  <div class="wrap-wide art-cover">{cover(w, 'cover xl')}</div>
-  <div class="wrap-read art-body">
-    <p>Published on Medium. The full article lives there.</p>
-    <p><a class="btn" href="{w['url']}" target="_blank" rel="noopener">Read the full article on Medium ↗</a></p>
-    <div class="share">
-      <span>Share</span>
-      <a href="{E(share_x)}" target="_blank" rel="noopener">X</a>
-      <a href="{E(share_li)}" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" class="js-copy" data-url="{E(page_url)}">Copy link</button>
-    </div>
-  </div>
-</article>
-<section class="wrap block">
-  <div class="block-head"><h2>More writing</h2><a class="more" href="/writings">All writings →</a></div>
-  <ul class="wlist">{''.join(writing_row(x) for x in more)}</ul>
-</section>
-""" + footer()
-    write("writings/%s.html" % w["slug"], page)
-
-# ---------- VIDEOS ----------
-vf = videos[0]
-total = sum(v["dur"] for v in videos)
-vpage = head("Videos", "Brand films, launch films and explainers for Solana and fintech teams, made by Theophilus (Web3Theo) with AI motion tools.", "/videos", image="/videos/%s.jpg" % vf["slug"]) + nav("Videos") + f"""
-<section class="wrap page-head">
-  <p class="kicker">Videos</p>
-  <h1>Films that <em>move.</em></h1>
-  <p class="lede">Brand films, launch films and explainers for Solana and fintech teams, made with AI motion tools. {len(videos)} films, about {round(total / 60)} minutes in all.</p>
-</section>
-<section class="wrap block">
-  <div class="feature-film">
-    <video controls preload="none" playsinline poster="/videos/{vf['slug']}.jpg" src="/videos/{vf['slug']}.mp4"></video>
-    <div class="ff-text">
-      <p class="kicker">Featured film</p>
-      <h2>{E(vf['brand'])}: {E(vf['title'])}</h2>
-      <p>{E(vf['dek'])}</p>
-      <div class="meta"><span>{E(vf['type'])}</span><span>{mmss(vf['dur'])}</span></div>
-      {f'<p><a class="more" href="{vf["site"]}" target="_blank" rel="noopener">Visit {E(vf["brand"])} ↗</a></p>' if vf.get('site') else ''}
-    </div>
+<section class="proof">
+  <div class="wrap">
+    <p class="eyebrow">Proof of work</p>
+    <div class="stats">{proof_html}</div>
   </div>
 </section>
-<section class="wrap block">
-  <div class="films">{''.join(video_card(v) for v in videos[1:])}</div>
-</section>
-<dialog class="player" id="player" aria-label="Film player">
-  <div class="player-in">
-    <div class="player-bar"><strong id="player-title"></strong><button type="button" class="player-x" id="player-x" aria-label="Close player">Close</button></div>
-    <video id="player-video" controls playsinline></video>
+
+<section class="brands">
+  <div class="wrap">
+    <p class="eyebrow">Teams and communities</p>
+    <h2 class="sec-h">The brands behind the wins.</h2>
+    <ul class="tiles">{logos}</ul>
   </div>
-</dialog>
-""" + footer()
-write("videos.html", vpage)
-
-# ---------- PROJECTS ----------
-ppage = head("Projects", "Products, hackathon builds and Web3 projects Theophilus (Web3Theo) has built or contributed to on Solana.", "/projects") + nav("Projects") + f"""
-<section class="wrap page-head">
-  <p class="kicker">Projects</p>
-  <h1>Things I have <em>built.</em></h1>
-  <p class="lede">Products, hackathon builds and Web3 projects I've built or helped grow, from a Solana card game to an AI trading agent.</p>
 </section>
-<section class="wrap block">
-  <ul class="plist full">{''.join(project_row(p) for p in projects)}</ul>
-</section>
-""" + footer()
-write("projects.html", ppage)
 
-
-def section(label, body):
-    if not body:
-        body = '<p class="placeholder">To be added.</p>'
-    return f'<section class="pd-sec"><h2>{label}</h2>{body}</section>'
-
-
-for i, p in enumerate(projects):
-    para = lambda t: f"<p>{E(t)}</p>" if t else ""
-    rec = "".join(f"<li>{E(r)}</li>" for r in p["recognition"])
-    links = "".join(f'<a class="btn ghost" href="{l["url"]}" target="_blank" rel="noopener">{E(l["label"])} ↗</a>' for l in p["links"])
-    tech = "".join(f"<li>{E(t)}</li>" for t in p["tech"])
-    nxt = projects[(i + 1) % len(projects)]
-    note = f'<p class="note">{E(p["note"])}</p>' if p.get("note") else ""
-    page = head(p["name"], p["line"] + " " + p["overview"][:120], "/projects/" + p["slug"]) + nav("Projects") + f"""
-<article class="wrap pd">
-  <header class="pd-head">
-    <a class="back" href="/projects">← All projects</a>
-    <p class="kicker">{E(p['kind'])}</p>
-    <h1>{E(p['name'])}</h1>
-    <p class="lede">{E(p['line'])}</p>
-    <dl class="pd-facts"><div><dt>Role</dt><dd>{E(p['role'])}</dd></div><div><dt>Built with</dt><dd>{E(', '.join(p['tech']))}</dd></div></dl>
-    {f'<p class="pd-links">{links}</p>' if links else ''}
-  </header>
-  <div class="pd-body">
-    {section('Overview', para(p['overview']) + note)}
-    {section('Problem', para(p['problem']))}
-    {section('Solution', para(p['solution']))}
-    {section('My contribution', para(p['contribution']))}
-    {section('Recognition', f'<ul class="ticks">{rec}</ul>' if rec else '')}
-    {section('Technologies', f'<ul class="taglist">{tech}</ul>')}
-    {section('Links', f'<p class="pd-links">{links}</p>' if links else '')}
+<section class="sides-sec" id="sides">
+  <div class="wrap">
+    <p class="eyebrow">Three sides of Web3theo</p>
+    <h2 class="sec-h">One person. Three sides.</h2>
+    <div class="polas">{polaroids()}</div>
   </div>
-  <a class="next" href="/projects/{nxt['slug']}"><span>Next project</span><strong>{E(nxt['name'])} →</strong></a>
-</article>
-""" + footer()
-    write("projects/%s.html" % p["slug"], page)
+</section>
 
-# ---------- ABOUT ----------
-roles = "".join(f'<li><span class="r-tag">{E(r["tag"])}</span><strong>{E(r["name"])}</strong><span>{E(r["line"])}</span></li>' for r in C["roles"])
-svcs = "".join(f'<li><strong>{E(a)}</strong><span>{E(b)}</span></li>' for a, b in C["services"])
-quotes = "".join(f'<figure><blockquote>“{E(q["q"])}”</blockquote><figcaption>{E(q["by"])}</figcaption></figure>' for q in C["quotes"])
-opts = "".join(f"<option>{E(a)}</option>" for a, b in C["services"]) + "<option>Video or motion film</option><option>Other</option>"
-apage = head("About", "The story of Theophilus (Web3Theo): from graphic design and content writing into Web3, writing, building and filming in the Solana ecosystem.", "/about", image="/assets/img/og-default.jpg", jsonld=PERSON) + nav("About") + f"""
-<section class="wrap about-top">
-  <div class="about-text">
-    <p class="kicker">About</p>
-    <h1>Hi, I'm <em>Theophilus.</em></h1>
-    <p class="lede">Most people online know me as Web3Theo.</p>
-    <p>I started out in graphic design and content writing. That path led me into Web3, and into the Solana ecosystem, where I've stayed.</p>
-    <p>Today I write long-form research, explainers and threads, build on Solana, and make AI motion films for teams across the ecosystem. My work has won 12+ competitions, judged by people who know the space.</p>
-    <p>I studied Computer Science at Glorious Vision University (B.Sc., 2022 to 2025) and I'm a graduate of the Solana Fall Class and Turbin3. I'm freelancing now and open to new work.</p>
+<section class="ref c-yellow">
+  <div class="wrap ref-in">
+    <p class="eyebrow">What readers say</p>
+    <blockquote class="ref-q" data-words>“{qwords}”</blockquote>
+    <p class="ref-by fade">{E(q['by'])}</p>
   </div>
-  <div class="about-photo"><img src="/assets/img/theophilus-portrait.jpg" alt="Theophilus, Web3Theo" width="720" height="828"></div>
 </section>
 
-<section class="wrap stats-band" aria-label="Numbers"><ul class="stats">
-  <li><strong>12+</strong><span>competition wins</span></li>
-  <li><strong>5+</strong><span>years in crypto</span></li>
-  <li><strong>10k+</strong><span>followers grown</span></li>
-  <li><strong>150%</strong><span>engagement growth</span></li>
-</ul></section>
-
-<section class="wrap block two">
-  <h2>Where I show up</h2>
-  <ul class="roles">{roles}</ul>
-</section>
-
-<section class="wrap block two">
-  <h2>What I do</h2>
-  <ul class="svcs">{svcs}</ul>
-</section>
-
-<section class="wrap block two">
-  <h2>Kind words</h2>
-  <div class="quotes">{quotes}</div>
-</section>
-
-<section class="band" id="contact">
-  <div class="wrap block contact">
+<section class="award">
+  <div class="wrap award-in fade">
+    <span class="badge-big" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="{_scallop(20, 50, 8)}" fill="#a3a2f7" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="60" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="22" fill="#111">BEST</text><text x="60" y="80" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="22" fill="#111">DX</text></svg></span>
     <div>
-      <h2>Let's build something <em>worth reading.</em></h2>
-      <p class="avail"><span class="dot"></span>Taking on new projects now</p>
-      <ul class="clinks">
-        <li><a href="#" class="js-email">{EMAIL_HTML}</a></li>
-        <li><a href="{S['x']}" target="_blank" rel="noopener">X · {E(S['x_handle'])}</a></li>
-        <li><a href="{S['medium']}" target="_blank" rel="noopener">Medium</a></li>
-        <li><a href="{S['github']}" target="_blank" rel="noopener">GitHub · Theophilus2003</a></li>
-        <li><a href="{S['linkedin']}" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
+      <p class="eyebrow">Recognition</p>
+      <h2 class="award-h">Won Best DX Reports</h2>
+      <p class="award-sub">Jupiter hackathon, with Market Whisperer, an AI trading agent built solo.</p>
     </div>
-    <form class="cform" id="cform" data-formspree="{E(S['formspree_id'])}" novalidate>
-      <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-      <div class="row2">
-        <label>Your name<input type="text" name="name" required autocomplete="name"></label>
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      </div>
-      <label>Company or brand<input type="text" name="company" autocomplete="organization" placeholder="Optional"></label>
-      <label>What do you need?<select name="service"><option value="">Pick one</option>{opts}</select></label>
-      <label>Tell me about the project<textarea name="message" required rows="5"></textarea></label>
-      <button type="submit" class="btn" id="fsub">Send message</button>
-      <p class="fnote" id="fnote" aria-live="polite">I reply within 24 hours.</p>
+  </div>
+</section>
+
+<section class="explore" id="doors">
+  <div class="wrap">
+    <p class="eyebrow">Explore his work</p>
+    <h2 class="sec-h">Choose a door.</h2>
+  </div>
+  {bands(only=["writing", "builds", "films"], mini=True)}
+  <div class="wrap"><ul class="socials">{socials}</ul></div>
+</section>
+
+{contact()}
+<section class="form-sec c-pink">
+  <div class="wrap">
+    <form class="form" id="contact-form" data-formspree="{E(form_id)}" novalidate>
+      <p class="eyebrow">Or leave a note</p>
+      <div class="form-row"><label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button class="send" type="submit">Send message</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
-""" + footer()
-write("about.html", apage)
+"""
+    page += footer()
+    write("index.html", page)
 
-# ---------- 404 ----------
-write("404.html", head("Page not found", "This page does not exist.", "/404") + nav("") + """
-<section class="wrap page-head">
-  <p class="kicker">404</p>
-  <h1>This page <em>wandered off.</em></h1>
-  <p class="lede">Try the <a href="/writings">writings</a>, the <a href="/videos">films</a> or the <a href="/projects">projects</a>.</p>
+
+# ---------------------------------------------------------------- inner pages
+def tabnav(current):
+    tabs = ""
+    for i, (key, label, href, col, _l, _i) in enumerate(BANDS):
+        name = "About + Contact" if key == "about" else label
+        if key == current:
+            tabs += f'<a class="tab-n cur" href="{href}" aria-current="page">{E(name.upper())}</a>'
+        else:
+            tabs += f'<a class="tab-n {col}" href="{href}"><span class="bn">0{i + 1}</span> {E(name.upper())}</a>'
+    return f"""<header class="tnav-wrap">
+  <nav class="tnav" aria-label="Main">
+    <a class="pill-name" href="/">WEB3THEO</a>{tabs}
+  </nav>
+</header>
+<span class="vtag" aria-hidden="true">2026 · VOL · 01</span>
+<main id="main">
+"""
+
+
+def inner_head(title, desc, path, key):
+    return head(title, desc, path, "inner p-" + key) + tabnav(key)
+
+
+def ptitle(big, intro, hl):
+    return f"""<section class="ptitle">
+  <div class="wrap ptitle-in">
+    <h1 class="giant">{E(big)}</h1>
+    <p class="intro">{E(intro)} <mark>{E(hl)}</mark></p>
+  </div>
 </section>
-""" + footer())
+"""
 
-# ---------- sitemap + robots ----------
-paths = ["/", "/writings", "/videos", "/projects", "/about"] + ["/writings/" + w["slug"] for w in writings] + ["/projects/" + p["slug"] for p in projects]
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"  <url><loc>{BASE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
-write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-print("built", len(paths), "pages")
+
+CLIP = '<svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M28 30 V86 a9 9 0 0 1 -18 0 V22 a14 14 0 0 1 28 0 V80" fill="none" stroke="#9a9a9a" stroke-width="3.2" stroke-linecap="round"/></svg>'
+
+
+def grid(cards):
+    return f'<section class="cards-sec"><div class="wrap"><div class="cards">{cards}</div></div></section>'
+
+
+def writing_page():
+    ws = sorted(C["writings"], key=lambda w: w["date"], reverse=True)
+    cols = ["c-orange", "c-yellow", "c-blue", "c-pink"]
+    cards = ""
+    for i, w in enumerate(ws):
+        media = f'<img src="/assets/img/writing/{w["cover"]}" alt="" loading="lazy">' if w.get("cover") else \
+            f'<span class="tcover {cols[i % 4]}"><span>{E(w["category"])}</span><strong>{E(w["title"])}</strong></span>'
+        win = '<span class="badge">Winner</span>' if w.get("winner") else ""
+        clip = CLIP if i % 3 == 0 else ""
+        cards += f"""<article class="wcard fade">
+  <a class="wmedia" href="{w['url']}" target="_blank" rel="noopener" tabindex="-1">{media}</a>{clip}
+  <p class="meta">{fmt_date(w['date'])} · {E(w['category'])} · {w['read']} MIN {win}</p>
+  <h2><a href="{w['url']}" target="_blank" rel="noopener">{E(w['title'])}</a></h2>
+  <p class="dek">{E(w['dek'])}</p>
+</article>"""
+    wins = "".join(
+        f'<article class="aw"><h3>{E(w["title"])}</h3><span>{fmt_date(w["date"], "%b %Y").upper()}</span></article>'
+        for w in ws if w.get("winner"))
+    onx = "".join(
+        f'<a class="press" href="{x["url"]}" target="_blank" rel="noopener"><span class="k">X</span><span class="v">{E(x["title"])}</span><span aria-hidden="true">↗</span></a>'
+        for x in C["on_x"])
+    onx += f'<a class="press" href="{S["medium"]}" target="_blank" rel="noopener"><span class="k">Medium</span><span class="v">All articles on Medium</span><span aria-hidden="true">↗</span></a>'
+    page = inner_head("Writing", "Long-form writing by Theophilus (Web3theo) on Solana, decentralization, payments and the SuperteamNG ecosystem.",
+                      "/writing", "writing")
+    page += ptitle("SELECTED WRITING", "Long-form pieces on Solana, decentralization and payments,", "researched until they make sense.")
+    page += grid(cards)
+    page += quotes([(C["quotes"][2]["q"], C["quotes"][2]["by"]), (C["quotes"][1]["q"], C["quotes"][1]["by"])])
+    page += f"""<section class="lists"><div class="wrap lists-in">
+  <div><h2 class="list-h">Winning pieces</h2><div class="aws">{wins}</div></div>
+  <div><h2 class="list-h">Also on</h2><div class="presses">{onx}</div></div>
+</div></section>
+"""
+    page += more_doors("writing") + contact() + footer()
+    write("writing.html", page)
+
+
+def builds_page():
+    P = {p["slug"]: p for p in C["projects"]}
+    order = ["kingdomsol", "market-whisperer", "stablesave", "pollinet", "kickoff-pool", "cap", "bounty-builds"]
+    cols = ["c-orange", "c-yellow", "c-blue", "c-pink"]
+    stk = ["star", "code", "nib", "globe", "play", "code", "star"]
+    cards = ""
+    for i, s in enumerate(order):
+        p = P[s]
+        rec = "".join(f'<li>{E(r)}</li>' for r in p.get("recognition", []))
+        rec = f'<ul class="recs">{rec}</ul>' if rec else ""
+        tech = "".join(f"<li>{E(t)}</li>" for t in p.get("tech", []))
+        links = "".join(f'<a class="go" href="{l["url"]}" target="_blank" rel="noopener">{E(l["label"])} <span aria-hidden="true">↗</span></a>' for l in p.get("links", []))
+        note = f'<p class="note">{E(p["note"])}</p>' if p.get("note") else ""
+        clip = CLIP if i % 3 == 1 else ""
+        cards += f"""<article class="wcard bcard fade" id="{s}">
+  <div class="wmedia bface {cols[i % 4]}"><span class="bname">{E(p['name'])}</span><span class="bkind">{E(p['kind'])}</span>{sticker(stk[i], "s-card")}</div>{clip}
+  <p class="meta">{E(p['role'])}</p>
+  <p class="dek">{E(p['overview'])}</p>
+  <p class="dek"><strong>What I did.</strong> {E(p['contribution'])}</p>
+  {rec}{note}
+  <ul class="chips">{tech}</ul>
+  <div class="golinks">{links}</div>
+</article>"""
+    recog = []
+    for s in order:
+        for r in P[s].get("recognition", []):
+            recog.append((r, P[s]["name"]))
+    recog += [("Solana Fall Class graduate", "Education"), ("Turbin3 graduate", "Education")]
+    aws = "".join(f'<article class="aw"><h3>{E(r)}</h3><span>{E(n).upper()}</span></article>' for r, n in recog)
+    roles = "".join(f'<li class="tile txt"><span class="tag">{E(r["tag"])}</span><strong>{E(r["name"])}</strong></li>' for r in C["roles"])
+    page = inner_head("Builds", "Builds by Theophilus (Web3theo): KingdomSol, Market Whisperer, StableSave, Cap and more on Solana.",
+                      "/builds", "builds")
+    page += ptitle("SELECTED BUILDS", "A Solana card game, an AI trading agent, a DeFi prototype and open-source work,", "shipped in hackathons, classes and bounties.")
+    page += grid(cards)
+    page += quotes([(C["quotes"][0]["q"], C["quotes"][0]["by"])])
+    page += f"""<section class="lists"><div class="wrap lists-in">
+  <div><h2 class="list-h">Recognition</h2><div class="aws">{aws}</div></div>
+  <div><h2 class="list-h">Roles and communities</h2><ul class="tiles small">{roles}</ul></div>
+</div></section>
+"""
+    page += more_doors("builds") + contact() + footer()
+    write("builds.html", page)
+
+
+def films_page():
+    V = C["videos"]
+    feat = next(v for v in V if v.get("featured"))
+    cards = ""
+    for i, v in enumerate([x for x in V if x is not feat]):
+        d = mmss(DUR.get(v["slug"], 0))
+        site = f'<a class="go" href="{v["site"]}" target="_blank" rel="noopener">{E(v["site"].replace("https://", ""))} <span aria-hidden="true">↗</span></a>' if v.get("site") else ""
+        clip = CLIP if i % 4 == 0 else ""
+        cards += f"""<article class="wcard fade">
+  <div class="wmedia film"><video controls playsinline preload="none" poster="/videos/{v['slug']}.jpg" src="/videos/{v['slug']}.mp4"></video></div>{clip}
+  <p class="meta">{E(v['type'])} · {d}</p>
+  <h2>{E(v['brand'])}: {E(v['title'])}</h2>
+  <p class="dek">{E(v['dek'])}</p>
+  {site}
+</article>"""
+    brands = []
+    for v in V:
+        if v["brand"] not in brands:
+            brands.append(v["brand"])
+    tiles = "".join(f'<li class="tile txt"><strong>{E(b)}</strong></li>' for b in brands)
+    page = inner_head("Films", "AI motion films by Theophilus (Web3theo) for Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren, Solflare and more.",
+                      "/films", "films")
+    page += ptitle("SELECTED FILMS", "14 AI motion films for teams across Web3: brand films, launch films and explainers,", "from first prompt to final cut.")
+    page += f"""<section class="featured">
+  <div class="wrap">
+    <div class="feat-film" data-feature>
+      <video autoplay muted loop playsinline preload="metadata" poster="/videos/{feat['slug']}.jpg" src="/videos/{feat['slug']}.mp4"></video>
+      <button class="unmute" type="button" aria-pressed="false">Tap for sound</button>
+      {CLIP}
+    </div>
+    <p class="meta">Featured · {E(feat['brand'])} · {E(feat['type'])} · {mmss(DUR.get(feat['slug'], 0))}</p>
+    <p class="dek">{E(feat['dek'])}</p>
+  </div>
+</section>
+"""
+    page += grid(cards)
+    page += f"""<section class="lists"><div class="wrap">
+  <h2 class="list-h">Brands on the reel</h2><ul class="tiles small">{tiles}</ul>
+</div></section>
+"""
+    page += more_doors("films") + contact() + footer()
+    write("films.html", page)
+
+
+def notfound():
+    page = inner_head("Page not found", "This page does not exist.", "/404", "none")
+    page += ptitle("WRONG DOOR", "This page does not exist.", "Pick a door from the tabs above.")
+    page += footer()
+    write("404.html", page)
+
+
+def seo():
+    urls = ["/", "/writing", "/builds", "/films"]
+    today = datetime.date.today().isoformat()
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    sm += "</urlset>\n"
+    write("sitemap.xml", sm)
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+
+
+if __name__ == "__main__":
+    home(); writing_page(); builds_page(); films_page(); notfound(); seo()
+    print("built")
