@@ -354,6 +354,12 @@ def writing_page():
   <div class="cap"><h2><a href="{w['url']}" target="_blank" rel="noopener">{E(w['title'])}</a></h2><span class="cap-c">{E(w['category'])}</span></div>
   <p class="meta">{fmt_date(w['date'])} · {w['read']} MIN READ{win}</p>
 </article>"""
+    for x in C.get("extra_writing", []):
+        cards += f"""<article class="wcard fade">
+  <a class="wmedia" href="{x['url']}" target="_blank" rel="noopener" tabindex="-1"><span class="tcover c-lilac"><span>{E(x['category'])}</span><strong>{E(x['title'])}</strong></span></a>
+  <div class="cap"><h2><a href="{x['url']}" target="_blank" rel="noopener">{E(x['title'])}</a></h2><span class="cap-c">{E(x['category'])}</span></div>
+  <p class="meta">{E(x['dek'])}</p>
+</article>"""
     page = inner_head("Writing", "Long-form writing by Theophilus (Web3theo) on Solana, decentralization, payments and the SuperteamNG ecosystem.",
                       "/writing", "writing")
     page += sr_title("Writing by Theophilus (Web3theo)", "Long-form pieces on Solana, decentralization and payments, <mark>researched until they make sense.</mark>")
@@ -366,9 +372,9 @@ def writing_page():
 # ---------------------------------------------------------------- builds: work grid
 def builds_page():
     P = {p["slug"]: p for p in C["projects"]}
-    order = ["kingdomsol", "market-whisperer", "stablesave", "pollinet", "kickoff-pool", "cap", "bounty-builds"]
+    order = ["oren", "kingdomsol", "market-whisperer", "stablesave", "pollinet", "kickoff-pool", "cap", "bounty-builds"]
     cols = ["c-orange", "c-yellow", "c-blue", "c-pink"]
-    stk = ["star", "code", "nib", "globe", "play", "code", "star"]
+    stk = ["code", "star", "code", "nib", "globe", "play", "code", "star"]
     cards = ""
     for i, s in enumerate(order):
         p = P[s]
@@ -381,12 +387,13 @@ def builds_page():
   <div class="wmedia bface {cols[i % 4]}"><span class="bname">{E(p['name'])}</span><span class="bkind">{E(p['role'])}</span>{sticker(stk[i], "s-card")}</div>{clip}
   <div class="cap"><h2>{E(p['name'])}</h2><span class="cap-c">{E(p['kind'])}</span></div>
   <p class="dek">{E(p['overview'])}</p>
+  {('<p class="dek"><strong>My part.</strong> ' + E(p["contribution"]) + "</p>") if p["slug"] == "oren" else ""}
   {rec}{note}
   <div class="golinks">{links}</div>
 </article>"""
-    page = inner_head("Builds", "Builds by Theophilus (Web3theo): KingdomSol, Market Whisperer, StableSave, Cap and more on Solana.",
+    page = inner_head("Builds", "Builds by Theophilus (Web3theo): Oren, KingdomSol, Market Whisperer, StableSave, Cap and more on Solana.",
                       "/builds", "builds")
-    page += sr_title("Builds by Theophilus (Web3theo)", "A Solana card game, an AI trading agent, a DeFi prototype and open-source work, <mark>shipped in hackathons, classes and bounties.</mark>")
+    page += sr_title("Builds by Theophilus (Web3theo)", "An AI trading terminal, a Solana card game, an AI agent, a DeFi prototype and open-source work, <mark>shipped in hackathons, classes and bounties.</mark>")
     page += grid(cards)
     page += quotes([(C["quotes"][0]["q"], C["quotes"][0]["by"])])
     page += footer()
@@ -431,7 +438,7 @@ def about_page():
         (st["competition wins"], "Competition wins", "Writing bounties and competitions across the Solana ecosystem.", "c-orange"),
         (st["published articles"], "Long-form articles", "Decentralization, payments, treasuries and the SuperteamNG story.", "c-yellow"),
         (st["films"], "AI motion films", "Gloam, Sendra, Nuvion, Meteora, ROOT Wallet, Oren and more.", "c-blue"),
-        (st["builds and products"], "Builds and products", "A Solana card game, an AI trading agent, a DeFi prototype and open-source work.", "c-pink"),
+        (st["builds and products"], "Builds and products", "An AI trading terminal, a Solana card game, an AI agent, a DeFi prototype and open source.", "c-pink"),
     ]
     proof_html = "".join(
         f'<div class="stat fade"><div class="stat-n">{E(n)}</div><div class="stat-t"><h3><span class="pip {c}"></span>{E(h)}</h3><p>{E(p)}</p></div></div>'
@@ -511,7 +518,8 @@ def about_page():
 # ---------------------------------------------------------------- contact
 def contact_page():
     form_id = S.get("formspree_id", "")
-    rows = [("LONG-FORM WRITING", "10"), ("BUILDS AND PRODUCTS", "7"), ("AI MOTION FILMS", "14"), ("COMPETITION WINS", "25+")]
+    st = {s["l"]: s["n"] for s in C["stats"]}
+    rows = [("LONG-FORM WRITING", st["published articles"]), ("BUILDS AND PRODUCTS", st["builds and products"]), ("AI MOTION FILMS", st["films"]), ("COMPETITION WINS", st["competition wins"])]
     items = "".join(f'<li><span>{a}</span><span class="dots"></span><span>{b}</span></li>' for a, b in rows)
     bars = "".join(f'<span style="width:{w}px"></span>' for w in [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 2, 2, 1, 3, 1])
     links = [("Email", "#", EMAIL_HTML, True), ("X", S["x"], "@web3_theo", False), ("LinkedIn", S["linkedin"], "LinkedIn", False),

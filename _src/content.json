@@ -12,10 +12,22 @@
     "formspree_id": ""
   },
   "stats": [
-    {"n": "25+", "l": "competition wins"},
-    {"n": "10", "l": "published articles"},
-    {"n": "14", "l": "films"},
-    {"n": "7", "l": "builds and products"}
+    {
+      "n": "25+",
+      "l": "competition wins"
+    },
+    {
+      "n": "10",
+      "l": "published articles"
+    },
+    {
+      "n": "14",
+      "l": "films"
+    },
+    {
+      "n": "8",
+      "l": "builds and products"
+    }
   ],
   "writings": [
     {
@@ -140,26 +152,156 @@
     }
   ],
   "on_x": [
-    {"title": "Web3 threads on X", "dek": "Threads that break down MEV, validators and ecosystem news for a wide Web3 audience.", "url": "https://x.com/web3_theo"},
-    {"title": "SuperteamNG community campaigns", "dek": "Content and social campaigns for the SuperteamNG community.", "url": "https://x.com/web3_theo"}
+    {
+      "title": "Web3 threads on X",
+      "dek": "Threads that break down MEV, validators and ecosystem news for a wide Web3 audience.",
+      "url": "https://x.com/web3_theo"
+    },
+    {
+      "title": "SuperteamNG community campaigns",
+      "dek": "Content and social campaigns for the SuperteamNG community.",
+      "url": "https://x.com/web3_theo"
+    }
   ],
   "videos": [
-    {"slug": "gloam-brand-film", "brand": "Gloam", "title": "Brand film", "type": "Brand film", "dek": "Brand film for Gloam, a privacy-preserving payment protocol.", "site": "https://gloam.trade", "featured": true},
-    {"slug": "sendra-money-moves-like-a-message", "brand": "Sendra", "title": "Money moves like a message", "type": "Product film", "dek": "Product film for Sendra: stablecoins sent over WhatsApp.", "site": "https://usesendra.com"},
-    {"slug": "nuvion-money-has-no-borders", "brand": "Nuvion", "title": "Money has no borders", "type": "Brand film", "dek": "Brand film for Nuvion.", "site": "https://nuvion.co"},
-    {"slug": "meteora-dlx-the-two-worlds", "brand": "Meteora", "title": "DLX: The Two Worlds", "type": "3D explainer", "dek": "A 3D comic explainer for Meteora's Dynamic Liquidity Exchange."},
-    {"slug": "root-wallet-launch-film", "brand": "ROOT Wallet", "title": "Launch film", "type": "Launch film", "dek": "Launch film for ROOT Wallet.", "site": "https://rootwallet.org"},
-    {"slug": "oren-mcp-launch-film", "brand": "Oren MCP", "title": "Launch film", "type": "Launch film", "dek": "Launch film for Oren MCP.", "site": "https://oren.finance"},
-    {"slug": "solflare-card-cashback", "brand": "Solflare", "title": "Card Cashback", "type": "Motion graphics", "dek": "Motion graphics announcing Solflare Card Cashback."},
-    {"slug": "monica-explainer", "brand": "Monica", "title": "Crypto to naira explainer", "type": "Explainer", "dek": "Explainer for Monica's crypto-to-naira feature."},
-    {"slug": "solana-hacker-house-london", "brand": "Solana", "title": "Hacker House London", "type": "Anime short", "dek": "An anime short explaining what a Hacker House is."},
-    {"slug": "oren-final", "brand": "Oren", "title": "Brand film", "type": "Brand film", "dek": "Brand film for Oren.", "site": "https://oren.finance"},
-    {"slug": "oren-film-2", "brand": "Oren", "title": "Brand film 2", "type": "Brand film", "dek": "A second brand film for Oren.", "site": "https://oren.finance"},
-    {"slug": "oren-wrapped-teaser", "brand": "Oren", "title": "Oren Wrapped teaser", "type": "Teaser", "dek": "Teaser for Oren Wrapped.", "site": "https://oren.finance"},
-    {"slug": "mysauce-your-cravings-one-platform", "brand": "mySauce", "title": "Your cravings. One platform.", "type": "Promo", "dek": "A 10-second promo for mySauce.", "site": "https://mysauceapp.com"},
-    {"slug": "solana-breakpoint-short", "brand": "Solana Breakpoint", "title": "Breakpoint short", "type": "Short", "dek": "A short made for Solana Breakpoint."}
+    {
+      "slug": "gloam-brand-film",
+      "brand": "Gloam",
+      "title": "Brand film",
+      "type": "Brand film",
+      "dek": "Brand film for Gloam, a privacy-preserving payment protocol.",
+      "site": "https://gloam.trade",
+      "featured": true
+    },
+    {
+      "slug": "sendra-money-moves-like-a-message",
+      "brand": "Sendra",
+      "title": "Money moves like a message",
+      "type": "Product film",
+      "dek": "Product film for Sendra: stablecoins sent over WhatsApp.",
+      "site": "https://usesendra.com"
+    },
+    {
+      "slug": "nuvion-money-has-no-borders",
+      "brand": "Nuvion",
+      "title": "Money has no borders",
+      "type": "Brand film",
+      "dek": "Brand film for Nuvion.",
+      "site": "https://nuvion.co"
+    },
+    {
+      "slug": "meteora-dlx-the-two-worlds",
+      "brand": "Meteora",
+      "title": "DLX: The Two Worlds",
+      "type": "3D explainer",
+      "dek": "A 3D comic explainer for Meteora's Dynamic Liquidity Exchange."
+    },
+    {
+      "slug": "root-wallet-launch-film",
+      "brand": "ROOT Wallet",
+      "title": "Launch film",
+      "type": "Launch film",
+      "dek": "Launch film for ROOT Wallet.",
+      "site": "https://rootwallet.org"
+    },
+    {
+      "slug": "oren-mcp-launch-film",
+      "brand": "Oren MCP",
+      "title": "Launch film",
+      "type": "Launch film",
+      "dek": "Launch film for Oren MCP.",
+      "site": "https://oren.finance"
+    },
+    {
+      "slug": "solflare-card-cashback",
+      "brand": "Solflare",
+      "title": "Card Cashback",
+      "type": "Motion graphics",
+      "dek": "Motion graphics announcing Solflare Card Cashback."
+    },
+    {
+      "slug": "monica-explainer",
+      "brand": "Monica",
+      "title": "Crypto to naira explainer",
+      "type": "Explainer",
+      "dek": "Explainer for Monica's crypto-to-naira feature."
+    },
+    {
+      "slug": "solana-hacker-house-london",
+      "brand": "Solana",
+      "title": "Hacker House London",
+      "type": "Anime short",
+      "dek": "An anime short explaining what a Hacker House is."
+    },
+    {
+      "slug": "oren-final",
+      "brand": "Oren",
+      "title": "Brand film",
+      "type": "Brand film",
+      "dek": "Brand film for Oren.",
+      "site": "https://oren.finance"
+    },
+    {
+      "slug": "oren-film-2",
+      "brand": "Oren",
+      "title": "Brand film 2",
+      "type": "Brand film",
+      "dek": "A second brand film for Oren.",
+      "site": "https://oren.finance"
+    },
+    {
+      "slug": "oren-wrapped-teaser",
+      "brand": "Oren",
+      "title": "Oren Wrapped teaser",
+      "type": "Teaser",
+      "dek": "Teaser for Oren Wrapped.",
+      "site": "https://oren.finance"
+    },
+    {
+      "slug": "mysauce-your-cravings-one-platform",
+      "brand": "mySauce",
+      "title": "Your cravings. One platform.",
+      "type": "Promo",
+      "dek": "A 10-second promo for mySauce.",
+      "site": "https://mysauceapp.com"
+    },
+    {
+      "slug": "solana-breakpoint-short",
+      "brand": "Solana Breakpoint",
+      "title": "Breakpoint short",
+      "type": "Short",
+      "dek": "A short made for Solana Breakpoint."
+    }
   ],
   "projects": [
+    {
+      "slug": "oren",
+      "name": "Oren",
+      "kind": "AI trading terminal",
+      "role": "Developer",
+      "line": "An AI terminal for tokenized stocks on Solana.",
+      "overview": "Oren is an AI terminal for tokenized stocks on Solana: research stocks with AI, follow your portfolio and review trades in your wallet. Oren MCP lets an agent trade inside limits you set.",
+      "problem": "",
+      "solution": "",
+      "contribution": "Developer on Oren. I also write for the Oren blog and made its launch and brand films.",
+      "recognition": [],
+      "tech": [
+        "Solana",
+        "MCP",
+        "Tokenized stocks"
+      ],
+      "links": [
+        {
+          "label": "oren.finance",
+          "url": "https://oren.finance"
+        },
+        {
+          "label": "Oren blog",
+          "url": "https://oren.finance/blog"
+        }
+      ],
+      "featured": true
+    },
     {
       "slug": "kingdomsol",
       "name": "KingdomSol",
@@ -170,8 +312,14 @@
       "problem": "",
       "solution": "A real-time, multiplayer take on WHOT that runs on Solana.",
       "contribution": "Co-founded the game with Daniel Ogunjobi and worked on it through the Superteam Nigeria Agentic Engineering Grant and the Colosseum Frontier Hackathon.",
-      "recognition": ["Superteam Nigeria Agentic Engineering Grant", "Submitted to the Colosseum Frontier Hackathon"],
-      "tech": ["Solana", "Multiplayer"],
+      "recognition": [
+        "Superteam Nigeria Agentic Engineering Grant",
+        "Submitted to the Colosseum Frontier Hackathon"
+      ],
+      "tech": [
+        "Solana",
+        "Multiplayer"
+      ],
       "links": [],
       "featured": true
     },
@@ -185,9 +333,21 @@
       "problem": "",
       "solution": "An agent that pulls Jupiter's prediction market data, reads it with Claude, and adjusts a DCA plan instead of buying blindly on a fixed schedule.",
       "contribution": "Built it end to end as a solo developer: the prediction markets panel, the agent logic, deployment on Railway, and a developer-experience report on Jupiter's APIs for the hackathon.",
-      "recognition": ["Jupiter hackathon: Won Best DX Reports"],
-      "tech": ["Jupiter API", "Claude AI", "JavaScript", "Railway"],
-      "links": [{"label": "Live app", "url": "https://market-whisperer-production-693b.up.railway.app/"}],
+      "recognition": [
+        "Jupiter hackathon: Won Best DX Reports"
+      ],
+      "tech": [
+        "Jupiter API",
+        "Claude AI",
+        "JavaScript",
+        "Railway"
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://market-whisperer-production-693b.up.railway.app/"
+        }
+      ],
       "featured": true
     },
     {
@@ -200,9 +360,26 @@
       "problem": "Stablecoin yields are spread across many protocols, and their risks are hard to compare side by side.",
       "solution": "One view of stablecoin yields with A to D risk grades, plus a devnet vault you can deposit into through a Blink.",
       "contribution": "Built the yield guide, the Anchor vault prototype, the deposit Blink, a Codama client and CI, and presented it at the Solana Fall Class demo day.",
-      "recognition": ["Solana Fall Class demo day"],
-      "tech": ["Anchor", "Rust", "Solana Blinks", "Codama", "CI"],
-      "links": [{"label": "Live app", "url": "https://stablesaver-web.vercel.app"}, {"label": "GitHub", "url": "https://github.com/Theophilus2003/Stablesaver"}],
+      "recognition": [
+        "Solana Fall Class demo day"
+      ],
+      "tech": [
+        "Anchor",
+        "Rust",
+        "Solana Blinks",
+        "Codama",
+        "CI"
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://stablesaver-web.vercel.app"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Theophilus2003/Stablesaver"
+        }
+      ],
       "note": "Unaudited devnet prototype.",
       "featured": true
     },
@@ -217,8 +394,17 @@
       "solution": "",
       "contribution": "Built the content system: a 30-day content calendar, reply frameworks, VC-focused messaging and SVG graphics.",
       "recognition": [],
-      "tech": ["Content strategy", "Social media", "SVG graphics"],
-      "links": [{"label": "Pollinet on X", "url": "https://x.com/sol_pollinet"}],
+      "tech": [
+        "Content strategy",
+        "Social media",
+        "SVG graphics"
+      ],
+      "links": [
+        {
+          "label": "Pollinet on X",
+          "url": "https://x.com/sol_pollinet"
+        }
+      ],
       "featured": true
     },
     {
@@ -232,8 +418,15 @@
       "solution": "",
       "contribution": "Built it as a hackathon entry.",
       "recognition": [],
-      "tech": ["Solana"],
-      "links": [{"label": "GitHub", "url": "https://github.com/Theophilus2003/kickoff-pool"}],
+      "tech": [
+        "Solana"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Theophilus2003/kickoff-pool"
+        }
+      ],
       "featured": false
     },
     {
@@ -247,8 +440,17 @@
       "solution": "",
       "contribution": "Faster video import, fixes for video bugs, and caption support for Chinese, Japanese, Arabic and Hindi.",
       "recognition": [],
-      "tech": ["Open source", "Video", "Captions"],
-      "links": [{"label": "My fork on GitHub", "url": "https://github.com/Theophilus2003/Cap"}],
+      "tech": [
+        "Open source",
+        "Video",
+        "Captions"
+      ],
+      "links": [
+        {
+          "label": "My fork on GitHub",
+          "url": "https://github.com/Theophilus2003/Cap"
+        }
+      ],
       "featured": false
     },
     {
@@ -262,34 +464,152 @@
       "solution": "",
       "contribution": "Found two submission-ready bugs in the MultiHopper TypeScript SDK, shipped a ZeroClaw Rust/wasm plugin for the solana-pay-request track, documented SDK bugs in the Terminal3 ADK testnet bounty, and completed a UX bounty for Zodial.",
       "recognition": [],
-      "tech": ["Rust", "WebAssembly", "TypeScript"],
-      "links": [{"label": "Terminal3 bounty repo", "url": "https://github.com/Theophilus2003/t3n-adk-bounty"}],
+      "tech": [
+        "Rust",
+        "WebAssembly",
+        "TypeScript"
+      ],
+      "links": [
+        {
+          "label": "Terminal3 bounty repo",
+          "url": "https://github.com/Theophilus2003/t3n-adk-bounty"
+        }
+      ],
       "featured": false
     }
   ],
   "roles": [
-    {"tag": "Coach", "name": "Bifrost Coaching Group", "line": "Coach in the Bifrost Coaching Group, part of the Solflare working groups. Call summaries, weekly reports, recap PDFs and the launch X account."},
-    {"tag": "Community", "name": "Solflare Guardian", "line": "Campaign content and Empire Quest content for the Solflare community."},
-    {"tag": "Contributor", "name": "Superteam Nigeria", "line": "Long-form writing, community content and campaigns."},
-    {"tag": "LP Army", "name": "Meteora", "line": "Member of Meteora's LP Army."},
-    {"tag": "Content", "name": "Pollinet", "line": "Social media and content for Solana's offline-first BLE mesh project."},
-    {"tag": "Content", "name": "NectarFi", "line": "Social content for a self-custodial crypto app with deposits and swaps across 30+ networks."}
+    {
+      "tag": "Coach",
+      "name": "Bifrost Coaching Group",
+      "line": "Coach in the Bifrost Coaching Group, part of the Solflare working groups. Call summaries, weekly reports, recap PDFs and the launch X account."
+    },
+    {
+      "tag": "Community",
+      "name": "Solflare Guardian",
+      "line": "Campaign content and Empire Quest content for the Solflare community."
+    },
+    {
+      "tag": "Contributor",
+      "name": "Superteam Nigeria",
+      "line": "Long-form writing, community content and campaigns."
+    },
+    {
+      "tag": "LP Army",
+      "name": "Meteora",
+      "line": "Member of Meteora's LP Army."
+    },
+    {
+      "tag": "Content",
+      "name": "Pollinet",
+      "line": "Social media and content for Solana's offline-first BLE mesh project."
+    },
+    {
+      "tag": "Content",
+      "name": "NectarFi",
+      "line": "Social content for a self-custodial crypto app with deposits and swaps across 30+ networks."
+    }
   ],
   "services": [
-    ["Crypto copywriting", "Threads, blog posts, newsletters and campaign copy for protocols and DAOs."],
-    ["Technical writing", "Deep-dives on validators, MEV, DeFi and on-chain mechanics."],
-    ["Thread campaigns", "Hooks, visual-first threads and structured distribution."],
-    ["Community content", "Social media management and campaigns for Web3 communities."],
-    ["Bounty writing", "Competition writing on Superteam Earn and beyond. 25+ wins."],
-    ["Solana development", "Hackathon builds, Anchor and Rust prototypes, SDK bug hunting."],
-    ["Community coaching", "Call summaries, weekly reports and recaps that keep a cohort moving."]
+    [
+      "Crypto copywriting",
+      "Threads, blog posts, newsletters and campaign copy for protocols and DAOs."
+    ],
+    [
+      "Technical writing",
+      "Deep-dives on validators, MEV, DeFi and on-chain mechanics."
+    ],
+    [
+      "Thread campaigns",
+      "Hooks, visual-first threads and structured distribution."
+    ],
+    [
+      "Community content",
+      "Social media management and campaigns for Web3 communities."
+    ],
+    [
+      "Bounty writing",
+      "Competition writing on Superteam Earn and beyond. 25+ wins."
+    ],
+    [
+      "Solana development",
+      "Hackathon builds, Anchor and Rust prototypes, SDK bug hunting."
+    ],
+    [
+      "Community coaching",
+      "Call summaries, weekly reports and recaps that keep a cohort moving."
+    ]
   ],
   "quotes": [
-    {"q": "Proof of work >>>>", "by": "Superteam, community reply"},
-    {"q": "It's only FAIR the best one wins!", "by": "@FairScaleXYZ, bounty sponsor"},
-    {"q": "The writing that makes you finally understand something you always wanted to.", "by": "Solana community reader"}
+    {
+      "q": "Proof of work >>>>",
+      "by": "Superteam, community reply"
+    },
+    {
+      "q": "It's only FAIR the best one wins!",
+      "by": "@FairScaleXYZ, bounty sponsor"
+    },
+    {
+      "q": "The writing that makes you finally understand something you always wanted to.",
+      "by": "Solana community reader"
+    }
   ],
   "logos": [
-    ["Superteam Nigeria", "superteam-nigeria.png"], ["Superteam Earn", "superteam-earn.png"], ["Solflare", "solflare.png"], ["Meteora", "meteora.png"], ["Marinade Finance", "marinade-finance.png"], ["Scribble DAO", "scribble-dao.png"], ["Solana Collective", "solana-collective.png"], ["Mighty Academy", "mighty-academy.png"], ["Finna HQ", "finna-hq.png"], ["Global Dollar", "global-dollar.png"], ["PAJ Cash", "paj-cash.png"], ["AirBills Pay", "airbills-pay.png"]
+    [
+      "Superteam Nigeria",
+      "superteam-nigeria.png"
+    ],
+    [
+      "Superteam Earn",
+      "superteam-earn.png"
+    ],
+    [
+      "Solflare",
+      "solflare.png"
+    ],
+    [
+      "Meteora",
+      "meteora.png"
+    ],
+    [
+      "Marinade Finance",
+      "marinade-finance.png"
+    ],
+    [
+      "Scribble DAO",
+      "scribble-dao.png"
+    ],
+    [
+      "Solana Collective",
+      "solana-collective.png"
+    ],
+    [
+      "Mighty Academy",
+      "mighty-academy.png"
+    ],
+    [
+      "Finna HQ",
+      "finna-hq.png"
+    ],
+    [
+      "Global Dollar",
+      "global-dollar.png"
+    ],
+    [
+      "PAJ Cash",
+      "paj-cash.png"
+    ],
+    [
+      "AirBills Pay",
+      "airbills-pay.png"
+    ]
+  ],
+  "extra_writing": [
+    {
+      "title": "Writing for the Oren blog",
+      "category": "Blog",
+      "url": "https://oren.finance/blog",
+      "dek": "Guides and explainers on tokenized stocks and AI trading agents for Oren."
+    }
   ]
 }
